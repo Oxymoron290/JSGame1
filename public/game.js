@@ -8,6 +8,7 @@ var game = function(){
     var moveBackward = false;
     var moveLeft = false;
     var moveRight = false;
+    var speedBoost = false;
     var canJump = false;
     
     var prevTime = performance.now();
@@ -20,7 +21,7 @@ var game = function(){
     animate();
 
     function initControls(){
-        controls = new THREE.PointerLockControls( camera );
+        controls = new THREE.PointerLockControls( camera, document.body );
         
         var blocker = document.getElementById( 'blocker' );
         var instructions = document.getElementById( 'instructions' );
@@ -35,6 +36,7 @@ var game = function(){
         } );
 
         controls.addEventListener( 'unlock', function () {
+            speedBoost = false;
             blocker.style.display = 'block';
             instructions.style.display = '';
         } );
@@ -42,6 +44,7 @@ var game = function(){
         scene.add( controls.getObject() );
 
         var onKeyDown = function ( event ) {
+            speedBoost = event.shiftKey;
             switch ( event.keyCode ) {
                 case 38: // up
                 case 87: // w
@@ -66,6 +69,7 @@ var game = function(){
             }
         };
         var onKeyUp = function ( event ) {
+            speedBoost = event.shiftKey;
             switch ( event.keyCode ) {
                 case 38: // up
                 case 87: // w
@@ -87,6 +91,9 @@ var game = function(){
         };
         document.addEventListener( 'keydown', onKeyDown, false );
         document.addEventListener( 'keyup', onKeyUp, false );
+        window.addEventListener( 'blur', function () {
+            speedBoost = false;
+        } );
 
         raycaster = new THREE.Raycaster( new THREE.Vector3(), new THREE.Vector3( 0, - 1, 0 ), 0, 10 );
     }
@@ -212,15 +219,15 @@ var game = function(){
             direction.z = Number( moveForward ) - Number( moveBackward );
             direction.x = Number( moveLeft ) - Number( moveRight );
             direction.normalize(); // this ensures consistent movements in all directions
-            if ( moveForward || moveBackward ) velocity.z -= direction.z * 400.0 * delta;
+            if ( moveForward || moveBackward ) velocity.z -= direction.z * 400.0 * ( speedBoost ? 2 : 1 ) * delta;
             if ( moveLeft || moveRight ) velocity.x -= direction.x * 400.0 * delta;
             if ( onObject === true ) {
                 velocity.y = Math.max( 0, velocity.y );
                 canJump = true;
             }
-            controls.getObject().translateX( velocity.x * delta );
-            controls.getObject().translateY( velocity.y * delta );
-            controls.getObject().translateZ( velocity.z * delta );
+            controls.moveRight( velocity.x * delta );
+            controls.moveForward( - velocity.z * delta );
+            controls.getObject().position.y += velocity.y * delta;
             if ( controls.getObject().position.y < 10 ) {
                 velocity.y = 0;
                 controls.getObject().position.y = 10;
@@ -260,26 +267,25 @@ var game = function(){
             }
         }
 
-        var objLoader = new THREE.OBJLoader2();
+        var objLoader = new THREE.OBJLoader();
     
-        var callbackOnLoad = function(event){
-            var obj = event.detail.loaderRootNode;
+        var callbackOnLoad = function(obj){
             obj.name = entity.name;
             obj.position.set(entity.position.x + offset.position.x, entity.position.y + offset.position.y, entity.position.z + offset.position.z);
             obj.scale.set(entity.scale.x + offset.scale.x, entity.scale.y + offset.scale.y, entity.scale.z + offset.scale.z);
             obj.rotation.set(entity.rotation.x + offset.rotation.x, entity.rotation.y + offset.rotation.y, entity.rotation.z + offset.rotation.z);
             scene.add(obj);
             objects.push(obj);
-            console.log( 'Loading complete: ' + event.detail.modelName );
         };
     
         var onLoadMtl = function( materials ){
-            objLoader.setModelName( entity.name );
             objLoader.setMaterials( materials );
-            objLoader.load(entity.mesh, callbackOnLoad, null, null, null, false)
+            objLoader.load(entity.mesh, callbackOnLoad, undefined, function(error) {
+                console.error('Failed to load mesh ' + entity.mesh, error);
+            });
         };
-        console.log(entity);
-        console.log("Loading " + entity.name);
-        objLoader.loadMtl(entity.material, null, onLoadMtl);
+        new THREE.MTLLoader().load(entity.material, onLoadMtl, undefined, function(error) {
+            console.error('Failed to load material ' + entity.material, error);
+        });
     }
 }();

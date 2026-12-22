@@ -4,6 +4,7 @@
 		<meta charset=utf-8>
         <title>My first three.js app</title>
         <link rel="stylesheet" type="text/css" href="style.css">
+        <link rel="icon" href="data:,">
 	</head>
 	<body>
         <div id="blocker">
@@ -11,15 +12,14 @@
             <div id="instructions">
                 <span style="font-size:40px">Click to play</span>
                 <br />
-                (W, A, S, D = Move, SPACE = Jump, MOUSE = Look around)
+                (W, A, S, D = Move, SHIFT = Move faster forward/backward, SPACE = Jump, MOUSE = Look around)
             </div>
 
         </div>
 
         <script src="js/three.js"></script>
         <script src="js/controls/PointerLockControls.js"></script>
-        <script src="js/loaders/LoaderSupport.js"></script>
-        <script src="js/loaders/OBJLoader2.js"></script>
+        <script src="js/loaders/OBJLoader.js"></script>
         <script src="js/loaders/MTLLoader.js"></script>
         <script src="game.js"></script>
 	</body>
