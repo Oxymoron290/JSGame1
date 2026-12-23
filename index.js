@@ -34,7 +34,7 @@ app.get('/api/assets', async (req, res, next) => {
 
 //app.get('/', (req, res) => { res.send('hello world') })
 app.use(express.static('public'))
-app.use('/js', express.static('node_modules/three/build'))
-app.use('/js', express.static('node_modules/three/examples/js'))
+app.use('/three/build', express.static('node_modules/three/build'))
+app.use('/three/addons', express.static('node_modules/three/examples/jsm'))
 
 app.listen(port, () => console.log(`Web Server is listening on port ${port}!`))

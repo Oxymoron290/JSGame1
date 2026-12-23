@@ -28,6 +28,12 @@ option { padding: 3px; }
 .footer { padding: 8px; background: #252b35; }
 .properties label { display: block; }
 .properties input { width: 100%; margin-top: 5px; }
+.lighting-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.lighting-grid label { font-size: 12px; }
+.lighting-grid input[type="color"] { height: 32px; padding: 2px; }
+.lighting-grid input[type="checkbox"] { width: auto; margin-left: 8px; }
+.time-settings select { min-height: 0; margin-top: 5px; }
+#reset-lighting { margin-top: 10px; }
 fieldset { margin: 12px 0; border: 1px solid #485464; }
 .axes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
 .axes label { font-size: 12px; }

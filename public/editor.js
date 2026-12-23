@@ -1,3 +1,10 @@
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { TransformControls } from 'three/addons/controls/TransformControls.js';
+import './asset-loader.js';
+import './skyboxes.js';
+import './scene-lighting.js';
+
 (function () {
     'use strict';
 
@@ -13,6 +20,16 @@
     var groupState = null;
     var clipboard = [];
     var pasteCount = 0;
+    var undoStack = [];
+    var redoStack = [];
+    var detachedObjects = new Set();
+    var nameEdit = null;
+    var dragBefore = null;
+    var skybox = null;
+    var skyResource = null;
+    var skyStartedAt = 0;
+    var displayedMinute = -1;
+    var lighting = SceneLighting.preset(null);
     var previewObject = null;
     var previewAsset = null;
     var previewRequest = 0;
@@ -41,27 +58,225 @@
     }
 
     var scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x252c37);
+    var sceneLights = SceneLighting.create(scene);
+    setLighting(lighting);
+
+    function setLighting(value) {
+        lighting = value;
+        SceneLighting.apply(sceneLights, lighting);
+        document.querySelectorAll('[data-lighting]').forEach(function (input) {
+            input.value = lighting[input.dataset.lighting];
+        });
+    }
+
+    document.querySelectorAll('[data-lighting]').forEach(function (input) {
+        function updateLighting() {
+            var value = input.type === 'number' ? input.valueAsNumber : input.value;
+            if (input.type === 'number' && (!Number.isFinite(value) || value < 0)) return false;
+            var updated = Object.assign({}, lighting);
+            updated[input.dataset.lighting] = value;
+            lighting = updated;
+            SceneLighting.apply(sceneLights, lighting);
+            return true;
+        }
+        input.addEventListener('input', updateLighting);
+        input.addEventListener('change', function () {
+            if (!updateLighting()) {
+                input.value = lighting[input.dataset.lighting];
+                report('Lighting strength must be a non-negative number.');
+            } else {
+                setLighting(lighting);
+            }
+        });
+    });
+    $('reset-lighting').addEventListener('click', function () {
+        setLighting(SceneLighting.preset(skybox));
+        report('Lighting reset to the sky preset.');
+    });
+    Object.keys(SceneSkyboxes.skies).forEach(function (id) {
+        var option = document.createElement('option');
+        option.value = id;
+        option.textContent = SceneSkyboxes.skies[id].label;
+        $('skybox').appendChild(option);
+    });
+
+    $('skybox').addEventListener('change', async function () {
+        if (busy) {
+            this.value = SceneSkyboxes.type(skybox) || '';
+            return;
+        }
+        var id = this.value || null;
+        var next = SceneSkyboxes.procedural(id) ? SceneSkyboxes.defaults(id) : id;
+        busy = true;
+        this.disabled = true;
+        $('scene-lighting').disabled = true;
+        $('sky-settings').disabled = true;
+        try {
+            var prepared = await SceneSkyboxes.prepare(next, camera, 0x252c37);
+            commitSky(prepared);
+            setLighting(SceneLighting.preset(skybox));
+            showSkySettings();
+            report(id ? 'Skybox set to ' + SceneSkyboxes.skies[id].label + '.' : 'Skybox cleared.');
+        } catch (error) {
+            this.value = SceneSkyboxes.type(skybox) || '';
+            report(error.message, error);
+        } finally {
+            this.disabled = false;
+            $('scene-lighting').disabled = false;
+            $('sky-settings').disabled = false;
+            busy = false;
+        }
+    });
     var camera = new THREE.PerspectiveCamera(60, 1, 0.1, 100000);
     camera.position.set(40, 35, 40);
     var viewport = $('viewport');
     var mainRenderer = renderer(viewport);
-    var orbit = new THREE.OrbitControls(camera, mainRenderer.domElement);
+    var orbit = new OrbitControls(camera, mainRenderer.domElement);
     orbit.target.set(0, 0, 0);
     orbit.update();
-    addLights(scene);
     var grid = new THREE.GridHelper(1000, 100, 0x64748a, 0x414c5b);
     scene.add(grid);
     scene.add(new THREE.AxesHelper(10));
-    var transform = new THREE.TransformControls(camera, mainRenderer.domElement);
+    var transform = new TransformControls(camera, mainRenderer.domElement);
     var transformPivot = new THREE.Object3D();
     scene.add(transformPivot);
-    scene.add(transform);
+    scene.add(transform.getHelper());
     transform.addEventListener('dragging-changed', function (event) { orbit.enabled = !event.value; });
     transform.addEventListener('objectChange', function () {
         applySelectionTransform();
         updateProperties();
     });
-    transform.addEventListener('mouseUp', updateTransformTarget);
+    transform.addEventListener('mouseDown', function () { dragBefore = captureTransforms(selection); });
+    transform.addEventListener('mouseUp', function () {
+        if (dragBefore) recordTransforms(dragBefore, captureTransforms(dragBefore.map(function (entry) { return entry.object; })));
+        dragBefore = null;
+        updateTransformTarget();
+    });
+
+    function commitSky(prepared) {
+        var oldRenderer = mainRenderer;
+        var oldResource = skyResource;
+        orbit.disconnect();
+        transform.disconnect();
+        viewport.replaceChild(prepared.renderer.domElement, oldRenderer.domElement);
+        mainRenderer = prepared.renderer;
+        orbit.connect(mainRenderer.domElement);
+        transform.connect(mainRenderer.domElement);
+        SceneSkyboxes.apply(scene, prepared.skybox, prepared.resource, 0x252c37);
+        skybox = prepared.skybox;
+        skyResource = prepared.resource;
+        skyStartedAt = performance.now() / 1000;
+        displayedMinute = -1;
+        if (SceneSkyboxes.procedural(skybox) && skybox.timeOfDay.mode !== 'manual') {
+            SceneLighting.positionSun(sceneLights, skybox.parameters.elevation, skybox.parameters.azimuth);
+        } else {
+            sceneLights.sun.position.set(20, 40, 25);
+        }
+        SceneSkyboxes.dispose(oldResource);
+        oldRenderer.dispose();
+    }
+
+    function showSkySettings() {
+        var container = $('sky-parameters');
+        container.replaceChildren();
+        $('sky-settings').hidden = !SceneSkyboxes.procedural(skybox);
+        if ($('sky-settings').hidden) return;
+        var time = skybox.timeOfDay;
+        $('time-mode').value = time.mode;
+        $('time-stars').checked = time.stars;
+        $('time-duration').value = time.duration;
+        $('time-start').value = time.startHour;
+        $('time-duration').disabled = time.mode !== 'cycle';
+        $('time-start').disabled = time.mode !== 'cycle';
+        $('cycle-time').textContent = '';
+        displayedMinute = -1;
+        Object.keys(SceneSkyboxes.parameters).forEach(function (key) {
+            var definition = SceneSkyboxes.parameters[key];
+            var label = document.createElement('label');
+            label.textContent = definition.label;
+            var input = document.createElement('input');
+            input.dataset.sky = key;
+            if (typeof definition.value === 'boolean') {
+                input.type = 'checkbox';
+                input.checked = skybox.parameters[key];
+            } else if (typeof definition.value === 'string') {
+                input.type = 'color';
+                input.value = skybox.parameters[key];
+            } else {
+                input.type = 'number';
+                input.min = definition.min;
+                input.max = definition.max;
+                input.step = definition.step;
+                input.value = skybox.parameters[key];
+            }
+            if ((key === 'elevation' || key === 'azimuth') && time.mode === 'cycle') input.disabled = true;
+            function update() {
+                var value = input.type === 'checkbox' ? input.checked : input.type === 'number' ? input.valueAsNumber : input.value;
+                try {
+                    var next = { type: skybox.type, parameters: Object.assign({}, skybox.parameters, { [key]: value }), timeOfDay: skybox.timeOfDay };
+                    skybox = SceneSkyboxes.normalizeSky(next);
+                    SceneSkyboxes.update(skyResource, skybox, mainRenderer);
+                    if ((key === 'elevation' || key === 'azimuth') && skybox.timeOfDay.mode !== 'manual') {
+                        if (skybox.timeOfDay.mode === 'manual') sceneLights.sun.position.set(20, 40, 25);
+                        else SceneLighting.positionSun(sceneLights, skybox.parameters.elevation, skybox.parameters.azimuth);
+                    }
+                } catch (error) {
+                    return false;
+                }
+                return true;
+            }
+            input.addEventListener('input', update);
+            input.addEventListener('change', function () {
+                if (!update()) {
+                    input.value = skybox.parameters[key];
+                    report('Invalid value for ' + definition.label + '.');
+                }
+            });
+            label.appendChild(input);
+            container.appendChild(label);
+        });
+    }
+
+    function updateTimeSettings(changed) {
+        if (busy || !SceneSkyboxes.procedural(skybox)) return;
+        var next = {
+            type: skybox.type,
+            parameters: Object.assign({}, skybox.parameters),
+            timeOfDay: {
+                mode: $('time-mode').value,
+                stars: $('time-stars').checked,
+                duration: $('time-duration').valueAsNumber,
+                startHour: $('time-start').valueAsNumber
+            }
+        };
+        if (changed === 'mode' && next.timeOfDay.mode !== 'manual') {
+            next.parameters.exposure = SceneSkyboxes.parameters.exposure.value;
+            if (next.timeOfDay.mode === 'day') next.parameters.elevation = 60;
+            if (next.timeOfDay.mode === 'night') next.parameters.elevation = -45;
+        }
+        try {
+            skybox = SceneSkyboxes.normalizeSky(next);
+            SceneSkyboxes.update(skyResource, skybox, mainRenderer);
+            if (changed !== 'stars') skyStartedAt = performance.now() / 1000;
+            if (changed === 'mode') {
+                if (skybox.timeOfDay.mode !== 'manual') {
+                    setLighting(SceneLighting.preset(skybox));
+                } else {
+                    setLighting(lighting);
+                }
+                SceneLighting.positionSun(sceneLights, skybox.parameters.elevation, skybox.parameters.azimuth);
+                showSkySettings();
+            }
+        } catch (error) {
+            report(error.message, error);
+            showSkySettings();
+        }
+    }
+    $('time-mode').addEventListener('change', function () { updateTimeSettings('mode'); });
+    $('time-stars').addEventListener('change', function () { updateTimeSettings('stars'); });
+    $('time-duration').addEventListener('change', function () { updateTimeSettings('duration'); });
+    $('time-start').addEventListener('change', function () { updateTimeSettings('start'); });
 
     function applySelectionTransform() {
         if (selection.length > 1) {
@@ -82,7 +297,7 @@
     var previewScene = new THREE.Scene();
     var previewCamera = new THREE.PerspectiveCamera(45, 1, 0.01, 100000);
     var previewRenderer = renderer($('preview'));
-    var previewOrbit = new THREE.OrbitControls(previewCamera, previewRenderer.domElement);
+    var previewOrbit = new OrbitControls(previewCamera, previewRenderer.domElement);
     addLights(previewScene);
 
     function resize(container, render, viewCamera) {
@@ -109,6 +324,141 @@
                 material.dispose();
             });
         });
+    }
+
+    function updateHistoryButtons() {
+        $('undo').disabled = !undoStack.length && !nameEdit;
+        $('redo').disabled = !redoStack.length;
+    }
+
+    function releaseDetached() {
+        var retained = new Set();
+        undoStack.concat(redoStack).forEach(function (command) {
+            command.refs.forEach(function (object) { retained.add(object); });
+        });
+        detachedObjects.forEach(function (object) {
+            if (!retained.has(object)) {
+                detachedObjects.delete(object);
+                dispose(object);
+            }
+        });
+    }
+
+    function recordHistory(command) {
+        redoStack = [];
+        undoStack.push(command);
+        if (undoStack.length > 100) undoStack.shift();
+        releaseDetached();
+        updateHistoryButtons();
+    }
+
+    function clearHistory() {
+        undoStack = [];
+        redoStack = [];
+        releaseDetached();
+        updateHistoryButtons();
+    }
+
+    function runHistory(redo) {
+        if (busy || transform.dragging) {
+            report('Wait for the current operation to finish.');
+            return;
+        }
+        flushNameEdit();
+        var source = redo ? redoStack : undoStack;
+        var target = redo ? undoStack : redoStack;
+        if (!source.length) return;
+        var command = source.pop();
+        (redo ? command.redo : command.undo)();
+        target.push(command);
+        updateHistoryButtons();
+        report((redo ? 'Redid ' : 'Undid ') + command.label + '.');
+    }
+
+    $('undo').addEventListener('click', function () { runHistory(false); });
+    $('redo').addEventListener('click', function () { runHistory(true); });
+
+    function captureTransforms(items) {
+        return items.map(function (object) {
+            return {
+                object: object,
+                position: object.position.toArray(),
+                quaternion: object.quaternion.toArray(),
+                scale: object.scale.toArray()
+            };
+        });
+    }
+
+    function applyTransforms(entries) {
+        entries.forEach(function (entry) {
+            entry.object.position.fromArray(entry.position);
+            entry.object.quaternion.fromArray(entry.quaternion);
+            entry.object.scale.fromArray(entry.scale);
+        });
+        selectObjects(entries.map(function (entry) { return entry.object; }));
+    }
+
+    function recordTransforms(before, after) {
+        var changed = before.some(function (entry, index) {
+            return ['position', 'quaternion', 'scale'].some(function (key) {
+                return entry[key].some(function (value, axis) { return value !== after[index][key][axis]; });
+            });
+        });
+        if (!changed) return;
+        recordHistory({
+            label: 'transform',
+            refs: before.map(function (entry) { return entry.object; }),
+            undo: function () { applyTransforms(before); },
+            redo: function () { applyTransforms(after); }
+        });
+    }
+
+    function setPresence(entries, present, nextSelection) {
+        selectObjects([]);
+        entries.forEach(function (entry) {
+            if (present) {
+                objects.splice(entry.index, 0, entry.object);
+                scene.add(entry.object);
+                detachedObjects.delete(entry.object);
+            } else {
+                objects.splice(objects.indexOf(entry.object), 1);
+                scene.remove(entry.object);
+                detachedObjects.add(entry.object);
+            }
+        });
+        selectObjects(nextSelection.filter(function (object) { return objects.includes(object); }));
+    }
+
+    function recordPresence(label, items, previousSelection, added) {
+        var entries = items.map(function (object) { return { object: object, index: objects.indexOf(object) }; })
+            .sort(function (a, b) { return a.index - b.index; });
+        recordHistory({
+            label: label,
+            refs: items.slice(),
+            undo: function () { setPresence(entries, !added, previousSelection); },
+            redo: function () { setPresence(entries, added, added ? items : []); }
+        });
+    }
+
+    function flushNameEdit() {
+        if (!nameEdit) return;
+        var edit = nameEdit;
+        nameEdit = null;
+        var after = edit.object.name;
+        if (edit.before !== after) {
+            function applyName(name) {
+                edit.object.name = name;
+                selectObjects([edit.object]);
+            }
+            recordHistory({
+                label: 'rename',
+                refs: [edit.object],
+                undo: function () { applyName(edit.before); },
+                redo: function () { applyName(after); }
+            });
+        } else {
+            updateHistoryButtons();
+        }
     }
 
     function listAssets() {
@@ -187,6 +537,7 @@
     }
 
     function selectObjects(next) {
+        flushNameEdit();
         selectionHelpers.forEach(function (helper) {
             scene.remove(helper);
             helper.geometry.dispose();
@@ -287,6 +638,7 @@
                     return;
                 }
                 var value = input.valueAsNumber;
+                var before = captureTransforms(selection);
                 if (input.dataset.property === 'rotation') value = THREE.MathUtils.degToRad(value);
                 if (selection.length > 1) {
                     transformPivot[input.dataset.property][axis] = value;
@@ -305,13 +657,21 @@
                 }
                 updateTransformTarget();
                 updateProperties();
+                recordTransforms(before, captureTransforms(before.map(function (entry) { return entry.object; })));
             });
             label.appendChild(input);
             container.appendChild(label);
         });
     });
 
-    $('name').addEventListener('input', function () { if (selection.length === 1) selected.name = this.value; });
+    $('name').addEventListener('input', function () {
+        if (selection.length !== 1) return;
+        if (!nameEdit) nameEdit = { object: selected, before: selected.name };
+        selected.name = this.value;
+        updateHistoryButtons();
+    });
+    $('name').addEventListener('change', flushNameEdit);
+    $('name').addEventListener('blur', flushNameEdit);
     document.querySelectorAll('[data-mode]').forEach(function (button) {
         button.addEventListener('click', function () {
             transform.setMode(button.dataset.mode);
@@ -380,6 +740,8 @@
     viewport.addEventListener('drop', async function (event) {
         event.preventDefault();
         if (busy) return;
+        flushNameEdit();
+        var previousSelection = selection.slice();
         busy = true;
         try {
             var asset = JSON.parse(event.dataTransfer.getData('application/json'));
@@ -409,6 +771,7 @@
                 object.position.add(position).sub(center);
             }
             addToScene(object);
+            recordPresence('add object', [object], previousSelection, true);
             selectObject(object);
             report('Added ' + object.name + '.');
         } catch (error) {
@@ -419,11 +782,11 @@
     });
 
     var pointerStart = null;
-    mainRenderer.domElement.addEventListener('pointerdown', function (event) {
+    viewport.addEventListener('pointerdown', function (event) {
         viewport.focus({ preventScroll: true });
         pointerStart = !busy && event.button === 0 && !transform.axis ? { x: event.clientX, y: event.clientY } : null;
     });
-    mainRenderer.domElement.addEventListener('pointerup', function (event) {
+    viewport.addEventListener('pointerup', function (event) {
         if (!pointerStart || Math.hypot(event.clientX - pointerStart.x, event.clientY - pointerStart.y) > 4 || transform.dragging) {
             pointerStart = null;
             return;
@@ -441,12 +804,14 @@
 
     $('delete').addEventListener('click', function () {
         if (!selected || busy) return;
+        flushNameEdit();
         var removed = selection.slice();
+        recordPresence('delete', removed, removed, false);
         selectObject(null);
         removed.forEach(function (object) {
             objects.splice(objects.indexOf(object), 1);
             scene.remove(object);
-            dispose(object);
+            detachedObjects.add(object);
         });
         report('Deleted ' + removed.length + (removed.length === 1 ? ' object.' : ' objects.'));
     });
@@ -481,6 +846,8 @@
             return;
         }
         if (!clipboard.length) return;
+        flushNameEdit();
+        var previousSelection = selection.slice();
         var pasted = [];
         busy = true;
         try {
@@ -503,6 +870,7 @@
                 }));
             }
             pasted.forEach(addToScene);
+            recordPresence('paste', pasted, previousSelection, true);
             selectObjects(pasted);
             pasteCount++;
             report('Pasted ' + pasted.length + (pasted.length === 1 ? ' object.' : ' objects.'));
@@ -522,7 +890,7 @@
             report('Wait for the current model or scene to finish loading.');
             return;
         }
-        var blob = new Blob([JSON.stringify(objects.map(serialize), null, 2)], { type: 'application/json' });
+        var blob = new Blob([JSON.stringify({ skybox: skybox, lighting: lighting, objects: objects.map(serialize) }, null, 2)], { type: 'application/json' });
         var link = document.createElement('a');
         link.href = URL.createObjectURL(blob);
         link.download = 'scene.json';
@@ -547,26 +915,46 @@
         this.value = '';
         if (!file || busy) return;
         var loaded = [];
+        var prepared = null;
         busy = true;
+        $('skybox').disabled = true;
+        $('scene-lighting').disabled = true;
+        $('sky-settings').disabled = true;
         try {
-            var data = JSON.parse(await file.text());
-            if (!Array.isArray(data)) throw new Error('Scene JSON must contain an array.');
+            var raw = JSON.parse(await file.text());
+            var documentData = SceneSkyboxes.normalize(raw);
+            var nextLighting = SceneLighting.normalize(raw.lighting, documentData.skybox);
+            var data = documentData.objects;
             data.forEach(validate);
             for (var i = 0; i < data.length; i++) {
                 report('Opening scene: ' + (i + 1) + ' / ' + data.length);
                 var result = await loadSceneAsset(data[i].mesh, data[i].material);
                 loaded.push(addModel(result, data[i]));
             }
+            prepared = await SceneSkyboxes.prepare(documentData.skybox, camera, 0x252c37);
+            commitSky(prepared);
+            prepared = null;
             selectObject(null);
+            clearHistory();
             objects.forEach(function (object) { scene.remove(object); dispose(object); });
             objects = [];
             loaded.forEach(addToScene);
+            $('skybox').value = SceneSkyboxes.type(skybox) || '';
+            setLighting(nextLighting);
+            showSkySettings();
             report('Opened ' + file.name + ' (' + objects.length + ' objects).');
         } catch (error) {
             loaded.forEach(dispose);
+            if (prepared) {
+                SceneSkyboxes.dispose(prepared.resource);
+                prepared.renderer.dispose();
+            }
             report('Could not open scene: ' + error.message, error);
         } finally {
             busy = false;
+            $('skybox').disabled = false;
+            $('scene-lighting').disabled = false;
+            $('sky-settings').disabled = false;
         }
     });
 
@@ -576,6 +964,12 @@
 
     document.addEventListener('keydown', function (event) {
         if (/^(INPUT|SELECT|TEXTAREA)$/.test(event.target.tagName) || event.target.isContentEditable) return;
+        if ((event.ctrlKey || event.metaKey) && !event.altKey &&
+            (event.code === 'KeyZ' || (event.code === 'KeyY' && !event.shiftKey))) {
+            event.preventDefault();
+            if (!event.repeat) runHistory(event.code === 'KeyY' || event.shiftKey);
+            return;
+        }
         if ((event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey) {
             if (['KeyA', 'KeyC', 'KeyV'].includes(event.code)) {
                 event.preventDefault();
@@ -616,6 +1010,15 @@
         resize($('preview'), previewRenderer, previewCamera);
         orbit.update();
         previewOrbit.update();
+        var frame = SceneSkyboxes.tick(skyResource, skybox, camera, performance.now() / 1000, skyStartedAt);
+        if (frame && skybox.timeOfDay.mode === 'cycle') {
+            SceneLighting.applyCycle(sceneLights, lighting, frame.elevation, frame.azimuth);
+            var minute = Math.floor(frame.hour * 60);
+            if (minute !== displayedMinute) {
+                displayedMinute = minute;
+                $('cycle-time').textContent = 'Current time: ' + String(Math.floor(minute / 60)).padStart(2, '0') + ':' + String(minute % 60).padStart(2, '0');
+            }
+        }
         mainRenderer.render(scene, camera);
         previewRenderer.render(previewScene, previewCamera);
     }

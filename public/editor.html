@@ -45,14 +45,49 @@
                 </label>
                 <label><input id="snap" type="checkbox"> Snap to grid</label>
                 <label>Grid size <input id="grid-size" type="number" value="10" min="0.001" step="1"></label>
+                <button id="undo" type="button" disabled title="Ctrl/Cmd+Z">Undo</button>
+                <button id="redo" type="button" disabled title="Ctrl+Y or Ctrl/Cmd+Shift+Z">Redo</button>
                 <button id="copy" type="button" disabled title="Ctrl/Cmd+C">Copy</button>
                 <button id="paste" type="button" disabled title="Ctrl/Cmd+V">Paste</button>
                 <button id="delete" type="button" disabled>Delete selected</button>
+                <label>Skybox
+                    <select id="skybox"><option value="">None</option></select>
+                </label>
             </div>
             <div id="viewport" tabindex="0" aria-label="Scene viewport"></div>
-            <div class="hint footer">WASD: move camera · Drag background: orbit · Scroll: zoom · Shift-click: toggle selection · Ctrl/Cmd+A/C/V: select all / copy / paste</div>
+            <div class="hint footer">WASD: move camera · Drag background: orbit · Scroll: zoom · Shift-click: toggle selection · Ctrl/Cmd+A/C/V: select all / copy / paste · Ctrl/Cmd+Z: undo</div>
         </section>
         <aside class="panel properties">
+            <fieldset id="sky-settings" hidden>
+                <legend>Atmosphere</legend>
+                <div class="lighting-grid time-settings">
+                    <label>Time of day
+                        <select id="time-mode">
+                            <option value="day">Day</option>
+                            <option value="night">Night</option>
+                            <option value="cycle">Day/night cycle</option>
+                            <option value="manual">Manual</option>
+                        </select>
+                    </label>
+                    <label>Stars <input id="time-stars" type="checkbox"></label>
+                    <label>Cycle duration (seconds) <input id="time-duration" type="number" min="10" max="86400" step="1"></label>
+                    <label>Starting hour (0–23.99) <input id="time-start" type="number" min="0" max="23.99" step="0.25"></label>
+                </div>
+                <p id="cycle-time" class="hint" aria-live="off"></p>
+                <div id="sky-parameters" class="lighting-grid"></div>
+            </fieldset>
+            <fieldset id="scene-lighting">
+                <legend>Scene lighting</legend>
+                <div class="lighting-grid">
+                    <label>Sky color <input type="color" data-lighting="skyColor"></label>
+                    <label>Ground color <input type="color" data-lighting="groundColor"></label>
+                    <label>Ambient strength <input type="number" min="0" step="0.05" data-lighting="ambientIntensity"></label>
+                    <label>Sun / moon color <input type="color" data-lighting="sunColor"></label>
+                    <label>Sun / moon strength <input type="number" min="0" step="0.05" data-lighting="sunIntensity"></label>
+                    <label>Local light strength <input type="number" min="0" step="0.05" data-lighting="localIntensity"></label>
+                </div>
+                <button id="reset-lighting" type="button">Reset to sky preset</button>
+            </fieldset>
             <h2>Properties</h2>
             <p id="selection-summary" class="hint" role="status"></p>
             <p id="no-selection">Select an object in the scene.</p>
@@ -66,21 +101,9 @@
             </div>
         </aside>
     </main>
-    <script src="js/three.js"></script>
-    <script src="js/controls/OrbitControls.js"></script>
-    <script src="js/controls/TransformControls.js"></script>
-    <script src="js/libs/fflate.min.js"></script>
-    <script src="js/loaders/OBJLoader.js"></script>
-    <script src="js/loaders/MTLLoader.js"></script>
-    <script src="js/loaders/FBXLoader.js"></script>
-    <script src="js/loaders/DRACOLoader.js"></script>
-    <script src="js/loaders/DDSLoader.js"></script>
-    <script src="js/loaders/TGALoader.js"></script>
-    <script src="js/loaders/GLTFLoader.js"></script>
-    <script src="js/loaders/ColladaLoader.js"></script>
-    <script src="js/loaders/STLLoader.js"></script>
-    <script src="js/loaders/TDSLoader.js"></script>
-    <script src="asset-loader.js"></script>
-    <script src="editor.js"></script>
+    <script type="importmap">
+        {"imports":{"three":"/three/build/three.module.js","three/webgpu":"/three/build/three.webgpu.js","three/tsl":"/three/build/three.tsl.js","three/addons/":"/three/addons/"}}
+    </script>
+    <script type="module" src="editor.js"></script>
 </body>
 </html>

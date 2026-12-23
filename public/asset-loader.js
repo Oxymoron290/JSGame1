@@ -1,3 +1,13 @@
+import * as THREE from 'three';
+import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
+import { MTLLoader } from 'three/addons/loaders/MTLLoader.js';
+import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+import { ColladaLoader } from 'three/addons/loaders/ColladaLoader.js';
+import { STLLoader } from 'three/addons/loaders/STLLoader.js';
+import { TDSLoader } from 'three/addons/loaders/TDSLoader.js';
+
 (function () {
     function url(path) {
         return path.split('/').map(encodeURIComponent).join('/');
@@ -29,31 +39,34 @@
                 var match = text.match(/^\s*mtllib\s+(.+?)\s*$/im);
                 resolvedMaterial = match ? relativeMaterial(mesh, match[1]) : '';
             }
-            var loader = new THREE.OBJLoader();
+            var loader = new OBJLoader();
             if (resolvedMaterial) {
-                var materials = await loadWith(new THREE.MTLLoader(), resolvedMaterial);
+                var materials = await loadWith(new MTLLoader(), resolvedMaterial);
                 loader.setMaterials(materials);
             }
             object = loader.parse(text);
         } else if (extension === 'fbx') {
-            object = await loadWith(new THREE.FBXLoader(), mesh);
+            object = await loadWith(new FBXLoader(), mesh);
         } else if (extension === 'gltf' || extension === 'glb') {
-            var gltfLoader = new THREE.GLTFLoader();
-            var dracoLoader = new THREE.DRACOLoader();
-            dracoLoader.setDecoderPath('/js/libs/draco/');
+            var gltfLoader = new GLTFLoader();
+            var dracoLoader = new DRACOLoader();
+            dracoLoader.setDecoderPath('/three/addons/libs/draco/');
             gltfLoader.setDRACOLoader(dracoLoader);
-            gltfLoader.setDDSLoader(new THREE.DDSLoader());
             try {
-                object = (await loadWith(gltfLoader, mesh)).scene;
+                var gltf = await loadWith(gltfLoader, mesh);
+                if ((gltf.parser.json.extensionsUsed || []).includes('MSFT_texture_dds')) {
+                    throw new Error('glTF DDS textures are not supported: ' + mesh);
+                }
+                object = gltf.scene;
             } finally {
                 dracoLoader.dispose();
             }
         } else if (extension === 'dae') {
-            object = (await loadWith(new THREE.ColladaLoader(), mesh)).scene;
+            object = (await loadWith(new ColladaLoader(), mesh)).scene;
         } else if (extension === 'stl') {
-            object = new THREE.Mesh(await loadWith(new THREE.STLLoader(), mesh), new THREE.MeshStandardMaterial({ color: 0xb0b9c9 }));
+            object = new THREE.Mesh(await loadWith(new STLLoader(), mesh), new THREE.MeshStandardMaterial({ color: 0xb0b9c9 }));
         } else if (extension === '3ds') {
-            object = await loadWith(new THREE.TDSLoader(), mesh);
+            object = await loadWith(new TDSLoader(), mesh);
         } else {
             throw new Error('Unsupported model format: ' + mesh);
         }

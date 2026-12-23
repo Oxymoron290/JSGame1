@@ -36,6 +36,12 @@ The editor clipboard is kept in the current tab until it is reloaded.
 **Delete selected** removes the entire selection. Text-field shortcuts still
 copy and paste text normally.
 
+Use **Undo** / **Redo**, **Ctrl/Cmd+Z**, **Ctrl+Y**, or **Ctrl/Cmd+Shift+Z**
+for object placement, deletion, paste, renaming, and transforms (including
+multi-selection). History holds up to 100 edits and resets when a scene opens.
+Skybox and lighting changes are not included. Text fields retain their native
+undo shortcuts.
+
 Use **Transform pivot** to position the move, rotate, and scale handles at the
 model's original origin or its bounding-box center. Position fields show and
 edit the chosen pivot's coordinates; rotation and scale also use that pivot.
@@ -49,6 +55,87 @@ center mode uses the combined selection's bounding box.
 existing scene files. To use a saved scene in the game, place it under
 `public/entities` and call `loadObjFromJSON` with its relative path in
 `public/game.js`.
+
+An alternative village is available as `public/entities/town.json`. Open it
+with **Open JSON** in the editor. To play it instead of the default scene,
+change the `loadObjFromJSON` path in `public/game.js` to `entities/town.json`.
+
+In the game, use WASD to move, Shift to run, and Space to jump. Scene meshes
+block the player, who automatically steps onto obstacles up to one-third of
+the player height (currently 3⅓ world units).
+
+Choose a **Skybox** in the editor toolbar to preview one of the supplied
+panoramas. The selection is saved with the scene and loaded by the game; the
+game's fog color follows the selected sky. Changing the sky also applies its
+lighting preset. Adjust **Scene lighting** in the right pane to customize the
+ambient sky and ground colors, ambient strength, sun/moon color and strength,
+and the fixed local light's strength. Reset restores the current sky's preset.
+The editor and game share these settings; the asset preview keeps its own lights.
+
+The selector also offers three procedural skies: **Sky**, **SkyMesh**, and
+**SkyNode**. The Atmosphere panel exposes the sun direction and disc, scattering,
+absorption, and cloud settings. Changes appear immediately and are saved with
+the scene. Exposure affects the entire scene, not just the sky. Procedural
+skies use a brighter daylight lighting preset when first selected. Choose
+**Day**, **Night**, **Day/night cycle**, or **Manual** in the Atmosphere panel.
+Day and Night set the sun elevation; all three modes reset exposure and apply
+matching lighting presets. Their atmosphere and lighting remain editable.
+Enable **Stars** to show a star field
+at night; it fades in and out near the horizon.
+
+The cycle starts at the configured hour (0 is midnight, 12 is noon) and repeats
+over the configured duration, which defaults to 300 seconds. It moves the sun,
+fades the stars, and blends the scene lights and game fog between day and night.
+During the cycle, Scene lighting controls edit the daytime baseline; the night
+endpoint uses the built-in night preset. The saved starting hour is used whenever
+the editor reopens the scene or the game loads it. Selecting Manual keeps a fixed,
+editable sun position and lighting.
+
+Sky uses Three.js's WebGL renderer; SkyMesh and SkyNode use its WebGPU renderer,
+which can fall back to a WebGL 2 backend when native WebGPU is unavailable. The
+editor switches renderers when needed. If a sky cannot initialize, the editor
+reports the error and retains the previous sky. The game similarly reports a
+failed sky without replacing its current background. A modern browser with
+WebGL 2 support is required.
+
+**None** restores the default background, fog, and lighting. Older scene files
+containing only an object array retain the original game lighting. Scenes with
+a skybox but no saved lighting use that sky's preset. Newly saved scenes include
+`skybox`, `lighting`, and `objects`; `skybox` is `null` for None, a panorama ID
+for an image sky, or `{ "type": "sky" | "skymesh" | "skynode", "parameters":
+{ ... } }` for a procedural sky. Missing parameters use their defaults;
+invalid types and out-of-range values are rejected. The editor and game use
+the same schema. Sky and lighting edits remain outside object undo history.
+Procedural skies also save `timeOfDay`, for example
+`"timeOfDay": { "mode": "cycle", "duration": 300, "startHour": 12,
+"stars": true }`. Duration is in seconds (10–86400); the starting hour is
+at least 0 and less than 24. Older procedural scenes without `timeOfDay` load
+in Manual mode, preserving their saved sun, exposure, and lighting.
+Select **Day** to apply the brighter new defaults to an older scene.
+
+For example, `"skybox": { "type": "skymesh", "parameters": {
+"elevation": 15, "cloudCoverage": 0.6 } }` uses defaults for the remaining
+parameters. Sun angles are in degrees. The editor shows the applicable limits;
+JSON accepts these ranges:
+
+| Parameters | Range |
+| --- | --- |
+| `elevation`, `azimuth` | -90–90, -180–180 |
+| `exposure`, `sunSize` | 0–2, 0.01–10 |
+| `rayleigh`, `mieCoefficient` | 0–10, 0–2 |
+| `mieDirectionalG`, `mieDirectionalGSpread` | -0.99–0.99, 0–1 |
+| `absorptionScale` | 0–100 |
+| `cloudCoverage`, `cloudDensity`, `cloudElevation` | 0–1 |
+| `cloudScale`, `cloudSpeed` | 0–0.01 |
+
+`showSunDisc` is a boolean; `mieColor`, `mieAlbedo`, and `absorptionColor` are
+six-digit hexadecimal colors. Selecting a procedural sky displays its default
+values. The descriptor's `type` distinguishes the new format from legacy
+string skybox IDs; no separate scene version is required.
+
+The upgraded glTF loader does not support the obsolete `MSFT_texture_dds`
+extension; assets using it are reported as unsupported rather than rendered
+without their DDS textures.
 
 ## Assets
 
