@@ -153,19 +153,20 @@ var game = function(){
         //loadObjFromJSON('entities/eracoon/scene1.json');
         //loadObjFromJSON('entities/eracoon/landscape_asset_v2a.json');
         //loadObjFromJSON('entities/eracoon/LandscapeAsset_v1.json');
-        loadObjFromJSON('entities/FertileSoil/modular_village.json',
-        {
-            position: {x: 550, y: 0, z: 0},
-            scale: {x: 0, y: 0, z: 0},
-            rotation: {x: 0, y: 0, z: 0}
-        });
-        loadObjFromJSON('entities/FertileSoil/modular_temple.json',
-        {
-            position: {x: 0, y: 0, z: 550},
-            scale: {x: 0, y: 0, z: 0},
-            rotation: {x: 0, y: 0, z: 0}
-        });
-        loadObjFromJSON('entities/FertileSoil/modular_terrain.json');
+        // loadObjFromJSON('entities/FertileSoil/modular_village.json',
+        // {
+        //     position: {x: 550, y: 0, z: 0},
+        //     scale: {x: 0, y: 0, z: 0},
+        //     rotation: {x: 0, y: 0, z: 0}
+        // });
+        // loadObjFromJSON('entities/FertileSoil/modular_temple.json',
+        // {
+        //     position: {x: 0, y: 0, z: 550},
+        //     scale: {x: 0, y: 0, z: 0},
+        //     rotation: {x: 0, y: 0, z: 0}
+        // });
+        // loadObjFromJSON('entities/FertileSoil/modular_terrain.json');
+        loadObjFromJSON('entities/scene.json');
     }
 
     function init(){
@@ -267,25 +268,16 @@ var game = function(){
             }
         }
 
-        var objLoader = new THREE.OBJLoader();
-    
-        var callbackOnLoad = function(obj){
+        loadSceneAsset(entity.mesh, entity.material).then(function(result) {
+            var obj = result.object;
             obj.name = entity.name;
             obj.position.set(entity.position.x + offset.position.x, entity.position.y + offset.position.y, entity.position.z + offset.position.z);
             obj.scale.set(entity.scale.x + offset.scale.x, entity.scale.y + offset.scale.y, entity.scale.z + offset.scale.z);
             obj.rotation.set(entity.rotation.x + offset.rotation.x, entity.rotation.y + offset.rotation.y, entity.rotation.z + offset.rotation.z);
             scene.add(obj);
             objects.push(obj);
-        };
-    
-        var onLoadMtl = function( materials ){
-            objLoader.setMaterials( materials );
-            objLoader.load(entity.mesh, callbackOnLoad, undefined, function(error) {
-                console.error('Failed to load mesh ' + entity.mesh, error);
-            });
-        };
-        new THREE.MTLLoader().load(entity.material, onLoadMtl, undefined, function(error) {
-            console.error('Failed to load material ' + entity.material, error);
+        }).catch(function(error) {
+            console.error('Failed to load ' + entity.mesh, error);
         });
     }
 }();

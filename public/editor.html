@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Scene editor</title>
+    <link rel="stylesheet" href="editor.css">
+    <link rel="icon" href="data:,">
+</head>
+<body>
+    <header>
+        <strong>Scene editor</strong>
+        <button id="open" type="button">Open JSON</button>
+        <input id="open-file" type="file" accept=".json,application/json" hidden>
+        <button id="save" type="button">Save JSON</button>
+        <a href="/">Back to game</a>
+        <span id="status" role="status" aria-live="polite">Loading asset catalog...</span>
+    </header>
+    <main>
+        <aside class="panel asset-panel">
+            <h2>Assets</h2>
+            <label for="search">Search models</label>
+            <input id="search" type="search" placeholder="Name, path, or extension">
+            <div id="asset-count"></div>
+            <select id="assets" size="10" aria-label="Models"></select>
+            <label for="material">OBJ material <small>(blank = automatic, - = none)</small></label>
+            <input id="material" list="materials" placeholder="Automatic">
+            <datalist id="materials"></datalist>
+            <div id="preview">
+                <span id="preview-message">Select a model to preview</span>
+                <button id="drag-asset" type="button" draggable="true" disabled>Drag into scene</button>
+            </div>
+            <p class="hint">Drag the button into the scene. Drag the preview to orbit; scroll to zoom.</p>
+        </aside>
+        <section class="workspace">
+            <div class="toolbar">
+                <button type="button" data-mode="translate" class="active">Move</button>
+                <button type="button" data-mode="rotate">Rotate</button>
+                <button type="button" data-mode="scale">Scale</button>
+                <label>Transform pivot
+                    <select id="transform-pivot">
+                        <option value="origin">Model origin</option>
+                        <option value="center">Bounding box center</option>
+                    </select>
+                </label>
+                <label><input id="snap" type="checkbox"> Snap to grid</label>
+                <label>Grid size <input id="grid-size" type="number" value="10" min="0.001" step="1"></label>
+                <button id="delete" type="button" disabled>Delete selected</button>
+            </div>
+            <div id="viewport" tabindex="0" aria-label="Scene viewport"></div>
+            <div class="hint footer">WASD: move camera · Drag background: orbit · Scroll: zoom · Click an object to select it</div>
+        </section>
+        <aside class="panel properties">
+            <h2>Properties</h2>
+            <p id="no-selection">Select an object in the scene.</p>
+            <div id="properties" hidden>
+                <label>Name <input id="name" type="text"></label>
+                <p id="selected-mesh" class="path"></p>
+                <p id="selected-material" class="path"></p>
+                <fieldset><legend>Position</legend><div class="axes" data-property="position"></div></fieldset>
+                <fieldset><legend>Rotation (degrees)</legend><div class="axes" data-property="rotation"></div></fieldset>
+                <fieldset><legend>Scale</legend><div class="axes" data-property="scale"></div></fieldset>
+            </div>
+        </aside>
+    </main>
+    <script src="js/three.js"></script>
+    <script src="js/controls/OrbitControls.js"></script>
+    <script src="js/controls/TransformControls.js"></script>
+    <script src="js/libs/fflate.min.js"></script>
+    <script src="js/loaders/OBJLoader.js"></script>
+    <script src="js/loaders/MTLLoader.js"></script>
+    <script src="js/loaders/FBXLoader.js"></script>
+    <script src="js/loaders/DRACOLoader.js"></script>
+    <script src="js/loaders/DDSLoader.js"></script>
+    <script src="js/loaders/TGALoader.js"></script>
+    <script src="js/loaders/GLTFLoader.js"></script>
+    <script src="js/loaders/ColladaLoader.js"></script>
+    <script src="js/loaders/STLLoader.js"></script>
+    <script src="js/loaders/TDSLoader.js"></script>
+    <script src="asset-loader.js"></script>
+    <script src="editor.js"></script>
+</body>
+</html>

@@ -1,82 +1,602 @@
-[{
-    "name": "test1",
-    "position": {"x": 0, "y": 0, "z": 0},
-    "scale": {"x": 10, "y": 10, "z": 10},
-    "rotation": {"x": 0, "y": 0, "z": 0},
-
-    "mesh": "assets/FertileSoil/modular_village/Dirt_Fading.obj",
-    "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl"
-},
-{
-    "name": "test2",
-    "position": {"x": 0, "y": 0, "z": 11},
-    "scale": {"x": 10, "y": 10, "z": 10},
-    "rotation": {"x": 0, "y": 0, "z": 0},
-
-    "mesh": "assets/FertileSoil/modular_village/Dirt_Fading_from_Gathered.obj",
-    "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl"
-},
-{
-    "name": "test3",
-    "position": {"x": 0, "y": 0, "z": 22},
-    "scale": {"x": 10, "y": 10, "z": 10},
-    "rotation": {"x": 0, "y": 0, "z": 0},
-
-    "mesh": "assets/FertileSoil/modular_village/Dirt_Gathered_Corner.obj",
-    "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl"
-},
-{
-    "name": "test4",
-    "position": {"x": -11, "y": 0, "z": 11},
-    "scale": {"x": 10, "y": 10, "z": 10},
-    "rotation": {"x": 0, "y": 0, "z": 0},
-
-    "mesh": "assets/FertileSoil/modular_village/Dirt_Gathered_Straight.obj",
-    "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl"
-},
-{
-    "name": "test5",
-    "position": {"x": -16, "y": 0, "z": 22},
-    "scale": {"x": 10, "y": 10, "z": 10},
-    "rotation": {"x": 0, "y": 0, "z": 0},
-
-    "mesh": "assets/FertileSoil/modular_village/Cobblestone_Dirt_Transition_1.obj",
-    "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl"
-},
-{
-    "name": "test6",
-    "position": {"x": -16, "y": 0, "z": 43},
-    "scale": {"x": 10, "y": 10, "z": 10},
-    "rotation": {"x": 0, "y": 0, "z": 0},
-
-    "mesh": "assets/FertileSoil/modular_village/Cobblestone_Dirt_Transition_2.obj",
-    "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl"
-},
-{
-    "name": "test7",
-    "position": {"x": -16, "y": 0, "z": 64},
-    "scale": {"x": 10, "y": 10, "z": 10},
-    "rotation": {"x": 0, "y": 0, "z": 0},
-
-    "mesh": "assets/FertileSoil/modular_village/Cobblestone_Dirt_Transition_3.obj",
-    "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl"
-},
-{
-    "name": "test8",
-    "position": {"x": -16, "y": 0, "z": 85},
-    "scale": {"x": 10, "y": 10, "z": 10},
-    "rotation": {"x": 0, "y": 0, "z": 0},
-
-    "mesh": "assets/FertileSoil/modular_village/Cobblestone_Dirt_Transition_4.obj",
-    "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl"
-},
-{
-    "name": "test9",
-    "position": {"x": -37, "y": 0, "z": 22},
-    "scale": {"x": 10, "y": 10, "z": 10},
-    "rotation": {"x": 0, "y": 0, "z": 0},
-
+[
+  {
+    "name": "Cobblestone_Floor_1",
+    "position": {
+      "x": 2.5,
+      "y": 0.42968750931322575,
+      "z": -12.5
+    },
+    "scale": {
+      "x": 5,
+      "y": 5,
+      "z": 5
+    },
+    "rotation": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
     "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
     "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl"
-}
+  },
+  {
+    "name": "Cobblestone_Floor_1",
+    "position": {
+      "x": -17.5,
+      "y": 0.42968750931322575,
+      "z": -12.5
+    },
+    "scale": {
+      "x": 5,
+      "y": 5,
+      "z": 5
+    },
+    "rotation": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+    "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl"
+  },
+  {
+    "name": "Cobblestone_Dirt_Transition_4",
+    "position": {
+      "x": 7.5,
+      "y": 0.42968750931322575,
+      "z": -22.5
+    },
+    "scale": {
+      "x": 5,
+      "y": 5,
+      "z": 5
+    },
+    "rotation": {
+      "x": 0,
+      "y": 1.5707963267948966,
+      "z": 0
+    },
+    "mesh": "assets/FertileSoil/modular_village/Cobblestone_Dirt_Transition_4.obj",
+    "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl"
+  },
+  {
+    "name": "Cobblestone_Dirt_Transition_4",
+    "position": {
+      "x": -2.4999999999999996,
+      "y": 0.42968750931322575,
+      "z": -22.5
+    },
+    "scale": {
+      "x": 5,
+      "y": 5,
+      "z": 5
+    },
+    "rotation": {
+      "x": 0,
+      "y": 1.5707963267948966,
+      "z": 0
+    },
+    "mesh": "assets/FertileSoil/modular_village/Cobblestone_Dirt_Transition_4.obj",
+    "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl"
+  },
+  {
+    "name": "Cobblestone_Dirt_Transition_3",
+    "position": {
+      "x": -12.5,
+      "y": 0.42968750931322575,
+      "z": -22.5
+    },
+    "scale": {
+      "x": 5,
+      "y": 5,
+      "z": 5
+    },
+    "rotation": {
+      "x": 0,
+      "y": 1.5707963267948966,
+      "z": 0
+    },
+    "mesh": "assets/FertileSoil/modular_village/Cobblestone_Dirt_Transition_3.obj",
+    "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl"
+  },
+  {
+    "name": "Cobblestone_Dirt_Transition_3",
+    "position": {
+      "x": -7.5,
+      "y": 0.42968750931322575,
+      "z": 2.5000000000000004
+    },
+    "scale": {
+      "x": 5,
+      "y": 5,
+      "z": 5
+    },
+    "rotation": {
+      "x": 0,
+      "y": -1.5707963267948966,
+      "z": 0
+    },
+    "mesh": "assets/FertileSoil/modular_village/Cobblestone_Dirt_Transition_3.obj",
+    "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl"
+  },
+  {
+    "name": "Cobblestone_Dirt_Transition_2",
+    "position": {
+      "x": -17.5,
+      "y": 0.42968750931322575,
+      "z": 2.5000000000000004
+    },
+    "scale": {
+      "x": 5,
+      "y": 5,
+      "z": 5
+    },
+    "rotation": {
+      "x": 0,
+      "y": -1.5707963267948966,
+      "z": 0
+    },
+    "mesh": "assets/FertileSoil/modular_village/Cobblestone_Dirt_Transition_2.obj",
+    "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl"
+  },
+  {
+    "name": "Cobblestone_Dirt_Transition_2",
+    "position": {
+      "x": -22.5,
+      "y": 0.42968750931322575,
+      "z": -22.5
+    },
+    "scale": {
+      "x": 5,
+      "y": 5,
+      "z": 5
+    },
+    "rotation": {
+      "x": 0,
+      "y": 1.5707963267948966,
+      "z": 0
+    },
+    "mesh": "assets/FertileSoil/modular_village/Cobblestone_Dirt_Transition_2.obj",
+    "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl"
+  },
+  {
+    "name": "Cobblestone_Dirt_Transition_1",
+    "position": {
+      "x": 2.4999999999999996,
+      "y": 0.42968750931322575,
+      "z": 2.500000000000001
+    },
+    "scale": {
+      "x": 5,
+      "y": 5,
+      "z": 5
+    },
+    "rotation": {
+      "x": 0,
+      "y": -1.5707963267948966,
+      "z": 0
+    },
+    "mesh": "assets/FertileSoil/modular_village/Cobblestone_Dirt_Transition_1.obj",
+    "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl"
+  },
+  {
+    "name": "Cobblestone_Dirt_Transition_1",
+    "position": {
+      "x": 12.5,
+      "y": 0.42968750931322575,
+      "z": 2.5000000000000004
+    },
+    "scale": {
+      "x": 5,
+      "y": 5,
+      "z": 5
+    },
+    "rotation": {
+      "x": 0,
+      "y": -1.5707963267948966,
+      "z": 0
+    },
+    "mesh": "assets/FertileSoil/modular_village/Cobblestone_Dirt_Transition_1.obj",
+    "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl"
+  },
+  {
+    "name": "Cobblestone_Floor_1",
+    "position": {
+      "x": -7.5,
+      "y": 0.42968750931322575,
+      "z": -7.5
+    },
+    "scale": {
+      "x": 5,
+      "y": 5,
+      "z": 5
+    },
+    "rotation": {
+      "x": 0,
+      "y": 4.71238898038469,
+      "z": 0
+    },
+    "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+    "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl"
+  },
+  {
+    "name": "Cobblestone_Floor_1",
+    "position": {
+      "x": 7.500000000000002,
+      "y": 0.42968750931322575,
+      "z": -12.5
+    },
+    "scale": {
+      "x": 5,
+      "y": 5,
+      "z": 5
+    },
+    "rotation": {
+      "x": 0,
+      "y": 1.5707963267948966,
+      "z": 0
+    },
+    "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+    "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl"
+  },
+  {
+    "name": "Dirt_Fading",
+    "position": {
+      "x": -10,
+      "y": 0.43000000745058053,
+      "z": 12.5
+    },
+    "scale": {
+      "x": 5,
+      "y": 5,
+      "z": 50
+    },
+    "rotation": {
+      "x": 0,
+      "y": -1.5707963267948966,
+      "z": 0
+    },
+    "mesh": "assets/FertileSoil/modular_village/Dirt_Fading.obj",
+    "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl"
+  },
+  {
+    "name": "Dirt_Fading",
+    "position": {
+      "x": -10,
+      "y": 0.4300000074505806,
+      "z": -32.5
+    },
+    "scale": {
+      "x": 5,
+      "y": 5,
+      "z": 50
+    },
+    "rotation": {
+      "x": 0,
+      "y": 1.5707963267948966,
+      "z": 0
+    },
+    "mesh": "assets/FertileSoil/modular_village/Dirt_Fading.obj",
+    "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl"
+  },
+  {
+    "name": "Cobblestone_Floor_1",
+    "position": {
+      "x": -32.5,
+      "y": 0.42968750931322575,
+      "z": -7.5
+    },
+    "scale": {
+      "x": 5,
+      "y": 5,
+      "z": 5
+    },
+    "rotation": {
+      "x": 0,
+      "y": 3.141592653589793,
+      "z": 0
+    },
+    "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+    "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl"
+  },
+  {
+    "name": "Cobblestone_Dirt_Transition_2",
+    "position": {
+      "x": -32.5,
+      "y": 0.42968750931322575,
+      "z": -22.5
+    },
+    "scale": {
+      "x": 5,
+      "y": 5,
+      "z": 5
+    },
+    "rotation": {
+      "x": 0,
+      "y": 1.5707963267948966,
+      "z": 0
+    },
+    "mesh": "assets/FertileSoil/modular_village/Cobblestone_Dirt_Transition_2.obj",
+    "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl"
+  },
+  {
+    "name": "Cobblestone_Dirt_Transition_3",
+    "position": {
+      "x": -27.5,
+      "y": 0.42968750931322575,
+      "z": 2.500000000000001
+    },
+    "scale": {
+      "x": 5,
+      "y": 5,
+      "z": 5
+    },
+    "rotation": {
+      "x": 0,
+      "y": -1.5707963267948966,
+      "z": 0
+    },
+    "mesh": "assets/FertileSoil/modular_village/Cobblestone_Dirt_Transition_3.obj",
+    "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl"
+  },
+  {
+    "name": "Shared_Terrain_Dirt_Gathered_Straight",
+    "position": {
+      "x": -19.999999999999957,
+      "y": -0.0020786939887329943,
+      "z": -210
+    },
+    "scale": {
+      "x": 400,
+      "y": 0.1,
+      "z": 400
+    },
+    "rotation": {
+      "x": 0,
+      "y": 1.5707963267948966,
+      "z": 0
+    },
+    "mesh": "assets/FertileSoil/modular_terrain/Shared_Terrain_Dirt_Gathered_Straight.obj",
+    "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl"
+  },
+  {
+    "name": "Stone_Arch_Outer",
+    "position": {
+      "x": -40,
+      "y": 0,
+      "z": -12.5
+    },
+    "scale": {
+      "x": 8,
+      "y": 8,
+      "z": 8
+    },
+    "rotation": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "mesh": "assets/FertileSoil/modular_village/Stone_Arch_Outer.obj",
+    "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl"
+  },
+  {
+    "name": "Stone_Wall_1",
+    "position": {
+      "x": -31.93905451850865,
+      "y": 7.995446586614603,
+      "z": 3.4189726249667203
+    },
+    "scale": {
+      "x": 8,
+      "y": 8,
+      "z": 8
+    },
+    "rotation": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "mesh": "assets/FertileSoil/modular_village/Stone_Wall_1.obj",
+    "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl"
+  },
+  {
+    "name": "Stone_Wall_2",
+    "position": {
+      "x": -31.960397503519758,
+      "y": 19.965458775047267,
+      "z": -0.6161230447713457
+    },
+    "scale": {
+      "x": 8,
+      "y": 8,
+      "z": 8
+    },
+    "rotation": {
+      "x": 1.5707963267948966,
+      "y": 0,
+      "z": 0
+    },
+    "mesh": "assets/FertileSoil/modular_village/Stone_Wall_2.obj",
+    "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl"
+  },
+  {
+    "name": "Stone_Wall_3",
+    "position": {
+      "x": -31.924901038894614,
+      "y": 0.04943862011226763,
+      "z": 3.440765454085782
+    },
+    "scale": {
+      "x": 8,
+      "y": 8,
+      "z": 8
+    },
+    "rotation": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "mesh": "assets/FertileSoil/modular_village/Stone_Wall_3.obj",
+    "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl"
+  },
+  {
+    "name": "Stone_Wall_1",
+    "position": {
+      "x": -40,
+      "y": 16,
+      "z": 3.5
+    },
+    "scale": {
+      "x": 8,
+      "y": 8,
+      "z": 8
+    },
+    "rotation": {
+      "x": 0,
+      "y": 4.71238898038469,
+      "z": 0
+    },
+    "mesh": "assets/FertileSoil/modular_village/Stone_Wall_1.obj",
+    "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl"
+  },
+  {
+    "name": "Stone_Wall_2",
+    "position": {
+      "x": -40,
+      "y": 8,
+      "z": 3.5
+    },
+    "scale": {
+      "x": 8,
+      "y": 8,
+      "z": 8
+    },
+    "rotation": {
+      "x": 0,
+      "y": 4.71238898038469,
+      "z": 0
+    },
+    "mesh": "assets/FertileSoil/modular_village/Stone_Wall_2.obj",
+    "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl"
+  },
+  {
+    "name": "Stone_Wall_3",
+    "position": {
+      "x": -40,
+      "y": 0,
+      "z": 3.5
+    },
+    "scale": {
+      "x": 8,
+      "y": 8,
+      "z": 8
+    },
+    "rotation": {
+      "x": 0,
+      "y": 4.71238898038469,
+      "z": 0
+    },
+    "mesh": "assets/FertileSoil/modular_village/Stone_Wall_3.obj",
+    "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl"
+  },
+  {
+    "name": "Stone_Floor_1",
+    "position": {
+      "x": -40,
+      "y": 0.5,
+      "z": -4.5
+    },
+    "scale": {
+      "x": 8,
+      "y": 8,
+      "z": 8
+    },
+    "rotation": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "mesh": "assets/FertileSoil/modular_village/Stone_Floor_1.obj",
+    "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl"
+  },
+  {
+    "name": "Stone_Floor_2",
+    "position": {
+      "x": -40,
+      "y": 0.5,
+      "z": -12.5
+    },
+    "scale": {
+      "x": 8,
+      "y": 8,
+      "z": 8
+    },
+    "rotation": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "mesh": "assets/FertileSoil/modular_village/Stone_Floor_2.obj",
+    "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl"
+  },
+  {
+    "name": "Stone_Curb_4",
+    "position": {
+      "x": -31.5,
+      "y": -1.8,
+      "z": -4
+    },
+    "scale": {
+      "x": 8,
+      "y": 8,
+      "z": 8
+    },
+    "rotation": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "mesh": "assets/FertileSoil/modular_village/Stone_Curb_4.obj",
+    "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl"
+  },
+  {
+    "name": "Stone_Curb_3",
+    "position": {
+      "x": -31.5,
+      "y": -1.8,
+      "z": -9.5
+    },
+    "scale": {
+      "x": 8,
+      "y": 8,
+      "z": 8
+    },
+    "rotation": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "mesh": "assets/FertileSoil/modular_village/Stone_Curb_3.obj",
+    "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl"
+  },
+  {
+    "name": "Stone_Curb_4",
+    "position": {
+      "x": -31.5,
+      "y": -1.8,
+      "z": -14.532185857871077
+    },
+    "scale": {
+      "x": 8,
+      "y": 8,
+      "z": 8
+    },
+    "rotation": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "mesh": "assets/FertileSoil/modular_village/Stone_Curb_4.obj",
+    "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl"
+  }
 ]
