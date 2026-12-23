@@ -45,13 +45,16 @@
                 </label>
                 <label><input id="snap" type="checkbox"> Snap to grid</label>
                 <label>Grid size <input id="grid-size" type="number" value="10" min="0.001" step="1"></label>
+                <button id="copy" type="button" disabled title="Ctrl/Cmd+C">Copy</button>
+                <button id="paste" type="button" disabled title="Ctrl/Cmd+V">Paste</button>
                 <button id="delete" type="button" disabled>Delete selected</button>
             </div>
             <div id="viewport" tabindex="0" aria-label="Scene viewport"></div>
-            <div class="hint footer">WASD: move camera · Drag background: orbit · Scroll: zoom · Click an object to select it</div>
+            <div class="hint footer">WASD: move camera · Drag background: orbit · Scroll: zoom · Shift-click: toggle selection · Ctrl/Cmd+A/C/V: select all / copy / paste</div>
         </section>
         <aside class="panel properties">
             <h2>Properties</h2>
+            <p id="selection-summary" class="hint" role="status"></p>
             <p id="no-selection">Select an object in the scene.</p>
             <div id="properties" hidden>
                 <label>Name <input id="name" type="text"></label>

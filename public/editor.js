@@ -8,6 +8,11 @@
     var materialPaths = new Set();
     var objects = [];
     var selected = null;
+    var selection = [];
+    var selectionHelpers = [];
+    var groupState = null;
+    var clipboard = [];
+    var pasteCount = 0;
     var previewObject = null;
     var previewAsset = null;
     var previewRequest = 0;
@@ -53,15 +58,26 @@
     scene.add(transform);
     transform.addEventListener('dragging-changed', function (event) { orbit.enabled = !event.value; });
     transform.addEventListener('objectChange', function () {
-        if (selected && transform.object === transformPivot) {
+        applySelectionTransform();
+        updateProperties();
+    });
+    transform.addEventListener('mouseUp', updateTransformTarget);
+
+    function applySelectionTransform() {
+        if (selection.length > 1) {
+            groupState.objects.forEach(function (start) {
+                start.object.position.copy(start.position).sub(groupState.position)
+                    .multiply(transformPivot.scale).applyQuaternion(transformPivot.quaternion).add(transformPivot.position);
+                start.object.quaternion.copy(transformPivot.quaternion).multiply(start.quaternion);
+                start.object.scale.copy(start.scale).multiply(transformPivot.scale);
+            });
+        } else if (selected && transform.object === transformPivot) {
             selected.quaternion.copy(transformPivot.quaternion);
             selected.scale.copy(transformPivot.scale);
             var center = boundingCenter();
             selected.position.add(transformPivot.position).sub(center);
         }
-        updateProperties();
-    });
-    transform.addEventListener('mouseUp', updateTransformTarget);
+    }
 
     var previewScene = new THREE.Scene();
     var previewCamera = new THREE.PerspectiveCamera(45, 1, 0.01, 100000);
@@ -170,13 +186,33 @@
         }
     }
 
-    function selectObject(object) {
-        selected = object;
+    function selectObjects(next) {
+        selectionHelpers.forEach(function (helper) {
+            scene.remove(helper);
+            helper.geometry.dispose();
+            helper.material.dispose();
+        });
+        selection = next;
+        selected = selection.length ? selection[selection.length - 1] : null;
+        groupState = null;
+        selectionHelpers = selection.map(function (object) {
+            var helper = new THREE.BoxHelper(object, object === selected ? 0x80bfff : 0xffc56e);
+            scene.add(helper);
+            return helper;
+        });
         updateTransformTarget();
         $('no-selection').hidden = !!selected;
         $('properties').hidden = !selected;
         $('delete').disabled = !selected;
         updateProperties();
+    }
+
+    function selectObject(object, toggle) {
+        if (!toggle) {
+            selectObjects(object ? [object] : []);
+        } else if (object) {
+            selectObjects(selection.includes(object) ? selection.filter(function (item) { return item !== object; }) : selection.concat(object));
+        }
     }
 
     function boundingCenter(object) {
@@ -188,6 +224,22 @@
     function updateTransformTarget() {
         if (!selected) {
             transform.detach();
+        } else if (selection.length > 1) {
+            if (!groupState) {
+                var bounds = new THREE.Box3();
+                selection.forEach(function (object) { bounds.expandByObject(object); });
+                transformPivot.position.copy($('transform-pivot').value === 'center' && !bounds.isEmpty() ? bounds.getCenter(new THREE.Vector3()) : selected.position);
+                transformPivot.quaternion.identity();
+                transformPivot.scale.set(1, 1, 1);
+                groupState = {
+                    position: transformPivot.position.clone(),
+                    objects: selection.map(function (object) {
+                        return { object: object, position: object.position.clone(), quaternion: object.quaternion.clone(), scale: object.scale.clone() };
+                    })
+                };
+            }
+            transformPivot.updateMatrixWorld(true);
+            transform.attach(transformPivot);
         } else if ($('transform-pivot').value === 'center') {
             transformPivot.position.copy(boundingCenter());
             transformPivot.quaternion.copy(selected.quaternion);
@@ -200,13 +252,20 @@
     }
 
     function updateProperties() {
+        $('copy').disabled = !selection.length;
+        $('paste').disabled = !clipboard.length;
+        $('selection-summary').textContent = selection.length ? selection.length + (selection.length === 1 ? ' object selected' : ' objects selected') : '';
+        selectionHelpers.forEach(function (helper) { helper.update(); });
         if (!selected) return;
-        var position = $('transform-pivot').value === 'center' ? boundingCenter() : selected.position;
-        $('name').value = selected.name;
-        $('selected-mesh').textContent = 'Model: ' + selected.userData.mesh;
-        $('selected-material').textContent = selected.userData.material ? 'Material: ' + selected.userData.material : 'Material: embedded or none';
+        var multiple = selection.length > 1;
+        var target = multiple ? transformPivot : selected;
+        var position = multiple ? transformPivot.position : $('transform-pivot').value === 'center' ? boundingCenter() : selected.position;
+        $('name').disabled = multiple;
+        $('name').value = multiple ? selection.length + ' objects' : selected.name;
+        $('selected-mesh').textContent = multiple ? 'Transforms apply to the entire selection. Group rotation and scale are relative to the selection.' : 'Model: ' + selected.userData.mesh;
+        $('selected-material').textContent = multiple ? 'Origin pivot: last selected model. Center pivot: combined bounding box. Scale factors affect model scales and spacing.' : selected.userData.material ? 'Material: ' + selected.userData.material : 'Material: embedded or none';
         document.querySelectorAll('.axes input').forEach(function (input) {
-            var value = input.dataset.property === 'position' ? position[input.dataset.axis] : selected[input.dataset.property][input.dataset.axis];
+            var value = input.dataset.property === 'position' ? position[input.dataset.axis] : target[input.dataset.property][input.dataset.axis];
             if (input.dataset.property === 'rotation') value = THREE.MathUtils.radToDeg(value);
             input.value = Number(value.toFixed(5));
         });
@@ -229,7 +288,10 @@
                 }
                 var value = input.valueAsNumber;
                 if (input.dataset.property === 'rotation') value = THREE.MathUtils.degToRad(value);
-                if ($('transform-pivot').value === 'center') {
+                if (selection.length > 1) {
+                    transformPivot[input.dataset.property][axis] = value;
+                    applySelectionTransform();
+                } else if ($('transform-pivot').value === 'center') {
                     var center = boundingCenter();
                     if (input.dataset.property === 'position') {
                         selected.position[axis] += value - center[axis];
@@ -249,7 +311,7 @@
         });
     });
 
-    $('name').addEventListener('input', function () { if (selected) selected.name = this.value; });
+    $('name').addEventListener('input', function () { if (selection.length === 1) selected.name = this.value; });
     document.querySelectorAll('[data-mode]').forEach(function (button) {
         button.addEventListener('click', function () {
             transform.setMode(button.dataset.mode);
@@ -258,6 +320,7 @@
         });
     });
     $('transform-pivot').addEventListener('change', function () {
+        groupState = null;
         updateTransformTarget();
         updateProperties();
     });
@@ -357,7 +420,8 @@
 
     var pointerStart = null;
     mainRenderer.domElement.addEventListener('pointerdown', function (event) {
-        pointerStart = event.button === 0 && !transform.axis ? { x: event.clientX, y: event.clientY } : null;
+        viewport.focus({ preventScroll: true });
+        pointerStart = !busy && event.button === 0 && !transform.axis ? { x: event.clientX, y: event.clientY } : null;
     });
     mainRenderer.domElement.addEventListener('pointerup', function (event) {
         if (!pointerStart || Math.hypot(event.clientX - pointerStart.x, event.clientY - pointerStart.y) > 4 || transform.dragging) {
@@ -372,16 +436,19 @@
         var hits = raycaster.intersectObjects(objects, true);
         var object = hits.length ? hits[0].object : null;
         while (object && !objects.includes(object)) object = object.parent;
-        selectObject(object);
+        selectObject(object, event.shiftKey);
     });
 
     $('delete').addEventListener('click', function () {
-        if (!selected) return;
-        var object = selected;
+        if (!selected || busy) return;
+        var removed = selection.slice();
         selectObject(null);
-        objects.splice(objects.indexOf(object), 1);
-        scene.remove(object);
-        dispose(object);
+        removed.forEach(function (object) {
+            objects.splice(objects.indexOf(object), 1);
+            scene.remove(object);
+            dispose(object);
+        });
+        report('Deleted ' + removed.length + (removed.length === 1 ? ' object.' : ' objects.'));
     });
 
     function serialize(object) {
@@ -395,6 +462,60 @@
             material: object.userData.material
         };
     }
+
+    function copySelection() {
+        if (busy) {
+            report('Wait for the current model or scene to finish loading.');
+            return;
+        }
+        if (!selection.length) return;
+        clipboard = selection.map(serialize);
+        pasteCount = 0;
+        updateProperties();
+        report('Copied ' + clipboard.length + (clipboard.length === 1 ? ' object.' : ' objects.'));
+    }
+
+    async function pasteSelection() {
+        if (busy) {
+            report('Wait for the current model or scene to finish loading.');
+            return;
+        }
+        if (!clipboard.length) return;
+        var pasted = [];
+        busy = true;
+        try {
+            var offset = snapSize() * (pasteCount + 1);
+            var names = new Set(objects.map(function (object) { return object.name; }));
+            for (var i = 0; i < clipboard.length; i++) {
+                var data = clipboard[i];
+                var name = data.name + ' copy';
+                var suffix = 2;
+                while (names.has(name)) name = data.name + ' copy ' + suffix++;
+                names.add(name);
+                report('Pasting: ' + (i + 1) + ' / ' + clipboard.length);
+                var result = await loadSceneAsset(data.mesh, data.material);
+                pasted.push(addModel(result, {
+                    name: name,
+                    mesh: data.mesh,
+                    position: { x: data.position.x + offset, y: data.position.y, z: data.position.z + offset },
+                    rotation: data.rotation,
+                    scale: data.scale
+                }));
+            }
+            pasted.forEach(addToScene);
+            selectObjects(pasted);
+            pasteCount++;
+            report('Pasted ' + pasted.length + (pasted.length === 1 ? ' object.' : ' objects.'));
+        } catch (error) {
+            pasted.forEach(dispose);
+            report('Could not paste objects: ' + error.message, error);
+        } finally {
+            busy = false;
+        }
+    }
+
+    $('copy').addEventListener('click', copySelection);
+    $('paste').addEventListener('click', pasteSelection);
 
     $('save').addEventListener('click', function () {
         if (busy) {
@@ -454,7 +575,18 @@
     $('material').addEventListener('change', showPreview);
 
     document.addEventListener('keydown', function (event) {
-        if (/^(INPUT|SELECT|TEXTAREA|BUTTON)$/.test(event.target.tagName) || event.target.isContentEditable) return;
+        if (/^(INPUT|SELECT|TEXTAREA)$/.test(event.target.tagName) || event.target.isContentEditable) return;
+        if ((event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey) {
+            if (['KeyA', 'KeyC', 'KeyV'].includes(event.code)) {
+                event.preventDefault();
+                if (event.repeat) return;
+                if (event.code === 'KeyA' && !busy) selectObjects(objects.slice());
+                if (event.code === 'KeyC') copySelection();
+                if (event.code === 'KeyV') pasteSelection();
+            }
+            return;
+        }
+        if (event.target.tagName === 'BUTTON') return;
         if (['KeyW', 'KeyA', 'KeyS', 'KeyD'].includes(event.code)) {
             keys.add(event.code);
             event.preventDefault();

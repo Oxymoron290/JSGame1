@@ -23,12 +23,27 @@ edit its numeric properties. Grid snapping affects object placement and the
 move gizmo. Rotation fields use degrees; the saved JSON uses radians, matching
 the game.
 
+Shift-click objects to add or remove them from the selection, or use
+**Ctrl/Cmd+A** to select all. Selected models are outlined, with the last
+selected model highlighted in blue. Multi-selections move, rotate, and scale
+together using the gizmo or property fields. Group rotation and scale are
+relative to the selection; scale factors affect each model's scale and the
+spacing between models.
+
+Use **Copy/Paste** or **Ctrl/Cmd+C/V** to duplicate selected objects. Each paste
+offsets the copies by another grid step in X and Z and selects the new copies.
+The editor clipboard is kept in the current tab until it is reloaded.
+**Delete selected** removes the entire selection. Text-field shortcuts still
+copy and paste text normally.
+
 Use **Transform pivot** to position the move, rotate, and scale handles at the
 model's original origin or its bounding-box center. Position fields show and
 edit the chosen pivot's coordinates; rotation and scale also use that pivot.
 Dropping models and grid snapping also place the chosen pivot. Switching pivots
 does not move the model. Saved JSON always uses the original model origin so
 scenes remain compatible with the game.
+For multiple objects, origin mode uses the last selected model's origin and
+center mode uses the combined selection's bounding box.
 
 **Save JSON** downloads a scene file; **Open JSON** reopens saved scenes or
 existing scene files. To use a saved scene in the game, place it under
