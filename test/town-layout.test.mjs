@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import * as THREE from 'three';
 import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
+import { townDoors } from '../scripts/town-doors.mjs';
 
 const town = JSON.parse(readFileSync(new URL('../public/entities/town.json', import.meta.url)));
 const templates = new Map();
@@ -36,6 +37,45 @@ function center(items) {
     const roofs = items.filter(item => / - (front|back) roof /.test(item.name));
     return roofs.reduce((sum, item) => sum.add(item.position), new THREE.Vector3()).divideScalar(roofs.length);
 }
+
+function curtains(items) {
+    const meshes = [];
+    for (const item of items) {
+        model(item).traverse(child => {
+            if (!child.isMesh || child.material.name !== 'Canvas') return;
+            child.material = child.material.clone();
+            child.material.side = THREE.DoubleSide;
+            meshes.push(child);
+        });
+    }
+    return meshes;
+}
+
+function horizontalOverlap(a, b) {
+    return a.min.x < b.max.x - 0.001 && a.max.x > b.min.x + 0.001 &&
+        a.min.z < b.max.z - 0.001 && a.max.z > b.min.z + 0.001;
+}
+
+test('every town doorway has a fitted, uniformly scaled door with a deterministic interaction flag', () => {
+    const doors = town.objects.filter(item => item.door);
+    const frames = town.objects.filter(item => / - doorway$/.test(item.name));
+    assert.equal(doors.length, frames.length);
+    assert.deepEqual(doors, townDoors(town.objects), 'town regeneration must preserve door placement and flags');
+    assert.ok(doors.some(item => item.door.interactable) && doors.some(item => !item.door.interactable));
+    for (let i = 0; i < frames.length; i++) {
+        const frame = frames[i], door = doors[i];
+        assert.deepEqual(door.scale, frame.scale);
+        assert.equal(door.scale.x, door.scale.y);
+        assert.equal(door.scale.x, door.scale.z);
+        const frameObject = model(frame);
+        const local = new THREE.Vector3(2, 0.7, frame.mesh.includes('_Wide_') ? 0.5 : 0);
+        const origin = frameObject.localToWorld(local);
+        const direction = new THREE.Vector3(-1, 0, 0).transformDirection(frameObject.matrixWorld);
+        const ray = new THREE.Raycaster(origin, direction, 0, frame.scale.x * 4);
+        assert.equal(ray.intersectObject(frameObject, true).length, 0, `${frame.name}: probe must pass through the opening`);
+        assert.ok(ray.intersectObject(model(door), true).length, `${door.name}: leaf must fill the opening`);
+    }
+});
 
 test('town stone panels face outward rather than showing their flat backs', () => {
     for (const [name, items] of buildings) {
@@ -124,29 +164,157 @@ test('street lamps use varied grounded timber bases aligned and overlapped with 
 });
 
 test('market canopy underside frames sit on the posts with the fabric draped below', () => {
-    const canopies = town.objects.filter(item => item.mesh.endsWith('/Canopy_Full.obj'));
-    assert.ok(canopies.length > 0);
-    for (const canopy of canopies) {
-        const roof = model(canopy);
-        const roofBox = new THREE.Box3().setFromObject(roof);
+    for (const name of ['West market', 'East market', 'North market']) {
+        const canopies = town.objects.filter(item => item.name.startsWith(name + ' canopy'));
+        assert.ok(canopies.length > 0);
+        const roofs = canopies.map(model);
+        const roofBox = new THREE.Box3();
         const frame = [];
-        roof.traverse(child => {
-            if (child.isMesh && child.material.name === 'Wood_Dark') frame.push(child);
-        });
-        const prefix = canopy.name.replace(/ canopy$/, ' post ');
-        const posts = town.objects.filter(item => item.name.startsWith(prefix));
-        assert.ok(posts.length > 0, `${canopy.name}: missing supports`);
+        for (const roof of roofs) {
+            roofBox.expandByObject(roof);
+            roof.traverse(child => {
+                if (child.isMesh && child.material.name === 'Wood_Dark') frame.push(child);
+            });
+        }
+        const center = roofBox.getCenter(new THREE.Vector3());
+        const posts = town.objects.filter(item => item.name.startsWith(name + ' post '));
+        assert.ok(posts.length > 0, `${name}: missing supports`);
         for (const post of posts) {
             const postBox = bounds(post);
             const top = postBox.getCenter(new THREE.Vector3()).setY(postBox.max.y);
-            const probe = top.clone().lerp(new THREE.Vector3(canopy.position.x, top.y, canopy.position.z), 0.02);
+            const probe = top.clone().lerp(center.clone().setY(top.y), 0.02);
             probe.y -= 0.01;
-            const ray = new THREE.Raycaster(probe, new THREE.Vector3(0, 1, 0), 0, canopy.scale.y * 0.05);
+            const ray = new THREE.Raycaster(probe, new THREE.Vector3(0, 1, 0), 0, post.scale.y * 0.05);
             const [hit] = ray.intersectObjects(frame);
-            assert.ok(hit && Math.abs(hit.point.y - top.y) < canopy.scale.y * 0.01,
+            assert.ok(hit && Math.abs(hit.point.y - top.y) < post.scale.y * 0.01,
                 `${post.name}: post top must meet the canopy's underside frame`);
             assert.ok(top.y - roofBox.min.y > roofBox.getSize(new THREE.Vector3()).y * 0.5,
-                `${canopy.name}: most of the fabric must hang below the post tops`);
+                `${name}: most of the fabric must hang below the post tops`);
         }
     }
+});
+
+test('single market stalls open toward the street rather than showing a curtain to it', () => {
+    for (const side of ['West', 'East']) {
+        const canopy = town.objects.find(item => item.name === side + ' market canopy');
+        const canvas = curtains([canopy]);
+        const center = new THREE.Vector3(canopy.position.x, 10, canopy.position.z);
+        const origin = new THREE.Vector3(0, 10, center.z);
+        const direction = center.clone().sub(origin);
+        assert.equal(new THREE.Raycaster(origin, direction.clone().normalize(), 0, direction.length())
+            .intersectObjects(canvas).length, 0, `${side}: street-facing side must be open`);
+        const behind = center.clone().add(new THREE.Vector3(Math.sign(center.x) * 10, 0, 0));
+        assert.ok(new THREE.Raycaster(behind, center.clone().sub(behind).normalize(), 0, 10)
+            .intersectObjects(canvas).length, `${side}: rear curtain must face away from the street`);
+    }
+});
+
+test('complete market assemblies stand on dirt, clear of road tiles and surrounding foliage', () => {
+    const market = town.objects.filter(item => /^(West|East|North) market /.test(item.name));
+    const roads = town.objects.filter(item => item.name.includes('tile')).map(bounds);
+    const footprints = market.filter(item => item.name.includes('canopy')).map(item => bounds(item).expandByScalar(1));
+    for (const item of market) {
+        const box = bounds(item);
+        assert.ok(!roads.some(road => horizontalOverlap(box, road)), `${item.name}: must not overhang cobblestone`);
+    }
+    for (const item of town.objects.filter(item => /^(Foliage |Clutter )/.test(item.name))) {
+        const box = bounds(item);
+        assert.ok(!footprints.some(area => horizontalOverlap(box, area)), `${item.name}: market space must remain clear`);
+    }
+});
+
+test('market stalls do not clip houses and merchandise stays clear of the support posts', () => {
+    const market = town.objects.filter(item => /^(West|East|North) market /.test(item.name));
+    const houseParts = town.objects.filter(item => item.name.includes(' - ')).map(item => ({ name: item.name, box: bounds(item) }));
+    function penetrates(a, b) {
+        const size = a.clone().intersect(b).getSize(new THREE.Vector3());
+        return Math.min(size.x, size.y, size.z) > 0.01;
+    }
+    for (const item of market) {
+        const box = bounds(item);
+        assert.ok(!houseParts.some(part => penetrates(box, part.box)), `${item.name}: must not clip a house`);
+        if (!/crate|barrel/.test(item.name)) continue;
+        const posts = market.filter(post => post.name.startsWith(item.name.split(' ')[0] + ' market post '));
+        assert.ok(!posts.some(post => penetrates(box, bounds(post))), `${item.name}: merchandise must not clip a post`);
+    }
+});
+
+test('the north market stall joins two unscaled bays with an open interior and faces the street and well', () => {
+    const canopies = town.objects.filter(item => item.name.startsWith('North market canopy'));
+    assert.equal(canopies.length, 2);
+    const canvas = curtains(canopies);
+    const centers = canopies.map(item => new THREE.Vector3().copy(item.position).setY(10));
+    const between = centers[1].clone().sub(centers[0]);
+    assert.equal(between.length(), canopies[0].scale.x, 'adjacent bays must meet edge-to-edge');
+    assert.ok(canopies.every(item => item.scale.x === item.scale.y && item.scale.x === item.scale.z));
+    assert.equal(new THREE.Raycaster(centers[0], between.clone().normalize(), 0, between.length())
+        .intersectObjects(canvas).length, 0, 'no curtain may divide the interior');
+    const well = town.objects.find(item => item.name === 'Central well');
+    const wellCenter = bounds(well).getCenter(new THREE.Vector3());
+    assert.ok(canopies.every(item => item.position.z < well.position.z));
+    for (const center of centers) {
+        for (const origin of [new THREE.Vector3(0, center.y, center.z), wellCenter.clone().setY(center.y)]) {
+            const direction = center.clone().sub(origin);
+            assert.equal(new THREE.Raycaster(origin, direction.clone().normalize(), 0, direction.length())
+                .intersectObjects(canvas).length, 0, 'stall opening must face the street and well');
+        }
+    }
+});
+
+test('expanded town covers sixteen times the land area and develops all sixteen districts', () => {
+    const ground = bounds(town.objects.find(item => item.name === 'Town ground')).getSize(new THREE.Vector3());
+    assert.equal(ground.x, 380 * 4);
+    assert.equal(ground.z, 260 * 4);
+    const sectors = new Set();
+    for (const items of buildings.values()) {
+        const point = center(items);
+        sectors.add(Math.floor((point.x + 760) / 380) + ',' + Math.floor((point.z + 520) / 260));
+    }
+    assert.equal(sectors.size, 16);
+});
+
+test('expanded cobblestone streets are uniformly tiled, unique, and connected', () => {
+    const cells = new Set();
+    for (const item of town.objects.filter(item => item.name.includes('tile'))) {
+        assert.equal(item.scale.x, item.scale.y);
+        assert.equal(item.scale.x, item.scale.z);
+        const point = bounds(item).getCenter(new THREE.Vector3());
+        const key = Math.round(point.x) + ',' + Math.round(point.z);
+        assert.ok(!cells.has(key), `${item.name}: duplicate road tile`);
+        cells.add(key);
+    }
+    const remaining = new Set(cells);
+    const queue = [remaining.values().next().value];
+    remaining.delete(queue[0]);
+    for (let i = 0; i < queue.length; i++) {
+        const [x, z] = queue[i].split(',').map(Number);
+        for (const [dx, dz] of [[10, 0], [-10, 0], [0, 10], [0, -10]]) {
+            const key = (x + dx) + ',' + (z + dz);
+            if (remaining.delete(key)) queue.push(key);
+        }
+    }
+    assert.equal(remaining.size, 0, 'every street must connect to the original center');
+});
+
+test('gardens and clutter leave road corridors clear and border rocks leave road exits open', () => {
+    const horizontal = [-420, -300, -180, -60, 60, 180, 300, 420];
+    const vertical = [-570, -190, 0, 190, 570];
+    const plants = new Set(), clutter = new Set(), border = new Set();
+    for (const item of town.objects) {
+        if (/^(Foliage |Clutter )/.test(item.name)) {
+            const box = bounds(item);
+            assert.ok(!horizontal.some(z => box.min.z < z + 20 && box.max.z > z - 20), item.name);
+            assert.ok(!vertical.some(x => box.min.x < x + 20 && box.max.x > x - 20), item.name);
+            (item.name.startsWith('Foliage ') ? plants : clutter).add(item.mesh);
+        }
+        if (item.name.startsWith('Border ')) {
+            const box = bounds(item), point = box.getCenter(new THREE.Vector3());
+            border.add(item.mesh);
+            const roads = Math.abs(point.x) > 730 ? horizontal : vertical;
+            const min = Math.abs(point.x) > 730 ? box.min.z : box.min.x;
+            const max = Math.abs(point.x) > 730 ? box.max.z : box.max.x;
+            assert.ok(!roads.some(road => min < road + 20 && max > road - 20), item.name);
+        }
+    }
+    assert.ok(plants.size > 15 && clutter.size > 8 && border.size >= 5, 'use a varied asset palette');
 });

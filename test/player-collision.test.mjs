@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { BoxGeometry, Group, Mesh, MeshBasicMaterial, Vector3 } from 'three';
+import { BoxGeometry, Group, Matrix3, Mesh, MeshBasicMaterial, Ray, Vector3 } from 'three';
 import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
 import { CollisionWorld, PlayerCollider } from '../public/player-collision.js';
 
@@ -228,4 +228,106 @@ test('does not step into a low overhead obstruction', () => {
     const collider = player(world);
     for (let i = 0; i < 50; i++) collider.move(new Vector3(0.2, 0, 0), -0.1);
     assert.ok(position(collider).x < 3 - collider.radius + 0.02, JSON.stringify(position(collider)));
+});
+
+test('translated clones share collision geometry while retaining separate positions and spatial cells', () => {
+    const world = new CollisionWorld();
+    const first = box(world, 5, 5, 0, 1, 10, 10);
+    const far = first.clone();
+    far.position.x = 1005;
+    world.add(far);
+    assert.equal(world.entries.get(first).tree, world.entries.get(far).tree);
+    const collider = player(world, new Vector3(1000, 10, 0));
+    assert.equal(world.candidates(collider.capsule).size, 1);
+    collider.move(new Vector3(10, 0, 0), -0.1);
+    assert.ok(position(collider).x < 1004);
+    far.position.x = 1200;
+    world.update(far);
+    assert.equal(world.candidates(collider.capsule).size, 0, 'old spatial cells must be removed');
+    collider.move(new Vector3(10, 0, 0), -0.1);
+    assert.ok(position(collider).x > 1010);
+});
+
+test('cached collisions distinguish rotation, scale, and updated geometry', () => {
+    const world = new CollisionWorld();
+    const first = box(world, 5, 5, 0, 1, 10, 10);
+    const rotated = first.clone();
+    rotated.rotation.y = Math.PI / 2;
+    rotated.scale.z = 2;
+    world.add(rotated);
+    assert.notEqual(world.entries.get(first).tree, world.entries.get(rotated).tree);
+    const old = world.entries.get(first).tree;
+    first.geometry.translate(30, 0, 0);
+    world.update(first);
+    assert.notEqual(world.entries.get(first).tree, old);
+    assert.ok(world.entries.get(first).bounds.min.x > 30);
+});
+
+test('large ground planes remain queryable without filling thousands of spatial cells', () => {
+    const world = new CollisionWorld();
+    box(world, 0, -0.5, 0, 1520, 1, 1040);
+    const collider = player(world, new Vector3(700, 11, 450));
+    collider.move(new Vector3(), -3);
+    assert.ok(Math.abs(position(collider).y - 10) < 0.02);
+    assert.ok(world.cells.size < 10);
+});
+
+test('moving trees preserve collisions, ray reach and step surfaces under nonuniform parent transforms', () => {
+    const world = new CollisionWorld();
+    const parent = new Group();
+    parent.scale.set(2, 1, 3);
+    parent.rotation.y = Math.PI / 4;
+    const object = new Mesh(new BoxGeometry(2, 2, 2), new MeshBasicMaterial());
+    object.scale.set(0.5, 2, 0.75);
+    parent.add(object);
+    parent.position.set(63, 5, 63);
+    world.add(object, object);
+    const entry = world.entries.get(object);
+    const tree = entry.tree;
+    world.buildTree = () => assert.fail('transform updates must reuse the local tree');
+    let previous;
+    for (const [x, z, angle] of [[63, 63, 0.35], [195, -195, -1.1], [-64, 64, 2.4]]) {
+        parent.position.set(x, 5, z);
+        object.rotation.y = angle;
+        world.update(object);
+        assert.equal(world.entries.get(object), entry);
+        assert.equal(entry.tree, tree);
+        if (previous) {
+            assert.equal(world.candidates(previous).has(entry), false, 'old spatial cells must release the collider');
+            assert.equal(world.intersect(previous), null);
+        }
+
+        const reference = new CollisionWorld();
+        const baked = object.clone();
+        baked.matrixAutoUpdate = false;
+        baked.matrix.copy(object.matrixWorld);
+        reference.add(baked);
+        const face = object.localToWorld(new Vector3(1, 0, 0));
+        const normal = new Vector3(1, 0, 0).applyMatrix3(new Matrix3().getNormalMatrix(object.matrixWorld)).normalize();
+        const collider = new PlayerCollider(world, 1.5, 0.2);
+        collider.capsule.start.copy(face).addScaledVector(normal, 0.1).y -= 0.25;
+        collider.capsule.end.copy(collider.capsule.start).y += 0.5;
+        const hit = entry.capsuleIntersect(collider.capsule);
+        const expected = reference.entries.get(baked).capsuleIntersect(collider.capsule);
+        assert.ok(hit && expected);
+        assert.ok(Math.abs(hit.depth - expected.depth) < 1e-8);
+        assert.ok(hit.normal.distanceTo(expected.normal) < 1e-8);
+        assert.ok(world.intersect(collider.capsule));
+        previous = collider.capsule.clone();
+
+        const ray = new Ray(face.clone().addScaledVector(normal, 5), normal.clone().negate());
+        assert.equal(world.raycast(ray, 4.99), null);
+        const target = world.raycast(ray, 5.01);
+        assert.equal(target.object, object);
+        assert.ok(Math.abs(target.distance - 5) < 1e-8);
+        assert.ok(target.position.distanceTo(face) < 1e-8);
+
+        const top = object.localToWorld(new Vector3(0, 1, 0));
+        collider.capsule.start.copy(top).y += 0.1;
+        collider.capsule.end.copy(collider.capsule.start).y += 0.5;
+        assert.ok(Math.abs(world.stepSurface(collider.capsule, top.y - 0.1, 0.2) - top.y) < 1e-8);
+    }
+    world.remove(object);
+    assert.equal(world.cells.size, 0);
+    assert.equal(world.entries.size, 0);
 });

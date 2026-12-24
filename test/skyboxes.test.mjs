@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import '../public/skyboxes.js';
 import '../public/scene-lighting.js';
 import * as THREE from 'three';
@@ -43,6 +44,42 @@ test('cycle wraps at the configured duration and passes through day and night', 
     assert.deepEqual(skies.cycleAt(settings, 120), skies.cycleAt(settings, 0));
     assert.equal(skies.daylight(-20), 0);
     assert.equal(skies.daylight(20), 1);
+});
+
+test('town atmosphere repeats two-minute days and nights with stars enabled', () => {
+    const town = JSON.parse(readFileSync(new URL('../public/entities/town.json', import.meta.url), 'utf8'));
+    const sky = skies.normalize(town).skybox;
+    assert.ok(skies.procedural(sky));
+    assert.equal(sky.timeOfDay.mode, 'cycle');
+    assert.ok(sky.timeOfDay.stars);
+    assert.ok(sky.parameters.cloudCoverage > 0 && sky.parameters.cloudDensity > 0);
+    let day = 0, night = 0;
+    for (let second = 0; second < sky.timeOfDay.duration; second++) {
+        const frame = skies.cycleAt(sky.timeOfDay, second + 0.5);
+        if (frame.elevation > 0) day++;
+        else night++;
+    }
+    assert.equal(day, 120);
+    assert.equal(night, 120);
+    assert.deepEqual(skies.cycleAt(sky.timeOfDay, 240), skies.cycleAt(sky.timeOfDay, 0));
+});
+
+test('night lighting follows the current sun through twilight and fixed sky changes', () => {
+    const sky = skies.defaults('sky');
+    sky.timeOfDay.mode = 'cycle';
+    assert.equal(skies.nightFactor(sky), 0, 'a cycle starting at noon must initially leave lamps off');
+    assert.equal(skies.nightFactor(sky, { elevation: -20 }), 1, 'live cycle elevation overrides saved daytime parameters');
+    const dusk = [12, 8, 0, -4, -8].map(elevation => skies.nightFactor(sky, { elevation }));
+    assert.equal(dusk[0], 0);
+    assert.equal(dusk.at(-1), 1);
+    assert.ok(dusk.every((value, index) => !index || value > dusk[index - 1]));
+    sky.timeOfDay.mode = 'manual';
+    sky.parameters.elevation = -45;
+    assert.equal(skies.nightFactor(sky), 1);
+    assert.equal(skies.nightFactor('night'), 1);
+    assert.equal(skies.nightFactor('space'), 1);
+    assert.equal(skies.nightFactor('day'), 0);
+    assert.equal(skies.nightFactor(null), 0);
 });
 
 test('cycle settings reject invalid durations, starting times and star options', () => {

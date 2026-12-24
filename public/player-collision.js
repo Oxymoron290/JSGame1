@@ -1,16 +1,207 @@
-import { Triangle, Vector3 } from 'three';
+import { Box3, Matrix4, Triangle, Vector3 } from 'three';
 import { Capsule } from 'three/addons/math/Capsule.js';
 import { Octree } from 'three/addons/math/Octree.js';
 
 const UP = new Vector3(0, 1, 0);
 const SKIN = 0.001;
 
+class PositionedTree {
+    constructor(tree, offset, object) {
+        this.tree = tree;
+        this.offset = offset;
+        this.object = object;
+        this.box = tree.box.clone().translate(offset);
+        this.bounds = tree.bounds.clone().translate(offset);
+        this.subTrees = tree.subTrees;
+        this.cells = [];
+    }
+
+    capsuleIntersect(capsule) {
+        return this.tree.capsuleIntersect(capsule.clone().translate(this.offset.clone().negate()));
+    }
+
+    rayIntersect(ray) {
+        const local = ray.clone();
+        local.origin.sub(this.offset);
+        const hit = this.tree.rayIntersect(local);
+        return hit && { distance: hit.distance, position: hit.position.add(this.offset), object: this.object };
+    }
+
+    getCapsuleTriangles(capsule, triangles) {
+        const local = [];
+        this.tree.getCapsuleTriangles(capsule.clone().translate(this.offset.clone().negate()), local);
+        for (const triangle of local) {
+            const transformed = triangle.clone();
+            transformed.a.add(this.offset);
+            transformed.b.add(this.offset);
+            transformed.c.add(this.offset);
+            triangles.push(transformed);
+        }
+    }
+}
+
+class MovingTree {
+    constructor(tree, transform, object) {
+        this.tree = tree;
+        this.transform = transform;
+        this.object = object;
+        this.matrix = new Matrix4();
+        this.inverse = new Matrix4();
+        this.box = new Box3();
+        this.bounds = new Box3();
+        this.cells = [];
+        this.update();
+    }
+
+    update() {
+        this.transform.updateWorldMatrix(true, false);
+        this.matrix.copy(this.transform.matrixWorld);
+        this.inverse.copy(this.matrix).invert();
+        this.box.copy(this.tree.box).applyMatrix4(this.matrix);
+        this.bounds.copy(this.tree.bounds).applyMatrix4(this.matrix);
+    }
+
+    getCapsuleTriangles(capsule, triangles) {
+        // Query conservatively in local space, then test in world space so nonuniform scales stay exact.
+        const box = new Box3().setFromPoints([capsule.start, capsule.end])
+            .expandByScalar(capsule.radius).applyMatrix4(this.inverse);
+        const local = [];
+        this.tree.getBoxTriangles(box, local);
+        for (const triangle of local) {
+            const transformed = triangle.clone();
+            transformed.a.applyMatrix4(this.matrix);
+            transformed.b.applyMatrix4(this.matrix);
+            transformed.c.applyMatrix4(this.matrix);
+            triangles.push(transformed);
+        }
+    }
+
+    capsuleIntersect(capsule) {
+        if (!capsule.intersectsBox(this.box)) return false;
+        const triangles = [];
+        this.getCapsuleTriangles(capsule, triangles);
+        const adjusted = capsule.clone();
+        let hit = false;
+        for (const triangle of triangles) {
+            const result = this.tree.triangleCapsuleIntersect(adjusted, triangle);
+            if (!result) continue;
+            adjusted.translate(result.normal.multiplyScalar(result.depth));
+            hit = true;
+        }
+        if (!hit) return false;
+        const correction = adjusted.start.sub(capsule.start);
+        return { normal: correction.clone().normalize(), depth: correction.length() };
+    }
+
+    rayIntersect(ray) {
+        const hit = this.tree.rayIntersect(ray.clone().applyMatrix4(this.inverse));
+        if (!hit) return false;
+        const position = hit.position.applyMatrix4(this.matrix);
+        return { distance: position.distanceTo(ray.origin), position, object: this.object };
+    }
+}
+
 export class CollisionWorld {
     constructor() {
         this.entries = new Map();
+        this.cache = new Map();
+        this.cells = new Map();
+        this.largeEntries = new Set();
+        this.cellSize = 64;
     }
 
-    add(object) {
+    add(object, transform = null) {
+        this.remove(object);
+        object.updateWorldMatrix(true, true);
+        const offset = new Vector3().setFromMatrixPosition(object.matrixWorld);
+        // Moving colliders keep a local tree; static copies share baked rotation and scale.
+        const local = (transform || object).clone(true);
+        local.matrixAutoUpdate = false;
+        if (transform) local.matrix.identity();
+        else local.matrix.copy(object.matrixWorld).setPosition(0, 0, 0);
+        local.matrixWorldNeedsUpdate = true;
+        local.updateWorldMatrix(true, true);
+        const signature = [];
+        local.traverse(mesh => {
+            if (!mesh.isMesh || !mesh.geometry.getAttribute('position')) return;
+            signature.push(mesh.geometry.uuid, mesh.geometry.getAttribute('position').version,
+                mesh.geometry.index?.version, ...mesh.matrixWorld.elements);
+        });
+        const key = signature.join(',');
+        let tree = this.cache.get(key);
+        if (!tree) {
+            tree = this.buildTree(local);
+            this.cache.set(key, tree);
+            // Animated transforms must not retain an unlimited history of trees.
+            if (this.cache.size > 256) this.cache.delete(this.cache.keys().next().value);
+        } else {
+            this.cache.delete(key);
+            this.cache.set(key, tree);
+        }
+        if (tree.bounds.isEmpty()) return;
+        const entry = transform ? new MovingTree(tree, transform, object) : new PositionedTree(tree, offset, object);
+        this.entries.set(object, entry);
+        this.index(entry);
+    }
+
+    index(entry) {
+        const minX = Math.floor(entry.box.min.x / this.cellSize), maxX = Math.floor(entry.box.max.x / this.cellSize);
+        const minZ = Math.floor(entry.box.min.z / this.cellSize), maxZ = Math.floor(entry.box.max.z / this.cellSize);
+        if ((maxX - minX + 1) * (maxZ - minZ + 1) > 64) {
+            this.largeEntries.add(entry);
+            return;
+        }
+        for (let x = minX; x <= maxX; x++) {
+            for (let z = minZ; z <= maxZ; z++) {
+                const cell = x + ',' + z;
+                if (!this.cells.has(cell)) this.cells.set(cell, new Set());
+                this.cells.get(cell).add(entry);
+                entry.cells.push(cell);
+            }
+        }
+    }
+
+    remove(object) {
+        const entry = this.entries.get(object);
+        if (!entry) return;
+        this.unindex(entry);
+        this.entries.delete(object);
+    }
+
+    unindex(entry) {
+        for (const cell of entry.cells) {
+            const bucket = this.cells.get(cell);
+            bucket.delete(entry);
+            if (!bucket.size) this.cells.delete(cell);
+        }
+        entry.cells.length = 0;
+        this.largeEntries.delete(entry);
+    }
+
+    candidates(capsule) {
+        const box = new Box3().setFromPoints([capsule.start, capsule.end]).expandByScalar(capsule.radius);
+        const result = new Set(this.largeEntries);
+        for (let x = Math.floor(box.min.x / this.cellSize); x <= Math.floor(box.max.x / this.cellSize); x++) {
+            for (let z = Math.floor(box.min.z / this.cellSize); z <= Math.floor(box.max.z / this.cellSize); z++) {
+                const bucket = this.cells.get(x + ',' + z);
+                if (bucket) for (const entry of bucket) result.add(entry);
+            }
+        }
+        return result;
+    }
+
+    raycast(ray, maxDistance) {
+        const segment = new Capsule(ray.origin, ray.at(maxDistance, new Vector3()), 0);
+        let closest = null;
+        for (const entry of this.candidates(segment)) {
+            if (!ray.intersectsBox(entry.box)) continue;
+            const hit = entry.rayIntersect(ray);
+            if (hit && hit.distance <= maxDistance && (!closest || hit.distance < closest.distance)) closest = hit;
+        }
+        return closest;
+    }
+
+    buildTree(object) {
         const tree = new Octree();
         let triangleCount = 0;
         object.traverse(mesh => {
@@ -36,16 +227,18 @@ export class CollisionWorld {
         };
         tree.fromGraphNode(object);
         delete tree.addTriangle;
-        if (!tree.bounds.isEmpty()) this.entries.set(object, tree);
+        return tree;
     }
 
     update(object) {
-        for (const root of this.entries.keys()) {
-            let current = object;
-            while (current && current !== root) current = current.parent;
-            if (current === root) {
-                this.entries.delete(root);
-                this.add(root);
+        for (let current = object; current; current = current.parent) {
+            const entry = this.entries.get(current);
+            if (entry) {
+                if (entry.transform) {
+                    this.unindex(entry);
+                    entry.update();
+                    this.index(entry);
+                } else this.add(current);
                 return;
             }
         }
@@ -56,7 +249,7 @@ export class CollisionWorld {
         let hit = false;
         for (let pass = 0; pass < 3; pass++) {
             let changed = false;
-            for (const tree of this.entries.values()) {
+            for (const tree of this.candidates(adjusted)) {
                 if (!tree.box || !adjusted.intersectsBox(tree.box)) continue;
                 const result = tree.capsuleIntersect(adjusted);
                 if (result && result.depth > 1e-8) {
@@ -79,7 +272,7 @@ export class CollisionWorld {
         const normal = new Vector3();
         const radiusSquared = capsule.radius * capsule.radius;
         let surface = foot;
-        for (const tree of this.entries.values()) {
+        for (const tree of this.candidates(capsule)) {
             if (!tree.box || !capsule.intersectsBox(tree.box)) continue;
             const triangles = [];
             tree.getCapsuleTriangles(capsule, triangles);

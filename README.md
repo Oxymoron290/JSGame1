@@ -71,9 +71,77 @@ An alternative village is available as `public/entities/town.json`. Open it
 with **Open JSON** in the editor. To play it instead of the default scene,
 change the `loadObjFromJSON` path in `public/game.js` to `entities/town.json`.
 
+The expanded town occupies 1520 by 1040 world units (four times the original
+width and depth, sixteen times its area). The original center is retained,
+with connected outer districts, planted gardens, roadside clutter, and a
+boulder/cliff perimeter that leaves the streets' exits open. The market
+stalls stand on the dirt verges with their openings facing the street. A two-bay
+stall northwest of the well also stands off the paving and has an open interior.
+
+Run `npm run generate:town` to regenerate the outer districts and landscaping
+deterministically. This preserves the original named center objects but replaces
+generated objects named `Expansion ...`, `Foliage ...`, `Clutter ...`, `Border ...`,
+and `West market ...`, `East market ...`, or `North market ...`; edits to those
+generated objects will be overwritten. Use `npm run generate:town -- --market-only`
+to restore just the market layout and clear vegetation/clutter from its footprints
+without rebuilding the other districts.
+Generated `Door: ...` objects are also replaced, including their interaction flags.
+The game shares collision trees between repeated models, uses a spatial collision
+index, and batches static OBJ meshes by area for rendering large scenes.
+
+Street-lamp models automatically get warm point lighting at their lanterns and
+glowing inset panels in both the game and editor. The nearest eight lanterns
+cast local light; distant lanterns retain their glow. Lights follow each lamp's
+position, rotation, and scale, including editor transforms, copy/paste, and
+undo/redo, and are recreated from the model when a scene opens. Their lighting
+is independent of the scene's ambient/sun/local-light strengths. Lamps and their
+glowing panels automatically fade on at dusk and off at dawn, following the same
+sun-elevation transition as the stars. Fixed Night and Space skies keep them on;
+other panorama skies and None keep them off. The fixed light pool avoids hundreds
+of dynamic lights; street lamps do not cast shadows. Nearby lighting fades in,
+and outgoing lamps fade out before their light slots are reassigned, avoiding
+abrupt changes while walking. Distant lantern panels retain their nighttime glow.
+
+The town uses the procedural **Sky** atmosphere with drifting clouds and stars,
+starting at noon. Its full cycle is **240 seconds: 120 seconds of daylight and
+120 seconds of night**, with twilight around sunrise and sunset. The editor's
+Atmosphere panel can change the cycle duration, starting hour, clouds, and stars.
+
 In the game, use WASD to move, Shift to run, and Space to jump. Scene meshes
 block the player, who automatically steps onto obstacles up to one-third of
 the player height (currently 3⅓ world units).
+
+Every town doorway has a matching, uniformly scaled village-pack door. One in
+three doors is available for interaction by default; the others remain closed.
+While playing, aim the crosshair at an enabled door within 12 world units and
+press **E**. The prompt shows **Open door** or **Close door**; each press runs
+one distinct action and holding E does not repeat it. Doors swing around their
+hinges, update their collision geometry, and pause if the player obstructs
+their swing. Press E again to reverse an obstructed door or move clear.
+Interaction cannot reach through walls or other objects.
+
+Select a door in the editor to change **Available for interaction (E)** or
+**Starts open in the game**. These settings support undo/redo, copy/paste,
+and saving/reopening scenes. The editor keeps the closed pose for placement;
+gameplay state is temporary and resets to the saved initial state on reload.
+Scene objects opt into door behavior with a `door` descriptor, for example:
+
+```json
+"door": {
+  "interactable": true,
+  "initiallyOpen": false,
+  "hinge": { "x": 0.35, "y": 0, "z": 0.35 },
+  "openAngle": 1.5707963267948966
+}
+```
+
+The hinge is in the model's local, unscaled coordinates; `openAngle` is relative
+to the closed pose in radians (negative angles reverse the swing, up to 180
+degrees either way). Missing fields default to a non-interactive, closed door,
+a hinge at the model origin, and a 90-degree swing. The example hinge matches
+the FertileSoil village doors. `Door.open()` and `Door.close()` (or the matching
+`DoorInteractions.openDoor(object)` / `closeDoor(object)` actions) are separate,
+idempotent operations, not a toggle.
 
 Choose a **Skybox** in the editor toolbar to preview one of the supplied
 panoramas. The selection is saved with the scene and loaded by the game; the

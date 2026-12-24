@@ -9,6 +9,8 @@
 	<body>
         <div id="game-status" role="status" aria-live="polite"></div>
         <aside id="debug-overlay" aria-label="Game diagnostics" hidden></aside>
+        <div id="crosshair" aria-hidden="true" hidden>+</div>
+        <div id="interaction-prompt" role="status" aria-live="polite" hidden></div>
         <div id="blocker">
             <section id="loading" aria-busy="true">
                 <h1 id="loading-title">Loading scene</h1>
@@ -20,6 +22,7 @@
                 <button id="play-button" type="button">Click to play</button>
                 <p>W, A, S, D = Move &middot; SHIFT = Move faster forward/backward &middot; SPACE = Jump &middot; MOUSE = Look around</p>
                 <p>F3 = Toggle debug overlay (position and FPS)</p>
+                <p>E = Open or close the door you are looking at</p>
             </div>
             <a id="editor-link" href="editor.html">Open scene editor</a>
         </div>

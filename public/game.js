@@ -3,12 +3,15 @@ import { PointerLockControls } from 'three/addons/controls/PointerLockControls.j
 import { CollisionWorld, PlayerCollider } from './player-collision.js';
 import { loadGameScene } from './scene-loading.js';
 import { DebugOverlay } from './debug-overlay.js';
+import { batchStaticAssets } from './static-batches.js';
+import { DoorInteractions } from './doors.js';
+import { StreetLampLights } from './street-lights.js';
 import './asset-loader.js';
 import './skyboxes.js';
 import './scene-lighting.js';
 
 var game = function(){
-    var scene, camera, renderer, controls, sceneLights;
+    var scene, camera, renderer, controls, sceneLights, streetLights;
     var skybox = null, skyResource = null;
     var skyStartedAt = 0, sceneLighting = null;
     var ready = false;
@@ -18,6 +21,7 @@ var game = function(){
     var playerHeight = 10;
     var collisionWorld = new CollisionWorld();
     var playerCollider = new PlayerCollider(collisionWorld, playerHeight);
+    var doors = new DoorInteractions(collisionWorld, document.getElementById('interaction-prompt'));
 
     var moveForward = false;
     var moveBackward = false;
@@ -49,12 +53,15 @@ var game = function(){
             prevTime = performance.now();
             instructions.style.display = 'none';
             blocker.style.display = 'none';
+            document.getElementById('crosshair').hidden = false;
         } );
 
         controls.addEventListener( 'unlock', function () {
             speedBoost = false;
             blocker.style.display = '';
             instructions.style.display = '';
+            document.getElementById('crosshair').hidden = true;
+            document.getElementById('interaction-prompt').hidden = true;
         } );
         
         scene.add( camera );
@@ -62,6 +69,7 @@ var game = function(){
         var onKeyDown = function ( event ) {
             debugOverlay.handleKey(event);
             if ( !controls.isLocked ) return;
+            doors.handleKey(event, camera, ready);
             speedBoost = event.shiftKey;
             switch ( event.keyCode ) {
                 case 38: // up
@@ -195,6 +203,7 @@ var game = function(){
         debugOverlay.addMetric('Z', function () { return camera.position.z.toFixed(2); });
 
         scene = new THREE.Scene();
+        streetLights = new StreetLampLights(scene);
         scene.background = new THREE.Color( 0x333333 );
         scene.fog = new THREE.Fog( 0x333333, 0, 750 );
 
@@ -220,9 +229,10 @@ var game = function(){
     
     function animate() {
         requestAnimationFrame( animate );
+        if ( !ready ) return;
+        var time = performance.now();
+        var delta = Math.min(( time - prevTime ) / 1000, 0.05);
         if ( controls.isLocked === true ) {
-            var time = performance.now();
-            var delta = Math.min(( time - prevTime ) / 1000, 0.05);
             velocity.x -= velocity.x * 10.0 * delta;
             velocity.z -= velocity.z * 10.0 * delta;
             velocity.y -= 9.8 * 100.0 * delta; // 100.0 = mass
@@ -243,6 +253,7 @@ var game = function(){
             prevTime = time;
         }
 
+        doors.update(delta, camera, controls.isLocked, playerCollider.capsule);
         var pinkie = scene.getObjectByName("Prop_Barrel_1", true);
         if(pinkie){
             pinkie.rotation.y += 0.01;
@@ -253,6 +264,7 @@ var game = function(){
             var daylight = SceneLighting.applyCycle(sceneLights, sceneLighting, skyFrame.elevation, skyFrame.azimuth);
             scene.fog.color.copy(nightFog).lerp(dayFog, daylight);
         }
+        streetLights.update(camera, SceneSkyboxes.nightFactor(skybox, skyFrame));
         renderer.render( scene, camera );
         debugOverlay.update(performance.now());
     }
@@ -264,6 +276,7 @@ var game = function(){
         var retry = document.getElementById('retry-loading');
         var manager = new THREE.LoadingManager();
         var objCache = new Map();
+        var staticAssets = [];
         retry.addEventListener('click', function () { window.location.reload(); });
 
         try {
@@ -295,7 +308,11 @@ var game = function(){
                     } else sceneLights.sun.position.set(20, 40, 25);
                     oldRenderer.dispose();
                 },
-                loadObject: function (entity) { return loadObj(entity, offset, manager, objCache); },
+                loadObject: async function (entity) {
+                    var object = await loadObj(entity, offset, manager, objCache);
+                    if (/\.obj$/i.test(entity.mesh) && entity.name !== 'Prop_Barrel_1' &&
+                        !object.userData.door?.interactable) staticAssets.push(object);
+                },
                 onProgress: function (state) {
                     if (state.phase === 'scene') {
                         message.textContent = 'Fetching scene data...';
@@ -309,8 +326,14 @@ var game = function(){
                     }
                 }
             });
+            if (staticAssets.length > 2000) {
+                message.textContent = 'Optimizing scene rendering...';
+                await new Promise(function (resolve) { setTimeout(resolve, 0); });
+                batchStaticAssets(scene, staticAssets);
+            }
             message.textContent = 'Preparing the first frame...';
             await new Promise(function (resolve) { requestAnimationFrame(resolve); });
+            streetLights.update(camera, SceneSkyboxes.nightFactor(skybox));
             if (renderer.isWebGPURenderer) await renderer.renderAsync(scene, camera);
             else renderer.render(scene, camera);
             ready = true;
@@ -350,7 +373,10 @@ var game = function(){
         obj.position.set(entity.position.x + offset.position.x, entity.position.y + offset.position.y, entity.position.z + offset.position.z);
         obj.scale.set(entity.scale.x + offset.scale.x, entity.scale.y + offset.scale.y, entity.scale.z + offset.scale.z);
         obj.rotation.set(entity.rotation.x + offset.rotation.x, entity.rotation.y + offset.rotation.y, entity.rotation.z + offset.rotation.z);
-        collisionWorld.add(obj);
+        var door = entity.door !== undefined ? doors.add(obj, entity.door) : null;
+        collisionWorld.add(obj, door?.settings.interactable ? door.pivot : null);
         scene.add(obj);
+        streetLights.register(obj, entity.mesh);
+        return obj;
     }
 }();

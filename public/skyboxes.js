@@ -90,6 +90,12 @@ import { SkyMesh, sky as skyNode } from 'three/addons/objects/SkyMesh.js';
         var x = THREE.MathUtils.clamp((elevation + 8) / 20, 0, 1);
         return x * x * (3 - 2 * x);
     }
+    function nightFactor(value, frame) {
+        if (!procedural(value)) return ['night', 'space'].includes(type(value)) ? 1 : 0;
+        var elevation = frame ? frame.elevation : value.timeOfDay.mode === 'cycle' ?
+            cycleAt(value.timeOfDay, 0).elevation : value.parameters.elevation;
+        return 1 - daylight(elevation);
+    }
     function makeStars(resource) {
         var coordinates = [], seed = 12037;
         function random() { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
@@ -220,6 +226,6 @@ import { SkyMesh, sky as skyNode } from 'three/addons/objects/SkyMesh.js';
     }
 
     globalThis.SceneSkyboxes = { skies: skies, parameters: parameters, type: type, procedural: procedural,
-        defaults: defaults, normalize: normalize, normalizeSky: normalizeSky, cycleAt: cycleAt, daylight: daylight, load: load, update: update,
+        defaults: defaults, normalize: normalize, normalizeSky: normalizeSky, cycleAt: cycleAt, daylight: daylight, nightFactor: nightFactor, load: load, update: update,
         apply: apply, dispose: dispose, tick: tick, prepare: prepare };
 }());

@@ -28,6 +28,7 @@ option { padding: 3px; }
 .footer { padding: 8px; background: #252b35; }
 .properties label { display: block; }
 .properties input { width: 100%; margin-top: 5px; }
+#door-settings input[type="checkbox"] { width: auto; margin: 8px 6px 0 0; }
 .lighting-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .lighting-grid label { font-size: 12px; }
 .lighting-grid input[type="color"] { height: 32px; padding: 2px; }

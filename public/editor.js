@@ -1,6 +1,8 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { TransformControls } from 'three/addons/controls/TransformControls.js';
+import { normalizeDoor } from './doors.js';
+import { StreetLampLights } from './street-lights.js';
 import './asset-loader.js';
 import './skyboxes.js';
 import './scene-lighting.js';
@@ -58,6 +60,7 @@ import './scene-lighting.js';
     }
 
     var scene = new THREE.Scene();
+    var streetLights = new StreetLampLights(scene);
     scene.background = new THREE.Color(0x252c37);
     var sceneLights = SceneLighting.create(scene);
     setLighting(lighting);
@@ -615,6 +618,11 @@ import './scene-lighting.js';
         $('name').value = multiple ? selection.length + ' objects' : selected.name;
         $('selected-mesh').textContent = multiple ? 'Transforms apply to the entire selection. Group rotation and scale are relative to the selection.' : 'Model: ' + selected.userData.mesh;
         $('selected-material').textContent = multiple ? 'Origin pivot: last selected model. Center pivot: combined bounding box. Scale factors affect model scales and spacing.' : selected.userData.material ? 'Material: ' + selected.userData.material : 'Material: embedded or none';
+        $('door-settings').hidden = multiple || !selected.userData.door;
+        if (!multiple && selected.userData.door) {
+            $('door-interactable').checked = selected.userData.door.interactable;
+            $('door-initially-open').checked = selected.userData.door.initiallyOpen;
+        }
         document.querySelectorAll('.axes input').forEach(function (input) {
             var value = input.dataset.property === 'position' ? position[input.dataset.axis] : target[input.dataset.property][input.dataset.axis];
             if (input.dataset.property === 'rotation') value = THREE.MathUtils.radToDeg(value);
@@ -672,6 +680,25 @@ import './scene-lighting.js';
     });
     $('name').addEventListener('change', flushNameEdit);
     $('name').addEventListener('blur', flushNameEdit);
+    ['interactable', 'initiallyOpen'].forEach(function (property) {
+        var input = $(property === 'interactable' ? 'door-interactable' : 'door-initially-open');
+        input.addEventListener('change', function () {
+            if (busy || selection.length !== 1 || !selected.userData.door) return;
+            var object = selected;
+            var before = normalizeDoor(object.userData.door);
+            var after = normalizeDoor(Object.assign({}, before, { [property]: this.checked }));
+            function apply(value) {
+                object.userData.door = normalizeDoor(value);
+                selectObjects([object]);
+            }
+            apply(after);
+            recordHistory({
+                label: 'door settings', refs: [object],
+                undo: function () { apply(before); },
+                redo: function () { apply(after); }
+            });
+        });
+    });
     document.querySelectorAll('[data-mode]').forEach(function (button) {
         button.addEventListener('click', function () {
             transform.setMode(button.dataset.mode);
@@ -714,10 +741,15 @@ import './scene-lighting.js';
         root.name = data.name;
         root.userData.mesh = data.mesh;
         root.userData.material = result.material;
+        if (data.door !== undefined) root.userData.door = normalizeDoor(data.door);
+        else if (/\/Wall_Prop_Door_(Simple|Ornate)\.obj$/i.test(data.mesh)) {
+            root.userData.door = normalizeDoor({ hinge: { x: 0.35, y: 0, z: 0.35 } });
+        }
         root.position.set(data.position.x, data.position.y, data.position.z);
         root.rotation.set(data.rotation.x, data.rotation.y, data.rotation.z);
         root.scale.set(data.scale.x, data.scale.y, data.scale.z);
         root.add(result.object);
+        streetLights.register(root, data.mesh);
         return root;
     }
 
@@ -824,7 +856,8 @@ import './scene-lighting.js';
             scale: vector(object.scale),
             rotation: vector(object.rotation),
             mesh: object.userData.mesh,
-            material: object.userData.material
+            material: object.userData.material,
+            door: object.userData.door ? normalizeDoor(object.userData.door) : undefined
         };
     }
 
@@ -866,7 +899,8 @@ import './scene-lighting.js';
                     mesh: data.mesh,
                     position: { x: data.position.x + offset, y: data.position.y, z: data.position.z + offset },
                     rotation: data.rotation,
-                    scale: data.scale
+                    scale: data.scale,
+                    door: data.door
                 }));
             }
             pasted.forEach(addToScene);
@@ -907,6 +941,7 @@ import './scene-lighting.js';
                 throw new Error('Invalid ' + property + ' at item ' + (index + 1) + '.');
             }
         });
+        normalizeDoor(item.door);
     }
 
     $('open').addEventListener('click', function () { if (!busy) $('open-file').click(); });
@@ -1019,6 +1054,7 @@ import './scene-lighting.js';
                 $('cycle-time').textContent = 'Current time: ' + String(Math.floor(minute / 60)).padStart(2, '0') + ':' + String(minute % 60).padStart(2, '0');
             }
         }
+        streetLights.update(camera, SceneSkyboxes.nightFactor(skybox, frame));
         mainRenderer.render(scene, camera);
         previewRenderer.render(previewScene, previewCamera);
     }

@@ -95,6 +95,12 @@
                 <label>Name <input id="name" type="text"></label>
                 <p id="selected-mesh" class="path"></p>
                 <p id="selected-material" class="path"></p>
+                <fieldset id="door-settings" hidden>
+                    <legend>Door</legend>
+                    <label><input id="door-interactable" type="checkbox"> Available for interaction (E)</label>
+                    <label><input id="door-initially-open" type="checkbox"> Starts open in the game</label>
+                    <p class="hint">The editor shows the closed pose for placement.</p>
+                </fieldset>
                 <fieldset><legend>Position</legend><div class="axes" data-property="position"></div></fieldset>
                 <fieldset><legend>Rotation (degrees)</legend><div class="axes" data-property="rotation"></div></fieldset>
                 <fieldset><legend>Scale</legend><div class="axes" data-property="scale"></div></fieldset>

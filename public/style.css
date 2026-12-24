@@ -10,6 +10,24 @@ body {
     font-family: arial;
 }
 canvas { width: 100%; height: 100% }
+#crosshair, #interaction-prompt {
+    position: fixed;
+    z-index: 3;
+    left: 50%;
+    color: #fff;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+}
+#crosshair {
+    top: 50%;
+    font: 20px monospace;
+    text-shadow: 0 1px 3px #000;
+}
+#interaction-prompt {
+    top: 60%;
+    padding: 8px 12px;
+    background: rgba(0, 0, 0, 0.8);
+}
 #debug-overlay {
     position: fixed;
     z-index: 3;
