@@ -14,6 +14,21 @@ test('normalizes legacy scene shapes without changing their objects', () => {
     assert.deepEqual(skies.normalize({ objects }), { skybox: null, objects });
 });
 
+test('scene documents preserve and validate their embedded gates and arrivals across JSON round trips', () => {
+    const source = {
+        skybox: null, objects: [],
+        arrivals: { start: { position: { x: 0, y: 0, z: 0 }, yaw: 0 } },
+        gates: [{
+            id: 'village', center: { x: 10, y: 0, z: 0 }, normal: { x: 1, y: 0, z: 0 },
+            halfWidth: 10, minY: 0, maxY: 20,
+            destination: { scene: 'entities/FertileSoil/modular_village.json', arrival: 'start' }
+        }]
+    };
+    assert.deepEqual(skies.normalize(JSON.parse(JSON.stringify(source))), source);
+    source.gates[0].normal.x = 0;
+    assert.throws(() => skies.normalize(source), /Invalid gate/);
+});
+
 test('procedural sky settings round-trip and missing parameters use defaults', () => {
     for (const type of ['sky', 'skymesh', 'skynode']) {
         const skybox = skies.defaults(type);

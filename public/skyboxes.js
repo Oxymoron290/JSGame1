@@ -4,6 +4,7 @@ import { normalWorldGeometry } from 'three/tsl';
 import { Sky } from 'three/addons/objects/Sky.js';
 import { SkyMesh, sky as skyNode } from 'three/addons/objects/SkyMesh.js';
 import { NightSky } from './night-sky.js';
+import { normalizeSceneTravel } from './scene-transitions.js';
 
 (function () {
     'use strict';
@@ -100,7 +101,14 @@ import { NightSky } from './night-sky.js';
     function normalize(data) {
         if (Array.isArray(data)) return { skybox: null, objects: data };
         if (!data || !Array.isArray(data.objects)) throw new Error('Scene JSON must contain an objects array.');
-        return { skybox: normalizeSky(data.skybox), objects: data.objects };
+        if (data.modelLabels !== undefined && typeof data.modelLabels !== 'boolean') {
+            throw new Error('Scene modelLabels must be a boolean.');
+        }
+        return {
+            skybox: normalizeSky(data.skybox), ...normalizeSceneTravel(data),
+            ...(data.modelLabels === undefined ? {} : { modelLabels: data.modelLabels }),
+            objects: data.objects
+        };
     }
     function load(value) {
         if (value === null || procedural(value)) return Promise.resolve(null);

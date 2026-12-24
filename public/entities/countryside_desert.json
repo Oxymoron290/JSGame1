@@ -20663,106 +20663,6 @@
       }
     },
     {
-      "name": "Desert hill 584",
-      "mesh": "assets/generated/countryside-desert/hill-1.obj",
-      "material": "assets/generated/countryside-desert/desert.mtl",
-      "position": {
-        "x": -138.116359,
-        "y": -7.8,
-        "z": -6022.440888
-      },
-      "scale": {
-        "x": 46,
-        "y": 70,
-        "z": 46
-      },
-      "rotation": {
-        "x": 0,
-        "y": 4.18879,
-        "z": 0
-      }
-    },
-    {
-      "name": "Desert rock 585",
-      "mesh": "assets/generated/countryside-desert/sandstone-2.obj",
-      "material": "assets/generated/countryside-desert/desert.mtl",
-      "position": {
-        "x": -266.026369,
-        "y": -0.8,
-        "z": -6059.293803
-      },
-      "scale": {
-        "x": 10,
-        "y": 20,
-        "z": 10
-      },
-      "rotation": {
-        "x": 0,
-        "y": 4.18879,
-        "z": 0
-      }
-    },
-    {
-      "name": "Desert rock 586",
-      "mesh": "assets/generated/countryside-desert/sandstone-2.obj",
-      "material": "assets/generated/countryside-desert/desert.mtl",
-      "position": {
-        "x": -212.421065,
-        "y": -0.8,
-        "z": -6058.922818
-      },
-      "scale": {
-        "x": 10,
-        "y": 36,
-        "z": 10
-      },
-      "rotation": {
-        "x": 0,
-        "y": 3.141593,
-        "z": 0
-      }
-    },
-    {
-      "name": "Desert hill 587",
-      "mesh": "assets/generated/countryside-desert/hill-2.obj",
-      "material": "assets/generated/countryside-desert/desert.mtl",
-      "position": {
-        "x": -382.584207,
-        "y": -7.8,
-        "z": -6083.359438
-      },
-      "scale": {
-        "x": 60,
-        "y": 50,
-        "z": 60
-      },
-      "rotation": {
-        "x": 0,
-        "y": 1.047198,
-        "z": 0
-      }
-    },
-    {
-      "name": "Desert hill 588",
-      "mesh": "assets/generated/countryside-desert/hill-1.obj",
-      "material": "assets/generated/countryside-desert/desert.mtl",
-      "position": {
-        "x": -137.931844,
-        "y": -7.8,
-        "z": -6096.40633
-      },
-      "scale": {
-        "x": 34,
-        "y": 50,
-        "z": 34
-      },
-      "rotation": {
-        "x": 0,
-        "y": 4.18879,
-        "z": 0
-      }
-    },
-    {
       "name": "Desert scrub 589",
       "mesh": "assets/generated/countryside-desert/scrub-4.obj",
       "material": "assets/generated/countryside-desert/desert.mtl",
@@ -89663,46 +89563,6 @@
       }
     },
     {
-      "name": "Desert scrub 4034",
-      "mesh": "assets/generated/countryside-desert/scrub-1.obj",
-      "material": "assets/generated/countryside-desert/desert.mtl",
-      "position": {
-        "x": -185.058445,
-        "y": 0.17,
-        "z": -6061.818798
-      },
-      "scale": {
-        "x": 1.2,
-        "y": 2,
-        "z": 1.2
-      },
-      "rotation": {
-        "x": 0,
-        "y": 3.141593,
-        "z": 0
-      }
-    },
-    {
-      "name": "Desert scrub 4035",
-      "mesh": "assets/generated/countryside-desert/scrub-1.obj",
-      "material": "assets/generated/countryside-desert/desert.mtl",
-      "position": {
-        "x": -173.299727,
-        "y": 0.17,
-        "z": -6065.216227
-      },
-      "scale": {
-        "x": 3,
-        "y": 3,
-        "z": 3
-      },
-      "rotation": {
-        "x": 0,
-        "y": 4.712389,
-        "z": 0
-      }
-    },
-    {
       "name": "Desert grass 4036",
       "mesh": "assets/generated/countryside-desert/dry-grass-2.obj",
       "material": "assets/generated/countryside-desert/desert.mtl",
@@ -89719,286 +89579,6 @@
       "rotation": {
         "x": 0,
         "y": 0,
-        "z": 0
-      }
-    },
-    {
-      "name": "Desert grass 4037",
-      "mesh": "assets/generated/countryside-desert/dry-grass-1.obj",
-      "material": "assets/generated/countryside-desert/desert.mtl",
-      "position": {
-        "x": -315.47687,
-        "y": 0.17,
-        "z": -6075.693817
-      },
-      "scale": {
-        "x": 2.4,
-        "y": 1.5,
-        "z": 2.4
-      },
-      "rotation": {
-        "x": 0,
-        "y": 4.712389,
-        "z": 0
-      }
-    },
-    {
-      "name": "Desert scrub 4038",
-      "mesh": "assets/generated/countryside-desert/scrub-1.obj",
-      "material": "assets/generated/countryside-desert/desert.mtl",
-      "position": {
-        "x": -304.441585,
-        "y": 0.17,
-        "z": -6066.662146
-      },
-      "scale": {
-        "x": 1.2,
-        "y": 4,
-        "z": 1.2
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0
-      }
-    },
-    {
-      "name": "Desert scrub 4039",
-      "mesh": "assets/generated/countryside-desert/scrub-2.obj",
-      "material": "assets/generated/countryside-desert/desert.mtl",
-      "position": {
-        "x": -303.182021,
-        "y": 0.17,
-        "z": -6084.857059
-      },
-      "scale": {
-        "x": 2.4,
-        "y": 4,
-        "z": 2.4
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0
-      }
-    },
-    {
-      "name": "Desert grass 4040",
-      "mesh": "assets/generated/countryside-desert/dry-grass-1.obj",
-      "material": "assets/generated/countryside-desert/desert.mtl",
-      "position": {
-        "x": -300.614361,
-        "y": 0.17,
-        "z": -6081.408911
-      },
-      "scale": {
-        "x": 2.4,
-        "y": 2,
-        "z": 2.4
-      },
-      "rotation": {
-        "x": 0,
-        "y": 4.712389,
-        "z": 0
-      }
-    },
-    {
-      "name": "Desert scrub 4041",
-      "mesh": "assets/generated/countryside-desert/scrub-2.obj",
-      "material": "assets/generated/countryside-desert/desert.mtl",
-      "position": {
-        "x": -303.018637,
-        "y": 0.17,
-        "z": -6074.59992
-      },
-      "scale": {
-        "x": 1.2,
-        "y": 3,
-        "z": 1.2
-      },
-      "rotation": {
-        "x": 0,
-        "y": 1.570796,
-        "z": 0
-      }
-    },
-    {
-      "name": "Desert scrub 4042",
-      "mesh": "assets/generated/countryside-desert/scrub-4.obj",
-      "material": "assets/generated/countryside-desert/desert.mtl",
-      "position": {
-        "x": -306.048843,
-        "y": 0.17,
-        "z": -6073.233515
-      },
-      "scale": {
-        "x": 2.4,
-        "y": 3,
-        "z": 2.4
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0
-      }
-    },
-    {
-      "name": "Desert grass 4043",
-      "mesh": "assets/generated/countryside-desert/dry-grass-1.obj",
-      "material": "assets/generated/countryside-desert/desert.mtl",
-      "position": {
-        "x": -297.989595,
-        "y": 0.17,
-        "z": -6074.453827
-      },
-      "scale": {
-        "x": 2.4,
-        "y": 1.5,
-        "z": 2.4
-      },
-      "rotation": {
-        "x": 0,
-        "y": 1.570796,
-        "z": 0
-      }
-    },
-    {
-      "name": "Desert grass 4044",
-      "mesh": "assets/generated/countryside-desert/dry-grass-2.obj",
-      "material": "assets/generated/countryside-desert/desert.mtl",
-      "position": {
-        "x": -201.233037,
-        "y": 0.17,
-        "z": -6076.7888
-      },
-      "scale": {
-        "x": 2.4,
-        "y": 1.5,
-        "z": 2.4
-      },
-      "rotation": {
-        "x": 0,
-        "y": 1.570796,
-        "z": 0
-      }
-    },
-    {
-      "name": "Desert grass 4045",
-      "mesh": "assets/generated/countryside-desert/dry-grass-2.obj",
-      "material": "assets/generated/countryside-desert/desert.mtl",
-      "position": {
-        "x": -189.987769,
-        "y": 0.17,
-        "z": -6068.060224
-      },
-      "scale": {
-        "x": 3,
-        "y": 2,
-        "z": 3
-      },
-      "rotation": {
-        "x": 0,
-        "y": 3.141593,
-        "z": 0
-      }
-    },
-    {
-      "name": "Desert scrub 4046",
-      "mesh": "assets/generated/countryside-desert/scrub-4.obj",
-      "material": "assets/generated/countryside-desert/desert.mtl",
-      "position": {
-        "x": -198.56398,
-        "y": 0.17,
-        "z": -6074.106007
-      },
-      "scale": {
-        "x": 1.2,
-        "y": 4,
-        "z": 1.2
-      },
-      "rotation": {
-        "x": 0,
-        "y": 3.141593,
-        "z": 0
-      }
-    },
-    {
-      "name": "Desert scrub 4047",
-      "mesh": "assets/generated/countryside-desert/scrub-2.obj",
-      "material": "assets/generated/countryside-desert/desert.mtl",
-      "position": {
-        "x": -197.386146,
-        "y": 0.17,
-        "z": -6073.398752
-      },
-      "scale": {
-        "x": 1.2,
-        "y": 2,
-        "z": 1.2
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0
-      }
-    },
-    {
-      "name": "Desert grass 4048",
-      "mesh": "assets/generated/countryside-desert/dry-grass-2.obj",
-      "material": "assets/generated/countryside-desert/desert.mtl",
-      "position": {
-        "x": -190.274467,
-        "y": 0.17,
-        "z": -6081.810436
-      },
-      "scale": {
-        "x": 1.8,
-        "y": 1,
-        "z": 1.8
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0
-      }
-    },
-    {
-      "name": "Desert grass 4049",
-      "mesh": "assets/generated/countryside-desert/dry-grass-1.obj",
-      "material": "assets/generated/countryside-desert/desert.mtl",
-      "position": {
-        "x": -103.758121,
-        "y": 0.17,
-        "z": -6106.977106
-      },
-      "scale": {
-        "x": 1.2,
-        "y": 1.5,
-        "z": 1.2
-      },
-      "rotation": {
-        "x": 0,
-        "y": 4.712389,
-        "z": 0
-      }
-    },
-    {
-      "name": "Desert scrub 4050",
-      "mesh": "assets/generated/countryside-desert/scrub-3.obj",
-      "material": "assets/generated/countryside-desert/desert.mtl",
-      "position": {
-        "x": -102.478652,
-        "y": 0.17,
-        "z": -6100.881873
-      },
-      "scale": {
-        "x": 1.2,
-        "y": 2,
-        "z": 1.2
-      },
-      "rotation": {
-        "x": 0,
-        "y": 3.141593,
         "z": 0
       }
     },
@@ -90035,6 +89615,6846 @@
           "angle": 0.20944,
           "duration": 0.9
         }
+      }
+    },
+    {
+      "name": "Desert city entrance east gatehouse",
+      "mesh": "assets/generated/town-fortifications/gatehouse.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -273.094443,
+        "y": 0.45,
+        "z": -6207.603996
+      },
+      "scale": {
+        "x": 4.8,
+        "y": 6.101695,
+        "z": 6
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance east gate parapet -1",
+      "mesh": "assets/generated/town-fortifications/stone-block.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -242.853843,
+        "y": 74.7,
+        "z": -6202.966532
+      },
+      "scale": {
+        "x": 1.5,
+        "y": 4.5,
+        "z": 60
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance east gate parapet 1",
+      "mesh": "assets/generated/town-fortifications/stone-block.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -242.311283,
+        "y": 74.7,
+        "z": -6190.978803
+      },
+      "scale": {
+        "x": 1.5,
+        "y": 4.5,
+        "z": 60
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance east gate raised portcullis",
+      "mesh": "assets/generated/town-fortifications/portcullis.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -222.103892,
+        "y": 48.45,
+        "z": -6183.885192
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance east gate lowered drawbridge",
+      "mesh": "assets/generated/town-fortifications/drawbridge.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -242.040003,
+        "y": 0.65,
+        "z": -6184.984939
+      },
+      "scale": {
+        "x": 8,
+        "y": 4,
+        "z": 4.8
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge deck 761 -15",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Floor_Straight_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -226.829276,
+        "y": 2.85,
+        "z": -6180.668252
+      },
+      "scale": {
+        "x": 10,
+        "y": 10,
+        "z": 10
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge deck 761 -5",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Floor_Straight_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -236.81905,
+        "y": 2.85,
+        "z": -6180.216119
+      },
+      "scale": {
+        "x": 10,
+        "y": 10,
+        "z": 10
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge deck 761 5",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Floor_Straight_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -246.808823,
+        "y": 2.85,
+        "z": -6179.763986
+      },
+      "scale": {
+        "x": 10,
+        "y": 10,
+        "z": 10
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge deck 761 15",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Floor_Straight_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -256.798597,
+        "y": 2.85,
+        "z": -6179.311853
+      },
+      "scale": {
+        "x": 10,
+        "y": 10,
+        "z": 10
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge deck 771 -15",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Floor_Straight_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -226.377143,
+        "y": 2.85,
+        "z": -6170.678479
+      },
+      "scale": {
+        "x": 10,
+        "y": 10,
+        "z": 10
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge deck 771 -5",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Floor_Straight_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -236.366917,
+        "y": 2.85,
+        "z": -6170.226346
+      },
+      "scale": {
+        "x": 10,
+        "y": 10,
+        "z": 10
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge deck 771 5",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Floor_Straight_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -246.35669,
+        "y": 2.85,
+        "z": -6169.774212
+      },
+      "scale": {
+        "x": 10,
+        "y": 10,
+        "z": 10
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge deck 771 15",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Floor_Straight_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -256.346464,
+        "y": 2.85,
+        "z": -6169.322079
+      },
+      "scale": {
+        "x": 10,
+        "y": 10,
+        "z": 10
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge deck 781 -15",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Floor_Straight_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -225.92501,
+        "y": 2.85,
+        "z": -6160.688705
+      },
+      "scale": {
+        "x": 10,
+        "y": 10,
+        "z": 10
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge deck 781 -5",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Floor_Straight_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -235.914784,
+        "y": 2.85,
+        "z": -6160.236572
+      },
+      "scale": {
+        "x": 10,
+        "y": 10,
+        "z": 10
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge deck 781 5",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Floor_Straight_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -245.904557,
+        "y": 2.85,
+        "z": -6159.784439
+      },
+      "scale": {
+        "x": 10,
+        "y": 10,
+        "z": 10
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge deck 781 15",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Floor_Straight_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -255.894331,
+        "y": 2.85,
+        "z": -6159.332306
+      },
+      "scale": {
+        "x": 10,
+        "y": 10,
+        "z": 10
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge deck 791 -15",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Floor_Straight_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -225.472877,
+        "y": 2.85,
+        "z": -6150.698932
+      },
+      "scale": {
+        "x": 10,
+        "y": 10,
+        "z": 10
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge deck 791 -5",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Floor_Straight_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -235.46265,
+        "y": 2.85,
+        "z": -6150.246798
+      },
+      "scale": {
+        "x": 10,
+        "y": 10,
+        "z": 10
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge deck 791 5",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Floor_Straight_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -245.452424,
+        "y": 2.85,
+        "z": -6149.794665
+      },
+      "scale": {
+        "x": 10,
+        "y": 10,
+        "z": 10
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge deck 791 15",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Floor_Straight_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -255.442197,
+        "y": 2.85,
+        "z": -6149.342532
+      },
+      "scale": {
+        "x": 10,
+        "y": 10,
+        "z": 10
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge deck 801 -15",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Floor_Straight_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -225.020744,
+        "y": 2.85,
+        "z": -6140.709158
+      },
+      "scale": {
+        "x": 10,
+        "y": 10,
+        "z": 10
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge deck 801 -5",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Floor_Straight_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -235.010517,
+        "y": 2.85,
+        "z": -6140.257025
+      },
+      "scale": {
+        "x": 10,
+        "y": 10,
+        "z": 10
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge deck 801 5",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Floor_Straight_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -245.000291,
+        "y": 2.85,
+        "z": -6139.804892
+      },
+      "scale": {
+        "x": 10,
+        "y": 10,
+        "z": 10
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge deck 801 15",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Floor_Straight_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -254.990064,
+        "y": 2.85,
+        "z": -6139.352759
+      },
+      "scale": {
+        "x": 10,
+        "y": 10,
+        "z": 10
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge deck 811 -15",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Floor_Straight_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -224.568611,
+        "y": 2.85,
+        "z": -6130.719385
+      },
+      "scale": {
+        "x": 10,
+        "y": 10,
+        "z": 10
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge deck 811 -5",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Floor_Straight_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -234.558384,
+        "y": 2.85,
+        "z": -6130.267251
+      },
+      "scale": {
+        "x": 10,
+        "y": 10,
+        "z": 10
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge deck 811 5",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Floor_Straight_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -244.548158,
+        "y": 2.85,
+        "z": -6129.815118
+      },
+      "scale": {
+        "x": 10,
+        "y": 10,
+        "z": 10
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge deck 811 15",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Floor_Straight_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -254.537931,
+        "y": 2.85,
+        "z": -6129.362985
+      },
+      "scale": {
+        "x": 10,
+        "y": 10,
+        "z": 10
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge deck 821 -15",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Floor_Straight_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -224.116477,
+        "y": 2.85,
+        "z": -6120.729611
+      },
+      "scale": {
+        "x": 10,
+        "y": 10,
+        "z": 10
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge deck 821 -5",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Floor_Straight_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -234.106251,
+        "y": 2.85,
+        "z": -6120.277478
+      },
+      "scale": {
+        "x": 10,
+        "y": 10,
+        "z": 10
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge deck 821 5",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Floor_Straight_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -244.096024,
+        "y": 2.85,
+        "z": -6119.825345
+      },
+      "scale": {
+        "x": 10,
+        "y": 10,
+        "z": 10
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge deck 821 15",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Floor_Straight_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -254.085798,
+        "y": 2.85,
+        "z": -6119.373212
+      },
+      "scale": {
+        "x": 10,
+        "y": 10,
+        "z": 10
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge deck 831 -15",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Floor_Straight_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -223.664344,
+        "y": 2.85,
+        "z": -6110.739837
+      },
+      "scale": {
+        "x": 10,
+        "y": 10,
+        "z": 10
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge deck 831 -5",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Floor_Straight_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -233.654118,
+        "y": 2.85,
+        "z": -6110.287704
+      },
+      "scale": {
+        "x": 10,
+        "y": 10,
+        "z": 10
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge deck 831 5",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Floor_Straight_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -243.643891,
+        "y": 2.85,
+        "z": -6109.835571
+      },
+      "scale": {
+        "x": 10,
+        "y": 10,
+        "z": 10
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge deck 831 15",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Floor_Straight_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -253.633665,
+        "y": 2.85,
+        "z": -6109.383438
+      },
+      "scale": {
+        "x": 10,
+        "y": 10,
+        "z": 10
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge deck 841 -15",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Floor_Straight_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -223.212211,
+        "y": 2.85,
+        "z": -6100.750064
+      },
+      "scale": {
+        "x": 10,
+        "y": 10,
+        "z": 10
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge deck 841 -5",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Floor_Straight_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -233.201985,
+        "y": 2.85,
+        "z": -6100.297931
+      },
+      "scale": {
+        "x": 10,
+        "y": 10,
+        "z": 10
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge deck 841 5",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Floor_Straight_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -243.191758,
+        "y": 2.85,
+        "z": -6099.845798
+      },
+      "scale": {
+        "x": 10,
+        "y": 10,
+        "z": 10
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge deck 841 15",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Floor_Straight_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -253.181532,
+        "y": 2.85,
+        "z": -6099.393664
+      },
+      "scale": {
+        "x": 10,
+        "y": 10,
+        "z": 10
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge post -1 756",
+      "mesh": "assets/generated/town-fortifications/wood-block.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -223.059433,
+        "y": 5.85,
+        "z": -6185.843992
+      },
+      "scale": {
+        "x": 0.8,
+        "y": 8,
+        "z": 0.8
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge post -1 766",
+      "mesh": "assets/generated/town-fortifications/wood-block.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -222.6073,
+        "y": 5.85,
+        "z": -6175.854219
+      },
+      "scale": {
+        "x": 0.8,
+        "y": 8,
+        "z": 0.8
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge post -1 776",
+      "mesh": "assets/generated/town-fortifications/wood-block.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -222.155167,
+        "y": 5.85,
+        "z": -6165.864445
+      },
+      "scale": {
+        "x": 0.8,
+        "y": 8,
+        "z": 0.8
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge post -1 786",
+      "mesh": "assets/generated/town-fortifications/wood-block.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -221.703034,
+        "y": 5.85,
+        "z": -6155.874672
+      },
+      "scale": {
+        "x": 0.8,
+        "y": 8,
+        "z": 0.8
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge post -1 796",
+      "mesh": "assets/generated/town-fortifications/wood-block.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -221.250901,
+        "y": 5.85,
+        "z": -6145.884898
+      },
+      "scale": {
+        "x": 0.8,
+        "y": 8,
+        "z": 0.8
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge post -1 806",
+      "mesh": "assets/generated/town-fortifications/wood-block.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -220.798768,
+        "y": 5.85,
+        "z": -6135.895125
+      },
+      "scale": {
+        "x": 0.8,
+        "y": 8,
+        "z": 0.8
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge post -1 816",
+      "mesh": "assets/generated/town-fortifications/wood-block.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -220.346635,
+        "y": 5.85,
+        "z": -6125.905351
+      },
+      "scale": {
+        "x": 0.8,
+        "y": 8,
+        "z": 0.8
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge post -1 826",
+      "mesh": "assets/generated/town-fortifications/wood-block.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -219.894501,
+        "y": 5.85,
+        "z": -6115.915577
+      },
+      "scale": {
+        "x": 0.8,
+        "y": 8,
+        "z": 0.8
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge post -1 836",
+      "mesh": "assets/generated/town-fortifications/wood-block.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -219.442368,
+        "y": 5.85,
+        "z": -6105.925804
+      },
+      "scale": {
+        "x": 0.8,
+        "y": 8,
+        "z": 0.8
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge rail -1",
+      "mesh": "assets/generated/town-fortifications/wood-block.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -221.250901,
+        "y": 9.45,
+        "z": -6145.884898
+      },
+      "scale": {
+        "x": 80,
+        "y": 0.8,
+        "z": 0.8
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 0",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -223.967984,
+        "y": 46.45,
+        "z": -6183.800824
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 1",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -223.933132,
+        "y": 46.002083,
+        "z": -6183.03078
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 2",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -223.89828,
+        "y": 45.554167,
+        "z": -6182.260734
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 3",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -223.863428,
+        "y": 45.10625,
+        "z": -6181.490689
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 4",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -223.828576,
+        "y": 44.658333,
+        "z": -6180.720644
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 5",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -223.793724,
+        "y": 44.210417,
+        "z": -6179.950599
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 6",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -223.758873,
+        "y": 43.7625,
+        "z": -6179.180554
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 7",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -223.724021,
+        "y": 43.314583,
+        "z": -6178.410509
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 8",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -223.689169,
+        "y": 42.866667,
+        "z": -6177.640464
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 9",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -223.654317,
+        "y": 42.41875,
+        "z": -6176.870419
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 10",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -223.619465,
+        "y": 41.970833,
+        "z": -6176.100374
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 11",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -223.584613,
+        "y": 41.522917,
+        "z": -6175.330328
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 12",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -223.549761,
+        "y": 41.075,
+        "z": -6174.560284
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 13",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -223.514909,
+        "y": 40.627083,
+        "z": -6173.790239
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 14",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -223.480057,
+        "y": 40.179167,
+        "z": -6173.020193
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 15",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -223.445205,
+        "y": 39.73125,
+        "z": -6172.250149
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 16",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -223.410353,
+        "y": 39.283333,
+        "z": -6171.480104
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 17",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -223.375501,
+        "y": 38.835417,
+        "z": -6170.710058
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 18",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -223.340649,
+        "y": 38.3875,
+        "z": -6169.940013
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 19",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -223.305797,
+        "y": 37.939583,
+        "z": -6169.169969
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 20",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -223.270946,
+        "y": 37.491667,
+        "z": -6168.399923
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 21",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -223.236094,
+        "y": 37.04375,
+        "z": -6167.629878
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 22",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -223.201242,
+        "y": 36.595833,
+        "z": -6166.859834
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 23",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -223.16639,
+        "y": 36.147917,
+        "z": -6166.089788
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 24",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -223.131538,
+        "y": 35.7,
+        "z": -6165.319743
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 25",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -223.096686,
+        "y": 35.252083,
+        "z": -6164.549698
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 26",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -223.061834,
+        "y": 34.804167,
+        "z": -6163.779653
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 27",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -223.026982,
+        "y": 34.35625,
+        "z": -6163.009608
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 28",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -222.99213,
+        "y": 33.908333,
+        "z": -6162.239563
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 29",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -222.957278,
+        "y": 33.460417,
+        "z": -6161.469518
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 30",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -222.922426,
+        "y": 33.0125,
+        "z": -6160.699473
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 31",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -222.887574,
+        "y": 32.564583,
+        "z": -6159.929428
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 32",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -222.852722,
+        "y": 32.116667,
+        "z": -6159.159383
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 33",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -222.81787,
+        "y": 31.66875,
+        "z": -6158.389338
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 34",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -222.783019,
+        "y": 31.220833,
+        "z": -6157.619293
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 35",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -222.748167,
+        "y": 30.772917,
+        "z": -6156.849247
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 36",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -222.713315,
+        "y": 30.325,
+        "z": -6156.079203
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 37",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -222.678463,
+        "y": 29.877083,
+        "z": -6155.309158
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 38",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -222.643611,
+        "y": 29.429167,
+        "z": -6154.539112
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 39",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -222.608759,
+        "y": 28.98125,
+        "z": -6153.769068
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 40",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -222.573907,
+        "y": 28.533333,
+        "z": -6152.999023
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 41",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -222.539055,
+        "y": 28.085417,
+        "z": -6152.228977
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 42",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -222.504203,
+        "y": 27.6375,
+        "z": -6151.458932
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 43",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -222.469351,
+        "y": 27.189583,
+        "z": -6150.688888
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 44",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -222.434499,
+        "y": 26.741667,
+        "z": -6149.918842
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 45",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -222.399647,
+        "y": 26.29375,
+        "z": -6149.148797
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 46",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -222.364795,
+        "y": 25.845833,
+        "z": -6148.378753
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 47",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -222.329943,
+        "y": 25.397917,
+        "z": -6147.608707
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 48",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -222.295092,
+        "y": 24.95,
+        "z": -6146.838662
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 49",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -222.26024,
+        "y": 24.502083,
+        "z": -6146.068617
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 50",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -222.225388,
+        "y": 24.054167,
+        "z": -6145.298572
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 51",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -222.190536,
+        "y": 23.60625,
+        "z": -6144.528527
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 52",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -222.155684,
+        "y": 23.158333,
+        "z": -6143.758482
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 53",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -222.120832,
+        "y": 22.710417,
+        "z": -6142.988437
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 54",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -222.08598,
+        "y": 22.2625,
+        "z": -6142.218392
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 55",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -222.051128,
+        "y": 21.814583,
+        "z": -6141.448347
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 56",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -222.016276,
+        "y": 21.366667,
+        "z": -6140.678301
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 57",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -221.981424,
+        "y": 20.91875,
+        "z": -6139.908257
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 58",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -221.946572,
+        "y": 20.470833,
+        "z": -6139.138212
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 59",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -221.91172,
+        "y": 20.022917,
+        "z": -6138.368166
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 60",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -221.876868,
+        "y": 19.575,
+        "z": -6137.598122
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 61",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -221.842016,
+        "y": 19.127083,
+        "z": -6136.828077
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 62",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -221.807164,
+        "y": 18.679167,
+        "z": -6136.058031
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 63",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -221.772313,
+        "y": 18.23125,
+        "z": -6135.287986
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 64",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -221.737461,
+        "y": 17.783333,
+        "z": -6134.517942
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 65",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -221.702609,
+        "y": 17.335417,
+        "z": -6133.747896
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 66",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -221.667757,
+        "y": 16.8875,
+        "z": -6132.977851
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 67",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -221.632905,
+        "y": 16.439583,
+        "z": -6132.207807
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 68",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -221.598053,
+        "y": 15.991667,
+        "z": -6131.437761
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 69",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -221.563201,
+        "y": 15.54375,
+        "z": -6130.667716
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 70",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -221.528349,
+        "y": 15.095833,
+        "z": -6129.897671
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 71",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -221.493497,
+        "y": 14.647917,
+        "z": -6129.127626
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 72",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -221.458645,
+        "y": 14.2,
+        "z": -6128.357581
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 73",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -221.423793,
+        "y": 13.752083,
+        "z": -6127.587536
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 74",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -221.388941,
+        "y": 13.304167,
+        "z": -6126.817491
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 75",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -221.354089,
+        "y": 12.85625,
+        "z": -6126.047446
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 76",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -221.319237,
+        "y": 12.408333,
+        "z": -6125.277401
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 77",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -221.284386,
+        "y": 11.960417,
+        "z": -6124.507356
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 78",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -221.249534,
+        "y": 11.5125,
+        "z": -6123.737311
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 79",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -221.214682,
+        "y": 11.064583,
+        "z": -6122.967266
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 80",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -221.17983,
+        "y": 10.616667,
+        "z": -6122.19722
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 81",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -221.144978,
+        "y": 10.16875,
+        "z": -6121.427176
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 82",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -221.110126,
+        "y": 9.720833,
+        "z": -6120.657131
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 83",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -221.075274,
+        "y": 9.272917,
+        "z": -6119.887085
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 84",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -221.040422,
+        "y": 8.825,
+        "z": -6119.117041
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 85",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -221.00557,
+        "y": 8.377083,
+        "z": -6118.346996
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 86",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -220.970718,
+        "y": 7.929167,
+        "z": -6117.57695
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 87",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -220.935866,
+        "y": 7.48125,
+        "z": -6116.806905
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 88",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -220.901014,
+        "y": 7.033333,
+        "z": -6116.036861
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 89",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -220.866162,
+        "y": 6.585417,
+        "z": -6115.266815
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 90",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -220.83131,
+        "y": 6.1375,
+        "z": -6114.49677
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 91",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -220.796459,
+        "y": 5.689583,
+        "z": -6113.726726
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 92",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -220.761607,
+        "y": 5.241667,
+        "z": -6112.95668
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 93",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -220.726755,
+        "y": 4.79375,
+        "z": -6112.186635
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 94",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -220.691903,
+        "y": 4.345833,
+        "z": -6111.41659
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 95",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -220.657051,
+        "y": 3.897917,
+        "z": -6110.646545
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain -1 link 96",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -220.622199,
+        "y": 3.45,
+        "z": -6109.8765
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge post 1 756",
+      "mesh": "assets/generated/town-fortifications/wood-block.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -261.020573,
+        "y": 5.85,
+        "z": -6184.125886
+      },
+      "scale": {
+        "x": 0.8,
+        "y": 8,
+        "z": 0.8
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge post 1 766",
+      "mesh": "assets/generated/town-fortifications/wood-block.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -260.56844,
+        "y": 5.85,
+        "z": -6174.136113
+      },
+      "scale": {
+        "x": 0.8,
+        "y": 8,
+        "z": 0.8
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge post 1 776",
+      "mesh": "assets/generated/town-fortifications/wood-block.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -260.116307,
+        "y": 5.85,
+        "z": -6164.146339
+      },
+      "scale": {
+        "x": 0.8,
+        "y": 8,
+        "z": 0.8
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge post 1 786",
+      "mesh": "assets/generated/town-fortifications/wood-block.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -259.664173,
+        "y": 5.85,
+        "z": -6154.156566
+      },
+      "scale": {
+        "x": 0.8,
+        "y": 8,
+        "z": 0.8
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge post 1 796",
+      "mesh": "assets/generated/town-fortifications/wood-block.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -259.21204,
+        "y": 5.85,
+        "z": -6144.166792
+      },
+      "scale": {
+        "x": 0.8,
+        "y": 8,
+        "z": 0.8
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge post 1 806",
+      "mesh": "assets/generated/town-fortifications/wood-block.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -258.759907,
+        "y": 5.85,
+        "z": -6134.177019
+      },
+      "scale": {
+        "x": 0.8,
+        "y": 8,
+        "z": 0.8
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge post 1 816",
+      "mesh": "assets/generated/town-fortifications/wood-block.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -258.307774,
+        "y": 5.85,
+        "z": -6124.187245
+      },
+      "scale": {
+        "x": 0.8,
+        "y": 8,
+        "z": 0.8
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge post 1 826",
+      "mesh": "assets/generated/town-fortifications/wood-block.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -257.855641,
+        "y": 5.85,
+        "z": -6114.197471
+      },
+      "scale": {
+        "x": 0.8,
+        "y": 8,
+        "z": 0.8
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge post 1 836",
+      "mesh": "assets/generated/town-fortifications/wood-block.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -257.403508,
+        "y": 5.85,
+        "z": -6104.207698
+      },
+      "scale": {
+        "x": 0.8,
+        "y": 8,
+        "z": 0.8
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge rail 1",
+      "mesh": "assets/generated/town-fortifications/wood-block.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -259.21204,
+        "y": 9.45,
+        "z": -6144.166792
+      },
+      "scale": {
+        "x": 80,
+        "y": 0.8,
+        "z": 0.8
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 0",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -259.931169,
+        "y": 46.45,
+        "z": -6182.173145
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 1",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -259.896317,
+        "y": 46.002083,
+        "z": -6181.4031
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 2",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -259.861465,
+        "y": 45.554167,
+        "z": -6180.633055
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 3",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -259.826613,
+        "y": 45.10625,
+        "z": -6179.86301
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 4",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -259.791761,
+        "y": 44.658333,
+        "z": -6179.092965
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 5",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -259.756909,
+        "y": 44.210417,
+        "z": -6178.322919
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 6",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -259.722057,
+        "y": 43.7625,
+        "z": -6177.552875
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 7",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -259.687205,
+        "y": 43.314583,
+        "z": -6176.78283
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 8",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -259.652353,
+        "y": 42.866667,
+        "z": -6176.012784
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 9",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -259.617502,
+        "y": 42.41875,
+        "z": -6175.24274
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 10",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -259.58265,
+        "y": 41.970833,
+        "z": -6174.472695
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 11",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -259.547798,
+        "y": 41.522917,
+        "z": -6173.702649
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 12",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -259.512946,
+        "y": 41.075,
+        "z": -6172.932604
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 13",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -259.478094,
+        "y": 40.627083,
+        "z": -6172.16256
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 14",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -259.443242,
+        "y": 40.179167,
+        "z": -6171.392514
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 15",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -259.40839,
+        "y": 39.73125,
+        "z": -6170.622469
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 16",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -259.373538,
+        "y": 39.283333,
+        "z": -6169.852425
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 17",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -259.338686,
+        "y": 38.835417,
+        "z": -6169.082379
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 18",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -259.303834,
+        "y": 38.3875,
+        "z": -6168.312334
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 19",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -259.268982,
+        "y": 37.939583,
+        "z": -6167.542289
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 20",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -259.23413,
+        "y": 37.491667,
+        "z": -6166.772244
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 21",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -259.199278,
+        "y": 37.04375,
+        "z": -6166.002199
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 22",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -259.164426,
+        "y": 36.595833,
+        "z": -6165.232154
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 23",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -259.129575,
+        "y": 36.147917,
+        "z": -6164.462109
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 24",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -259.094723,
+        "y": 35.7,
+        "z": -6163.692064
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 25",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -259.059871,
+        "y": 35.252083,
+        "z": -6162.922019
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 26",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -259.025019,
+        "y": 34.804167,
+        "z": -6162.151973
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 27",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -258.990167,
+        "y": 34.35625,
+        "z": -6161.381929
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 28",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -258.955315,
+        "y": 33.908333,
+        "z": -6160.611884
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 29",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -258.920463,
+        "y": 33.460417,
+        "z": -6159.841838
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 30",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -258.885611,
+        "y": 33.0125,
+        "z": -6159.071794
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 31",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -258.850759,
+        "y": 32.564583,
+        "z": -6158.301749
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 32",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -258.815907,
+        "y": 32.116667,
+        "z": -6157.531703
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 33",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -258.781055,
+        "y": 31.66875,
+        "z": -6156.761658
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 34",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -258.746203,
+        "y": 31.220833,
+        "z": -6155.991614
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 35",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -258.711351,
+        "y": 30.772917,
+        "z": -6155.221568
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 36",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -258.676499,
+        "y": 30.325,
+        "z": -6154.451523
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 37",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -258.641648,
+        "y": 29.877083,
+        "z": -6153.681479
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 38",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -258.606796,
+        "y": 29.429167,
+        "z": -6152.911433
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 39",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -258.571944,
+        "y": 28.98125,
+        "z": -6152.141388
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 40",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -258.537092,
+        "y": 28.533333,
+        "z": -6151.371343
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 41",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -258.50224,
+        "y": 28.085417,
+        "z": -6150.601298
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 42",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -258.467388,
+        "y": 27.6375,
+        "z": -6149.831253
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 43",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -258.432536,
+        "y": 27.189583,
+        "z": -6149.061208
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 44",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -258.397684,
+        "y": 26.741667,
+        "z": -6148.291163
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 45",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -258.362832,
+        "y": 26.29375,
+        "z": -6147.521118
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 46",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -258.32798,
+        "y": 25.845833,
+        "z": -6146.751073
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 47",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -258.293128,
+        "y": 25.397917,
+        "z": -6145.981028
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 48",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -258.258276,
+        "y": 24.95,
+        "z": -6145.210983
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 49",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -258.223424,
+        "y": 24.502083,
+        "z": -6144.440938
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 50",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -258.188572,
+        "y": 24.054167,
+        "z": -6143.670892
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 51",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -258.153721,
+        "y": 23.60625,
+        "z": -6142.900848
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 52",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -258.118869,
+        "y": 23.158333,
+        "z": -6142.130803
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 53",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -258.084017,
+        "y": 22.710417,
+        "z": -6141.360757
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 54",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -258.049165,
+        "y": 22.2625,
+        "z": -6140.590713
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 55",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -258.014313,
+        "y": 21.814583,
+        "z": -6139.820668
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 56",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -257.979461,
+        "y": 21.366667,
+        "z": -6139.050622
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 57",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -257.944609,
+        "y": 20.91875,
+        "z": -6138.280577
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 58",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -257.909757,
+        "y": 20.470833,
+        "z": -6137.510533
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 59",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -257.874905,
+        "y": 20.022917,
+        "z": -6136.740487
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 60",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -257.840053,
+        "y": 19.575,
+        "z": -6135.970442
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 61",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -257.805201,
+        "y": 19.127083,
+        "z": -6135.200398
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 62",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -257.770349,
+        "y": 18.679167,
+        "z": -6134.430352
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 63",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -257.735497,
+        "y": 18.23125,
+        "z": -6133.660307
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 64",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -257.700645,
+        "y": 17.783333,
+        "z": -6132.890262
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 65",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -257.665793,
+        "y": 17.335417,
+        "z": -6132.120217
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 66",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -257.630942,
+        "y": 16.8875,
+        "z": -6131.350172
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 67",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -257.59609,
+        "y": 16.439583,
+        "z": -6130.580127
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 68",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -257.561238,
+        "y": 15.991667,
+        "z": -6129.810082
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 69",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -257.526386,
+        "y": 15.54375,
+        "z": -6129.040037
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 70",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -257.491534,
+        "y": 15.095833,
+        "z": -6128.269992
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 71",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -257.456682,
+        "y": 14.647917,
+        "z": -6127.499946
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 72",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -257.42183,
+        "y": 14.2,
+        "z": -6126.729902
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 73",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -257.386978,
+        "y": 13.752083,
+        "z": -6125.959857
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 74",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -257.352126,
+        "y": 13.304167,
+        "z": -6125.189811
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 75",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -257.317274,
+        "y": 12.85625,
+        "z": -6124.419767
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 76",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -257.282422,
+        "y": 12.408333,
+        "z": -6123.649722
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 77",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -257.24757,
+        "y": 11.960417,
+        "z": -6122.879676
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 78",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -257.212718,
+        "y": 11.5125,
+        "z": -6122.109631
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 79",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -257.177866,
+        "y": 11.064583,
+        "z": -6121.339587
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 80",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -257.143015,
+        "y": 10.616667,
+        "z": -6120.569541
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 81",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -257.108163,
+        "y": 10.16875,
+        "z": -6119.799496
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 82",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -257.073311,
+        "y": 9.720833,
+        "z": -6119.029452
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 83",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -257.038459,
+        "y": 9.272917,
+        "z": -6118.259406
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 84",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -257.003607,
+        "y": 8.825,
+        "z": -6117.489361
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 85",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -256.968755,
+        "y": 8.377083,
+        "z": -6116.719316
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 86",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -256.933903,
+        "y": 7.929167,
+        "z": -6115.949271
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 87",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -256.899051,
+        "y": 7.48125,
+        "z": -6115.179226
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 88",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -256.864199,
+        "y": 7.033333,
+        "z": -6114.409181
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 89",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -256.829347,
+        "y": 6.585417,
+        "z": -6113.639136
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 90",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -256.794495,
+        "y": 6.1375,
+        "z": -6112.869091
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 91",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -256.759643,
+        "y": 5.689583,
+        "z": -6112.099046
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 92",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -256.724791,
+        "y": 5.241667,
+        "z": -6111.329001
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 93",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -256.689939,
+        "y": 4.79375,
+        "z": -6110.558956
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 94",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -256.655088,
+        "y": 4.345833,
+        "z": -6109.788911
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 95",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -256.620236,
+        "y": 3.897917,
+        "z": -6109.018865
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 2.096744,
+        "y": -0.022718,
+        "z": -0.039112
+      }
+    },
+    {
+      "name": "Desert city entrance drawbridge chain 1 link 96",
+      "mesh": "assets/generated/town-fortifications/chain-link.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -256.585384,
+        "y": 3.45,
+        "z": -6108.248821
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": -2.097189
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 665 -35",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -208.579731,
+        "y": 0.47,
+        "z": -6275.089935
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 665 -25",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -218.569504,
+        "y": 0.47,
+        "z": -6274.637801
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 665 -15",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -228.559278,
+        "y": 0.47,
+        "z": -6274.185668
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 665 -5",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -238.549051,
+        "y": 0.47,
+        "z": -6273.733535
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 665 5",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -248.538825,
+        "y": 0.47,
+        "z": -6273.281402
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 665 15",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -258.528598,
+        "y": 0.47,
+        "z": -6272.829269
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 665 25",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -268.518372,
+        "y": 0.47,
+        "z": -6272.377136
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 665 35",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -278.508146,
+        "y": 0.47,
+        "z": -6271.925003
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 675 -35",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -208.127598,
+        "y": 0.47,
+        "z": -6265.100161
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 675 -25",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -218.117371,
+        "y": 0.47,
+        "z": -6264.648028
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 675 -15",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -228.107145,
+        "y": 0.47,
+        "z": -6264.195895
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 675 -5",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -238.096918,
+        "y": 0.47,
+        "z": -6263.743762
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 675 5",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -248.086692,
+        "y": 0.47,
+        "z": -6263.291628
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 675 15",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -258.076465,
+        "y": 0.47,
+        "z": -6262.839495
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 675 25",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -268.066239,
+        "y": 0.47,
+        "z": -6262.387362
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 675 35",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -278.056012,
+        "y": 0.47,
+        "z": -6261.935229
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 685 -35",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -207.675464,
+        "y": 0.47,
+        "z": -6255.110387
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 685 -25",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -217.665238,
+        "y": 0.47,
+        "z": -6254.658254
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 685 -15",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -227.655012,
+        "y": 0.47,
+        "z": -6254.206121
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 685 -5",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -237.644785,
+        "y": 0.47,
+        "z": -6253.753988
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 685 5",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -247.634559,
+        "y": 0.47,
+        "z": -6253.301855
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 685 15",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -257.624332,
+        "y": 0.47,
+        "z": -6252.849722
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 685 25",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -267.614106,
+        "y": 0.47,
+        "z": -6252.397589
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 685 35",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -277.603879,
+        "y": 0.47,
+        "z": -6251.945455
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 695 -35",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -207.223331,
+        "y": 0.47,
+        "z": -6245.120614
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 695 -25",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -217.213105,
+        "y": 0.47,
+        "z": -6244.668481
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 695 -15",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -227.202878,
+        "y": 0.47,
+        "z": -6244.216348
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 695 -5",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -237.192652,
+        "y": 0.47,
+        "z": -6243.764214
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 695 5",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -247.182425,
+        "y": 0.47,
+        "z": -6243.312081
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 695 15",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -257.172199,
+        "y": 0.47,
+        "z": -6242.859948
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 695 25",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -267.161973,
+        "y": 0.47,
+        "z": -6242.407815
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 695 35",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -277.151746,
+        "y": 0.47,
+        "z": -6241.955682
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 705 -35",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -206.771198,
+        "y": 0.47,
+        "z": -6235.13084
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 705 -25",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -216.760972,
+        "y": 0.47,
+        "z": -6234.678707
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 705 -15",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -226.750745,
+        "y": 0.47,
+        "z": -6234.226574
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 705 -5",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -236.740519,
+        "y": 0.47,
+        "z": -6233.774441
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 705 5",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -246.730292,
+        "y": 0.47,
+        "z": -6233.322308
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 705 15",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -256.720066,
+        "y": 0.47,
+        "z": -6232.870175
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 705 25",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -266.709839,
+        "y": 0.47,
+        "z": -6232.418041
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 705 35",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -276.699613,
+        "y": 0.47,
+        "z": -6231.965908
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 715 -35",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -206.319065,
+        "y": 0.47,
+        "z": -6225.141067
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 715 -25",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -216.308839,
+        "y": 0.47,
+        "z": -6224.688934
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 715 -15",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -226.298612,
+        "y": 0.47,
+        "z": -6224.236801
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 715 -5",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -236.288386,
+        "y": 0.47,
+        "z": -6223.784667
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 715 5",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -246.278159,
+        "y": 0.47,
+        "z": -6223.332534
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 715 15",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -256.267933,
+        "y": 0.47,
+        "z": -6222.880401
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 715 25",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -266.257706,
+        "y": 0.47,
+        "z": -6222.428268
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 715 35",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -276.24748,
+        "y": 0.47,
+        "z": -6221.976135
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 725 -35",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -205.866932,
+        "y": 0.47,
+        "z": -6215.151293
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 725 -25",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -215.856705,
+        "y": 0.47,
+        "z": -6214.69916
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 725 -15",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -225.846479,
+        "y": 0.47,
+        "z": -6214.247027
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 725 -5",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -235.836252,
+        "y": 0.47,
+        "z": -6213.794894
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 725 5",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -245.826026,
+        "y": 0.47,
+        "z": -6213.342761
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 725 15",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -255.8158,
+        "y": 0.47,
+        "z": -6212.890628
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 725 25",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -265.805573,
+        "y": 0.47,
+        "z": -6212.438494
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 725 35",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -275.795347,
+        "y": 0.47,
+        "z": -6211.986361
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 735 -35",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -205.414799,
+        "y": 0.47,
+        "z": -6205.16152
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 735 -25",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -215.404572,
+        "y": 0.47,
+        "z": -6204.709387
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 735 -15",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -225.394346,
+        "y": 0.47,
+        "z": -6204.257253
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 735 -5",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -235.384119,
+        "y": 0.47,
+        "z": -6203.80512
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 735 5",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -245.373893,
+        "y": 0.47,
+        "z": -6203.352987
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 735 15",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -255.363666,
+        "y": 0.47,
+        "z": -6202.900854
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 735 25",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -265.35344,
+        "y": 0.47,
+        "z": -6202.448721
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 735 35",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -275.343214,
+        "y": 0.47,
+        "z": -6201.996588
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 745 -35",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -204.962666,
+        "y": 0.47,
+        "z": -6195.171746
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 745 -25",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -214.952439,
+        "y": 0.47,
+        "z": -6194.719613
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 745 -15",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -224.942213,
+        "y": 0.47,
+        "z": -6194.26748
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 745 -5",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -234.931986,
+        "y": 0.47,
+        "z": -6193.815347
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 745 5",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -244.92176,
+        "y": 0.47,
+        "z": -6193.363214
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 745 15",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -254.911533,
+        "y": 0.47,
+        "z": -6192.91108
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 745 25",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -264.901307,
+        "y": 0.47,
+        "z": -6192.458947
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 745 35",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -274.89108,
+        "y": 0.47,
+        "z": -6192.006814
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 755 -35",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -204.510532,
+        "y": 0.47,
+        "z": -6185.181973
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 755 -25",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -214.500306,
+        "y": 0.47,
+        "z": -6184.729839
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 755 -15",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -224.490079,
+        "y": 0.47,
+        "z": -6184.277706
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 755 -5",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -234.479853,
+        "y": 0.47,
+        "z": -6183.825573
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 755 5",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -244.469627,
+        "y": 0.47,
+        "z": -6183.37344
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 755 15",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -254.4594,
+        "y": 0.47,
+        "z": -6182.921307
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 755 25",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -264.449174,
+        "y": 0.47,
+        "z": -6182.469174
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance forecourt tile 755 35",
+      "mesh": "assets/FertileSoil/modular_village/Cobblestone_Floor_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": -274.438947,
+        "y": 0.47,
+        "z": -6182.017041
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance entrance flank -130",
+      "mesh": "assets/generated/town-fortifications/curtain-wall.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -213.155802,
+        "y": 0.45,
+        "z": -6210.316795
+      },
+      "scale": {
+        "x": 2.4,
+        "y": 6.101694915254237,
+        "z": 10
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance entrance foundation -130",
+      "mesh": "assets/generated/town-fortifications/stone-block.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -162.664375,
+        "y": -2.55,
+        "z": -6200.589733
+      },
+      "scale": {
+        "x": 24,
+        "y": 6,
+        "z": 100
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance entrance flank 30",
+      "mesh": "assets/generated/town-fortifications/curtain-wall.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -372.992179,
+        "y": 0.45,
+        "z": -6203.082665
+      },
+      "scale": {
+        "x": 2.4,
+        "y": 6.101694915254237,
+        "z": 10
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance entrance foundation 30",
+      "mesh": "assets/generated/town-fortifications/stone-block.obj",
+      "material": "assets/generated/town-fortifications/fortifications.mtl",
+      "position": {
+        "x": -322.500751,
+        "y": -2.55,
+        "z": -6193.355602
+      },
+      "scale": {
+        "x": 24,
+        "y": 6,
+        "z": 100
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.525568,
+        "z": 0
+      }
+    },
+    {
+      "name": "Desert city entrance approach ground",
+      "mesh": "assets/generated/countryside-desert/trail-spur.obj",
+      "material": "assets/generated/countryside-desert/desert.mtl",
+      "position": {
+        "x": -241.407017,
+        "y": 0.65,
+        "z": -6170.999256
+      },
+      "scale": {
+        "x": 60,
+        "y": 1,
+        "z": 200
+      },
+      "rotation": {
+        "x": 0,
+        "y": -3.0963639203280455,
+        "z": 0
+      }
+    }
+  ],
+  "arrivals": {
+    "start": {
+      "position": {
+        "x": 0,
+        "y": 0.65,
+        "z": 0
+      },
+      "yaw": 0
+    },
+    "fromTown": {
+      "position": {
+        "x": -236.885685,
+        "y": 0.65,
+        "z": -6071.101521
+      },
+      "yaw": -3.0963639203280455
+    }
+  },
+  "gates": [
+    {
+      "id": "enter-town",
+      "center": {
+        "x": -243.667682,
+        "y": 0.45,
+        "z": -6220.948124
+      },
+      "normal": {
+        "x": -0.045213,
+        "y": 0,
+        "z": -0.998977
+      },
+      "halfWidth": 18,
+      "minY": 0.4,
+      "maxY": 28,
+      "destination": {
+        "scene": "entities/town.json",
+        "arrival": "fromDesert"
       }
     }
   ]

@@ -21,6 +21,30 @@
     "sunIntensity": 6.25,
     "localIntensity": 3.5
   },
+  "arrivals": {
+    "start": {
+      "position": { "x": 710, "y": 0.1, "z": 0 },
+      "yaw": 1.5707963267948966
+    },
+    "fromDesert": {
+      "position": { "x": 710, "y": 0.1, "z": 0 },
+      "yaw": 1.5707963267948966
+    }
+  },
+  "gates": [
+    {
+      "id": "leave-town",
+      "center": { "x": 850, "y": 0, "z": 0 },
+      "normal": { "x": 1, "y": 0, "z": 0 },
+      "halfWidth": 18,
+      "minY": -0.1,
+      "maxY": 28,
+      "destination": {
+        "scene": "entities/countryside_desert.json",
+        "arrival": "fromTown"
+      }
+    }
+  ],
   "objects": [
     {
       "name": "Town ground",

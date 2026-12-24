@@ -7,6 +7,20 @@ const round = value => Number(value.toFixed(6)) || 0;
 export const rampartHeight = 72;
 export const lookoutHeight = 96;
 
+export function townGateTravel() {
+    return {
+        arrivals: {
+            start: { position: { x: 710, y: 0.1, z: 0 }, yaw: Math.PI / 2 },
+            fromDesert: { position: { x: 710, y: 0.1, z: 0 }, yaw: Math.PI / 2 }
+        },
+        gates: [{
+            id: 'leave-town', center: { x: 850, y: 0, z: 0 }, normal: { x: 1, y: 0, z: 0 },
+            halfWidth: 18, minY: -0.1, maxY: 28,
+            destination: { scene: 'entities/countryside_desert.json', arrival: 'fromTown' }
+        }]
+    };
+}
+
 export function townFortifications() {
     const objects = [], towers = [], walls = [], reservations = [];
     function add(name, mesh, x, y, z, sx = 1, sy = sx, sz = sx, yaw = 0) {
@@ -140,6 +154,7 @@ export function townFortifications() {
             wallRun('z', z, centers[index] + 20, centers[index + 1] - 20);
         }
     }
+    const gateStart = objects.length;
     add('east gatehouse', 'gatehouse', 732, 0, 30, 4.8, rampartHeight / 11.8, 6);
     for (const side of [-1, 1]) block('east gate parapet ' + side, 744 + side * 6, rampartHeight, 0, 1.5, 4.5, 60);
     add('east gate raised portcullis', 'portcullis', 758, 48, -19.866, 6);
@@ -169,6 +184,7 @@ export function townFortifications() {
             add(`forecourt tile ${x} ${z}`, village + 'Cobblestone_Floor_1.obj', x + 2.5, 0.02, z - 2.5, 5);
         }
     }
+    const gateObjects = objects.slice(gateStart);
     reserve(710, 0, 108, 80);
     ground('west', -1040, -760, -800, 800);
     ground('north', -760, 760, -800, -520);
@@ -181,5 +197,5 @@ export function townFortifications() {
     block('gate moat bed', 798, -12, 0, 68, 1, 140);
     for (const x of [762, 834]) block('gate moat abutment ' + x, x, -12, 0, 4, 12, 140);
     for (const z of [-70, 70]) block('gate moat retaining wall ' + z, 798, -12, z, 68, 12, 4);
-    return { objects, towers, walls, reservations };
+    return { objects, towers, walls, reservations, gateObjects };
 }

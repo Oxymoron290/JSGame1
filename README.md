@@ -76,10 +76,35 @@ To use a saved scene in the game, place it under
 `public/entities` and call `loadObjFromJSON` with its relative path in
 `public/game.js`.
 
-The default scene is `public/entities/countryside_desert.json`: approximately
+Only one `loadObjFromJSON` call should be active: each call replaces the entire
+level. Its second argument is a named arrival, not a position/rotation/scale offset.
+The current startup scene is `entities/FertileSoil/modular_gallery.json`, which
+combines four modular asset collections: village at X=550, Z=0; temple at
+X=0, Z=550; terrain at the origin; and desert at X=550, Z=550. Run
+`npm run generate:modular-gallery` after editing the individual
+`modular_village.json`, `modular_temple.json`, `modular_terrain.json`, or
+`modular_desert.json` files.
+Run `npm run generate:modular-desert` to rebuild the desert catalog from every
+OBJ in `public/assets/FertileSoil/modular_desert` and refresh the gallery.
+This overwrites the desert catalog's layout: alphabetical models on a 30-unit
+grid at scale 5, matching the other collections.
+Each individual collection also loads independently in the game or editor.
+The modular scenes enable `"modelLabels": true`: camera-facing nameplates hover
+above each model's actual bounds in both the game and editor. They display the
+mesh filename without its extension, wrap long names, and never affect collision
+or selection. Labels follow edited transforms and are preserved as a scene
+setting, not extra model placements. Other scenes have no labels unless opted in.
+All use the scene document format `{ "skybox": ..., "lighting": ..., "objects": [...] }`.
+If collections define gates or arrivals, the gallery translates them with the
+placements and prefixes their IDs/names with the collection name (for example,
+`village: entrance`). Gate destinations are unchanged. Terrain's `start` arrival,
+if present, also becomes the gallery's default start.
+
+The countryside scene is `public/entities/countryside_desert.json`: approximately
 8,000 world units of winding desert trail, 18-28 units wide, through sandy
 valleys, scrub, dry grass, sandstone boulders, and rocky hills. There are no
-saguaros. The trail starts at the player spawn and ends in a small turning area.
+saguaros. The trail starts at the player spawn and ends at an open city entrance,
+with turning space before its drawbridge for the patrolling NPC.
 Rocks and hills guide travel without completely enclosing the landscape.
 Twelve flat side clearings, 48-70 units across, have open connecting
 spurs for future campsites, traveling merchants, or bandit encounters.
@@ -89,8 +114,8 @@ empty. They contain no encounter logic or furnishings.
 Run `npm run generate:countryside-desert` to regenerate just the desert scene
 and its derived assets deterministically. This overwrites
 `public/entities/countryside_desert.json` and the generated models/materials
-under `public/assets/generated/countryside-desert`, not the town. Its 4,500
-placements reuse 82 models, including the raven and short curved trail chunks; shrubs,
+under `public/assets/generated/countryside-desert`, not the town. Its 4,819
+placements reuse 91 models, including the raven, city entrance, and short curved trail chunks; shrubs,
 grass, rocks, hills, and ground share models. Desert materials and plants
 derive from the bundled CC0 Kenney Nature Kit, with procedural terrain and
 deadwood. Original vendor assets are unchanged.
@@ -137,6 +162,75 @@ surface heights. It does not overwrite NPC definitions or the NPC manifest.
 This first behavior follows explicit routes without navigation, obstacle
 avoidance, interaction, or saved progress. Future AI can add behavior types
 without changing static scene placement.
+
+### Traveling between the countryside and town
+
+Follow the desert trail across the lowered drawbridge and through the open
+gatehouse to enter town. The desert entrance reuses the town's gate, continuous
+plank deck, rails, chains, raised portcullis, and matching wall sections.
+Arrival is on the clear inner forecourt, facing into town. Walking out through
+the town's east gate and past the outer end of its drawbridge returns to the
+desert entrance, facing back down the trail, not the original desert spawn.
+
+Travel is automatic and directional: nearby walls, ramparts, and NPC movement
+do not activate it. Arrival points are outside return triggers, so standing
+still cannot immediately send you back. A loading overlay covers unloading the
+old level and preparing the destination. Release/repress movement after arrival;
+if pointer lock was lost, click to resume. Retry attempts the intended
+destination rather than restarting the desert journey.
+
+The current day/night phase is preserved and frozen while loading. Only the
+active scene is retained: models, rendering batches, collision trees, lights,
+animation mixers, and NPCs from the previous scene are released. NPC patrols,
+decorative animations, and doors reset each time their level loads.
+
+Each scene JSON owns its optional `arrivals` and `gates` fields; no external
+connection registry is needed. A gate contains its ID, walk-through trigger
+geometry, destination scene path, and destination arrival name. For example,
+the town contains:
+
+```json
+{
+  "arrivals": {
+    "fromDesert": {
+      "position": { "x": 710, "y": 0.1, "z": 0 },
+      "yaw": 1.5707963267948966
+    }
+  },
+  "gates": [{
+    "id": "leave-town",
+    "center": { "x": 850, "y": 0, "z": 0 },
+    "normal": { "x": 1, "y": 0, "z": 0 },
+    "halfWidth": 18,
+    "minY": -0.1,
+    "maxY": 28,
+    "destination": {
+      "scene": "entities/countryside_desert.json",
+      "arrival": "fromTown"
+    }
+  }]
+}
+```
+
+These fields sit alongside `skybox`, `lighting`, and `objects`. `start` is the
+optional default arrival when loading a scene directly; gate travel uses the
+explicit arrival name in the destination scene. Positions are feet coordinates;
+the engine checks actual ground support and player clearance, then adds eye
+height. Yaw is in radians. A gate's horizontal unit `normal` points in the
+activation direction: walking across its `center` plane from the negative side
+to the positive side loads the destination, without pressing E. `halfWidth`
+limits the passage horizontally (including clearance for the player's radius);
+`minY` and `maxY` are absolute world-space feet heights. Missing or obstructed
+destination arrivals show the loading error/retry screen rather than falling
+back to the wrong spawn. Scene paths are relative to `public`, begin with
+`entities/`, and may contain subdirectories.
+
+Scenes without gates still load normally. The editor preserves gates and
+arrivals on open/save but does not visualize triggers or simulate travel;
+edit these fields in JSON. `npm run generate:countryside-desert` regenerates
+the desert's embedded metadata and static entrance from shared alignment
+anchors, without modifying the town or NPC route. `npm run generate:town`
+recreates the town's embedded east-gate travel configuration.
 
 An alternative village is available as `public/entities/town.json`. Open it
 with **Open JSON** in the editor. To play it instead of the default scene,

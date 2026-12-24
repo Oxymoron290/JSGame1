@@ -1,4 +1,15 @@
-[
+{
+  "skybox": "day",
+  "modelLabels": true,
+  "lighting": {
+    "skyColor": "#eeeeff",
+    "groundColor": "#777788",
+    "ambientIntensity": 0.75,
+    "sunColor": "#fff2db",
+    "sunIntensity": 0.45,
+    "localIntensity": 0.5
+  },
+  "objects": [
     {
         "name": "Balcony_Base_Bridge_Ramp",
         "position": {
@@ -4259,4 +4270,5 @@
         "mesh": "assets/FertileSoil/modular_temple/Wall_Straight_Window_Tall.obj",
         "material": "assets/FertileSoil/modular_temple/Materials_Modular_Temple.mtl"
     }
-]
+  ]
+}

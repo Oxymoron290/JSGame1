@@ -114,11 +114,16 @@ test('the saved desert uses valid local assets and the exact deterministic layou
     const saved = JSON.parse(readFileSync(new URL('../public/entities/countryside_desert.json', import.meta.url), 'utf8'));
     assert.deepEqual(saved, layout.scene);
     assert.deepEqual(desertLayout().scene, saved);
-    const materials = readFileSync(new URL('../public/assets/generated/countryside-desert/desert.mtl', import.meta.url), 'utf8');
-    const defined = new Set([...materials.matchAll(/^newmtl (.+)$/gm)].map(match => match[1]));
+    const libraries = new Map();
     for (const item of saved.objects) {
         assert.ok(!/cactus|saguaro/i.test(item.mesh));
         assert.ok([...Object.values(item.position), ...Object.values(item.scale), ...Object.values(item.rotation)].every(Number.isFinite));
+        if (!/\.obj$/i.test(item.mesh)) continue;
+        if (!libraries.has(item.material)) {
+            const materials = readFileSync(new URL('../public/' + item.material, import.meta.url), 'utf8');
+            libraries.set(item.material, new Set([...materials.matchAll(/^newmtl (.+)$/gm)].map(match => match[1])));
+        }
+        const defined = libraries.get(item.material);
         const text = readFileSync(new URL('../public/' + item.mesh, import.meta.url), 'utf8');
         for (const [, material] of text.matchAll(/^usemtl (.+)$/gm)) assert.ok(defined.has(material));
     }

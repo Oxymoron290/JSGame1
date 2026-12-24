@@ -1,4 +1,15 @@
-[
+{
+  "skybox": "day",
+  "modelLabels": true,
+  "lighting": {
+    "skyColor": "#eeeeff",
+    "groundColor": "#777788",
+    "ambientIntensity": 0.75,
+    "sunColor": "#fff2db",
+    "sunIntensity": 0.45,
+    "localIntensity": 0.5
+  },
+  "objects": [
     {
         "name": "Beach_Prop_Coconut_1",
         "position": {
@@ -5879,4 +5890,5 @@
         "mesh": "assets/FertileSoil/modular_terrain/Shared_Terrain_Dirt_Gathered_Straight.obj",
         "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl"
     }
-]
+  ]
+}

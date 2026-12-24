@@ -8,6 +8,9 @@ import { DoorInteractions } from './doors.js';
 import { StreetLampLights } from './street-lights.js';
 import { SceneAnimation } from './scene-animation.js';
 import { NPCSystem } from './npc-system.js';
+import { SceneResources } from './scene-resources.js';
+import { SceneTransitions, resolveArrival, placePlayer, frozenHour, resumeEpoch } from './scene-transitions.js';
+import { ModelLabels } from './model-labels.js';
 import './asset-loader.js';
 import './skyboxes.js';
 import './scene-lighting.js';
@@ -19,7 +22,10 @@ var game = function(){
     var ready = false;
     var animations = [], animationTime = performance.now();
     var npcs = null;
+    var resources = new SceneResources(), transitions = null;
+    var loadingLevel = false, pendingLoad = null, activePath = null;
     var staticVisibility = null, animatedBarrel = null;
+    var modelLabels = null;
     var debugOverlay = new DebugOverlay(document.getElementById('debug-overlay'));
     var dayFog = new THREE.Color(0xafc4f2), nightFog = new THREE.Color(0x2e3b68);
 
@@ -66,7 +72,7 @@ var game = function(){
         controls.addEventListener( 'unlock', function () {
             speedBoost = false;
             blocker.style.display = '';
-            instructions.style.display = '';
+            instructions.style.display = ready ? '' : 'none';
             document.getElementById('crosshair').hidden = true;
             document.getElementById('interaction-prompt').hidden = true;
         } );
@@ -75,7 +81,7 @@ var game = function(){
 
         var onKeyDown = function ( event ) {
             debugOverlay.handleKey(event);
-            if ( !controls.isLocked ) return;
+            if ( !controls.isLocked || !ready ) return;
             doors.handleKey(event, camera, ready);
             speedBoost = event.shiftKey;
             switch ( event.keyCode ) {
@@ -184,21 +190,13 @@ var game = function(){
         //loadObjFromJSON('entities/eracoon/scene1.json');
         //loadObjFromJSON('entities/eracoon/landscape_asset_v2a.json');
         //loadObjFromJSON('entities/eracoon/LandscapeAsset_v1.json');
-        // loadObjFromJSON('entities/FertileSoil/modular_village.json',
-        // {
-        //     position: {x: 550, y: 0, z: 0},
-        //     scale: {x: 0, y: 0, z: 0},
-        //     rotation: {x: 0, y: 0, z: 0}
-        // });
-        // loadObjFromJSON('entities/FertileSoil/modular_temple.json',
-        // {
-        //     position: {x: 0, y: 0, z: 550},
-        //     scale: {x: 0, y: 0, z: 0},
-        //     rotation: {x: 0, y: 0, z: 0}
-        // });
-        // loadObjFromJSON('entities/FertileSoil/modular_terrain.json');
+        loadObjFromJSON('entities/FertileSoil/modular_gallery.json');
+        //loadObjFromJSON('entities/FertileSoil/modular_village.json');
+        //loadObjFromJSON('entities/FertileSoil/modular_temple.json');
+        //loadObjFromJSON('entities/FertileSoil/modular_terrain.json');
         //loadObjFromJSON('entities/scene.json');
-        loadObjFromJSON('entities/countryside_desert.json');
+        //loadObjFromJSON('entities/countryside_desert.json');
+        //loadObjFromJSON('entities/town.json');
     }
 
     function init(){
@@ -227,6 +225,11 @@ var game = function(){
         document.body.appendChild( renderer.domElement );
 
         window.addEventListener( 'resize', onWindowResize, false );
+        document.getElementById('retry-loading').addEventListener('click', function () {
+            if (pendingLoad && !loadingLevel) {
+                loadObjFromJSON(pendingLoad.path, pendingLoad.arrival, pendingLoad.hour);
+            }
+        });
         initScene();
     }
 
@@ -266,23 +269,76 @@ var game = function(){
             prevTime = time;
         }
 
+        var feet = camera.position.clone();
+        feet.y -= playerHeight;
+        var destination = transitions && transitions.update(feet, controls.isLocked);
+        if (destination) {
+            loadObjFromJSON(destination.scene, destination.arrival,
+                frozenHour(skybox && skybox.timeOfDay, time / 1000, skyStartedAt));
+            return;
+        }
         doors.update(delta, camera, controls.isLocked, playerCollider.capsule);
         if(animatedBarrel){
             animatedBarrel.rotation.y += 0.01;
             collisionWorld.update(animatedBarrel);
         }
-        var skyFrame = SceneSkyboxes.tick(skyResource, skybox, camera, performance.now() / 1000, skyStartedAt);
+        updateSky(time / 1000);
+        if (modelLabels) modelLabels.update();
+        if (staticVisibility) staticVisibility.update(camera);
+        renderer.render( scene, camera );
+        debugOverlay.update(performance.now());
+    }
+
+    function updateSky(time) {
+        var skyFrame = SceneSkyboxes.tick(skyResource, skybox, camera, time, skyStartedAt);
         if (skyFrame && skybox.timeOfDay.mode === 'cycle') {
             var daylight = SceneLighting.applyCycle(sceneLights, sceneLighting, skyFrame.elevation, skyFrame.azimuth);
             scene.fog.color.copy(nightFog).lerp(dayFog, daylight);
         }
         streetLights.update(camera, SceneSkyboxes.nightFactor(skybox, skyFrame));
-        if (staticVisibility) staticVisibility.update(camera);
-        renderer.render( scene, camera );
-        debugOverlay.update(performance.now());
     }
-    
-    async function loadObjFromJSON(path, offset){
+
+    function resetMovement() {
+        moveForward = moveBackward = moveLeft = moveRight = speedBoost = canJump = false;
+        velocity.set(0, 0, 0);
+    }
+
+    function unloadLevel() {
+        if (modelLabels) modelLabels.dispose();
+        modelLabels = null;
+        if (npcs) npcs.dispose();
+        npcs = null;
+        animations.forEach(function (animation) { animation.dispose(); });
+        animations = [];
+        SceneSkyboxes.dispose(skyResource);
+        skyResource = skybox = sceneLighting = null;
+        camera.removeFromParent();
+        resources.dispose(scene);
+        resources = new SceneResources();
+        staticVisibility = animatedBarrel = transitions = null;
+        scene = sceneLights = streetLights = null;
+        collisionWorld = new CollisionWorld();
+        playerCollider = new PlayerCollider(collisionWorld, playerHeight);
+        doors = new DoorInteractions(collisionWorld, document.getElementById('interaction-prompt'));
+        if (renderer.renderLists) renderer.renderLists.dispose();
+    }
+
+    function createLevel() {
+        scene = new THREE.Scene();
+        scene.add(camera);
+        scene.background = new THREE.Color(0x333333);
+        scene.fog = new THREE.Fog(0x333333, renderDistance * 0.45, renderDistance - 20);
+        sceneLights = SceneLighting.create(scene);
+        SceneLighting.apply(sceneLights, SceneLighting.preset(null));
+        streetLights = new StreetLampLights(scene);
+    }
+
+    async function loadObjFromJSON(path, arrival, hour){
+        if (loadingLevel) return;
+        loadingLevel = true;
+        ready = false;
+        pendingLoad = { path: path, arrival: arrival, hour: hour };
+        resetMovement();
         var loading = document.getElementById('loading');
         var message = document.getElementById('loading-message');
         var progress = document.getElementById('loading-progress');
@@ -290,17 +346,35 @@ var game = function(){
         var manager = new THREE.LoadingManager();
         var objCache = new Map();
         var staticAssets = [];
-        retry.addEventListener('click', function () { window.location.reload(); });
+        var labeledObjects = [], showModelLabels = false;
+        var instructions = document.getElementById('instructions');
+        loading.hidden = false;
+        loading.setAttribute('aria-busy', 'true');
+        document.getElementById('loading-title').textContent = activePath ? 'Traveling to ' +
+            (path === 'entities/town.json' ? 'town' : 'the countryside') : 'Loading scene';
+        document.getElementById('blocker').style.display = '';
+        instructions.hidden = true;
+        instructions.style.display = 'none';
+        document.getElementById('crosshair').hidden = true;
+        document.getElementById('interaction-prompt').hidden = true;
+        retry.hidden = true;
+        progress.hidden = false;
 
         try {
-            await loadGameScene({
+            unloadLevel();
+            createLevel();
+            var level = await loadGameScene({
                 manager: manager,
                 readScene: async function () {
                     var response = await fetch(path);
                     if (!response.ok) throw new Error('Could not fetch scene (' + response.status + ').');
                     return response.json();
                 },
-                normalize: SceneSkyboxes.normalize,
+                normalize: function (raw) {
+                    var result = SceneSkyboxes.normalize(raw);
+                    showModelLabels = result.modelLabels === true;
+                    return result;
+                },
                 prepareSky: async function (raw, result) {
                     if (Array.isArray(raw)) return;
                     var lighting = SceneLighting.normalize(raw.lighting, result.skybox);
@@ -319,9 +393,11 @@ var game = function(){
                         SceneLighting.positionSun(sceneLights, skybox.parameters.elevation, skybox.parameters.azimuth);
                     } else sceneLights.sun.position.set(20, 40, 25);
                     oldRenderer.dispose();
+                    if (oldRenderer.forceContextLoss) oldRenderer.forceContextLoss();
                 },
                 loadObject: async function (entity) {
-                    var object = await loadObj(entity, offset, manager, objCache);
+                    var object = await loadObj(entity, null, manager, objCache);
+                    if (showModelLabels) labeledObjects.push({ object: object, mesh: entity.mesh });
                     if (/\.obj$/i.test(entity.mesh) && entity.name !== 'Prop_Barrel_1' &&
                         !object.userData.door?.interactable) staticAssets.push(object);
                 },
@@ -339,6 +415,10 @@ var game = function(){
                     }
                 }
             });
+            if (showModelLabels) {
+                modelLabels = new ModelLabels(scene);
+                labeledObjects.forEach(function (item) { modelLabels.add(item.object, item.mesh); });
+            }
             message.textContent = 'Loading NPCs...';
             progress.removeAttribute('value');
             npcs = await NPCSystem.load(path, {
@@ -366,25 +446,46 @@ var game = function(){
                 }
                 staticVisibility = new StaticBatchVisibility(scene);
             }
+            var spawn = resolveArrival(level, arrival);
+            if (spawn) {
+                placePlayer(spawn, playerCollider, camera);
+            } else {
+                camera.position.set(0, playerHeight, 0);
+                camera.rotation.set(0, 0, 0);
+                playerCollider.setPosition(camera.position);
+            }
+            var feet = camera.position.clone();
+            feet.y -= playerHeight;
+            transitions = new SceneTransitions(level.gates || [], feet, playerCollider.radius);
             message.textContent = 'Preparing the first frame...';
             await new Promise(function (resolve) { requestAnimationFrame(resolve); });
-            streetLights.update(camera, SceneSkyboxes.nightFactor(skybox));
+            skyStartedAt = resumeEpoch(skybox && skybox.timeOfDay, hour, performance.now() / 1000);
+            updateSky(performance.now() / 1000);
             if (staticVisibility) staticVisibility.update(camera);
             if (renderer.isWebGPURenderer) await renderer.renderAsync(scene, camera);
             else renderer.render(scene, camera);
             animationTime = performance.now();
+            skyStartedAt = resumeEpoch(skybox && skybox.timeOfDay, hour, animationTime / 1000);
+            prevTime = animationTime;
+            resetMovement();
+            activePath = path;
             ready = true;
             loading.hidden = true;
             loading.setAttribute('aria-busy', 'false');
-            document.getElementById('instructions').hidden = false;
+            instructions.hidden = false;
+            instructions.style.display = controls.isLocked ? 'none' : '';
+            document.getElementById('blocker').style.display = controls.isLocked ? 'none' : '';
+            document.getElementById('crosshair').hidden = !controls.isLocked;
         } catch (error) {
-            if (npcs) { npcs.dispose(); npcs = null; }
+            unloadLevel();
             console.error('Failed to load scene ' + path, error);
             document.getElementById('loading-title').textContent = 'Unable to load scene';
             message.textContent = error.message || 'An unexpected error occurred while loading.';
             progress.hidden = true;
             loading.setAttribute('aria-busy', 'false');
             retry.hidden = false;
+        } finally {
+            loadingLevel = false;
         }
     }
 
@@ -400,11 +501,15 @@ var game = function(){
         var result;
         if (/\.obj$/i.test(entity.mesh)) {
             var key = JSON.stringify([entity.mesh, entity.material === undefined ? { automatic: true } : entity.material]);
-            if (!objCache.has(key)) objCache.set(key, loadSceneAsset(entity.mesh, entity.material, manager));
+            if (!objCache.has(key)) objCache.set(key, loadSceneAsset(entity.mesh, entity.material, manager).then(function (result) {
+                resources.track(result.object);
+                return result;
+            }));
             result = await objCache.get(key);
             result = { object: result.object.clone(true) };
         } else {
             result = await loadSceneAsset(entity.mesh, entity.material, manager);
+            resources.track(result.object);
         }
         var obj = result.object;
         if (entity.animation !== undefined) {

@@ -6,6 +6,8 @@ import { StreetLampLights } from './street-lights.js';
 import { EditorAssetCache, disposeEditorObject } from './editor-assets.js';
 import { SceneAnimation, normalizeAnimation } from './scene-animation.js';
 import { loadGameScene as loadEditorScene } from './scene-loading.js';
+import { normalizeSceneTravel } from './scene-transitions.js';
+import { ModelLabels } from './model-labels.js';
 import './asset-loader.js';
 import './skyboxes.js';
 import './scene-lighting.js';
@@ -19,6 +21,8 @@ import './scene-lighting.js';
     var modelPaths = new Set();
     var materialPaths = new Set();
     var objects = [];
+    var travel = {};
+    var modelLabels = null, showModelLabels;
     var animations = new Map();
     var sceneAssets = new EditorAssetCache(loadSceneAsset);
     var selected = null;
@@ -932,7 +936,11 @@ import './scene-lighting.js';
             report('Wait for the current model or scene to finish loading.');
             return;
         }
-        var blob = new Blob([JSON.stringify({ skybox: skybox, lighting: lighting, objects: objects.map(serialize) }, null, 2)], { type: 'application/json' });
+        var blob = new Blob([JSON.stringify({
+            skybox: skybox, lighting: lighting,
+            modelLabels: showModelLabels,
+            arrivals: travel.arrivals, gates: travel.gates, objects: objects.map(serialize)
+        }, null, 2)], { type: 'application/json' });
         var link = document.createElement('a');
         link.href = URL.createObjectURL(blob);
         link.download = 'scene.json';
@@ -968,7 +976,7 @@ import './scene-lighting.js';
         $('sky-settings').disabled = true;
         try {
             var nextLighting;
-            await loadEditorScene({
+            var openedDocument = await loadEditorScene({
                 manager: nextAssets.manager,
                 readScene: async function () { return JSON.parse(await file.text()); },
                 normalize: function (raw) {
@@ -1002,6 +1010,11 @@ import './scene-lighting.js';
             nextAssets = null;
             objects = [];
             loaded.forEach(addToScene);
+            travel = normalizeSceneTravel(openedDocument);
+            if (modelLabels) modelLabels.dispose();
+            showModelLabels = openedDocument.modelLabels;
+            modelLabels = showModelLabels ? new ModelLabels(scene) : null;
+            if (modelLabels) modelLabels.sync(objects);
             $('skybox').value = SceneSkyboxes.type(skybox) || '';
             setLighting(nextLighting);
             showSkySettings();
@@ -1088,6 +1101,7 @@ import './scene-lighting.js';
             }
         }
         streetLights.update(camera, SceneSkyboxes.nightFactor(skybox, frame));
+        if (modelLabels && !openingScene) modelLabels.sync(objects);
         if (!openingScene) mainRenderer.render(scene, camera);
         previewRenderer.render(previewScene, previewCamera);
     }

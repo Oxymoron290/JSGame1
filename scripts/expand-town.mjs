@@ -6,7 +6,7 @@ import { arrangeTownMarket, isTownMarket, marketSquares, townMarket } from './to
 import { arrangeTownLamps } from './town-lamps.mjs';
 import { townBuildings } from './town-buildings.mjs';
 import { prepareFortificationAssets } from './town-fortification-assets.mjs';
-import { townFortifications } from './town-fortifications.mjs';
+import { townFortifications, townGateTravel } from './town-fortifications.mjs';
 
 const file = new URL('../public/entities/town.json', import.meta.url);
 const scene = JSON.parse(readFileSync(file, 'utf8'));
@@ -257,6 +257,7 @@ for (const item of objects) {
     names.add(item.name);
 }
 scene.objects = objects;
+Object.assign(scene, townGateTravel());
 writeFileSync(file, JSON.stringify(scene, null, 2) + '\n');
 console.log(`Fortified town: 1520 × 1040; ${houses.length} buildings, ${objects.filter(item => item.name.includes('tile')).length} road tiles, ` +
     `${foliage} plants, ${clutter} clutter props, ${fortifications.towers.length} watchtowers; ${objects.length} objects.`);

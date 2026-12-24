@@ -1,4 +1,5 @@
 import { CatmullRomCurve3, Vector3 } from 'three';
+import { desertCityGateway } from './desert-city-gateway.mjs';
 
 export const desertAssets = 'assets/generated/countryside-desert/';
 export const routeLength = 8000;
@@ -171,5 +172,12 @@ export function desertLayout() {
             bank: { clip: 'Glide', angle: 0.20944, duration: 0.9 }
         }
     });
-    return { scene, route, chunks, clearings, footprints, groundBounds, corridorClear };
+    const gateway = desertCityGateway(route);
+    Object.assign(scene, gateway.travel);
+    // Preserve seeded foliage elsewhere when reserving the new entrance.
+    const removed = new Set(footprints.filter(p => !gateway.clear(p.x, p.z, p.radius)).map(p => p.name));
+    for (let i = footprints.length - 1; i >= 0; i--) if (removed.has(footprints[i].name)) footprints.splice(i, 1);
+    for (let i = objects.length - 1; i >= 0; i--) if (removed.has(objects[i].name)) objects.splice(i, 1);
+    objects.push(...gateway.objects);
+    return { scene, route, chunks, clearings, footprints, groundBounds, corridorClear, gateway };
 }

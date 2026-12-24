@@ -1,0 +1,59 @@
+newmtl Desert_Sand
+Ka 0 0 0
+Kd 0.76 0.65 0.48
+Ks 0 0 0
+Ns 0
+
+newmtl Desert_Trail
+Ka 0 0 0
+Kd 0.84 0.75 0.58
+Ks 0 0 0
+Ns 0
+
+newmtl Desert_Sandstone
+Ka 0 0 0
+Kd 0.72 0.5 0.34
+Ks 0 0 0
+Ns 0
+
+newmtl Desert_Limestone
+Ka 0 0 0
+Kd 0.8 0.72 0.56
+Ks 0 0 0
+Ns 0
+
+newmtl Desert_Sandstone_Ground
+Ka 0 0 0
+Kd 0.78 0.60 0.43
+Ks 0 0 0
+Ns 0
+
+newmtl Desert_Terracotta_Ground
+Ka 0 0 0
+Kd 0.76 0.52 0.39
+Ks 0 0 0
+Ns 0
+
+newmtl Desert_Terracotta_Light
+Ka 0 0 0
+Kd 0.83 0.64 0.48
+Ks 0 0 0
+Ns 0
+
+newmtl Desert_Terracotta
+Ka 0 0 0
+Kd 0.63 0.34 0.24
+Ks 0 0 0
+Ns 0
+
+newmtl Wood_Light
+Ka 0 0 0
+Kd 0.7373 0.6314 0.4627
+Ks 0 0 0
+Ns 0
+
+newmtl Wood_Dark
+Ka 0 0 0
+Kd 0.5176 0.4196 0.3333
+Ks 0 0 0
+Ns 0
