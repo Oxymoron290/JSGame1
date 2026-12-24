@@ -56,13 +56,15 @@ canvas { width: 100%; height: 100% }
     color: #fff;
 }
 #blocker {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0,0,0,0.5);
+    position: fixed;
+    inset: 0;
+    box-sizing: border-box;
+    padding: 76px 20px 28px;
+    overflow-y: auto;
+    background: radial-gradient(ellipse at center, rgba(9, 17, 26, 0.4), rgba(6, 12, 20, 0.75));
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: center;
     color: #fff;
     text-align: center;
 }
@@ -73,8 +75,83 @@ canvas { width: 100%; height: 100% }
     color: #ffffff;
 }
 #loading, #instructions {
+    flex: none;
+    margin: auto;
     max-width: 720px;
     padding: 24px;
+}
+#instructions {
+    box-sizing: border-box;
+    width: min(720px, 100%);
+    padding: 28px;
+    border: 1px solid rgba(180, 210, 229, 0.25);
+    border-radius: 24px;
+    background: linear-gradient(145deg, rgba(23, 33, 45, 0.96), rgba(12, 19, 28, 0.96));
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.4);
+}
+.controls-heading {
+    margin: 12px 0 24px;
+    color: #a9bdcf;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+.controls-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.control-hint {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 12px 8px 16px;
+    border: 1px solid rgba(180, 210, 229, 0.1);
+    border-radius: 12px;
+    background: rgba(180, 210, 229, 0.04);
+}
+.control-input {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 80px;
+}
+.input-icon {
+    display: block;
+    width: 52px;
+    height: 52px;
+}
+.input-icon-wide {
+    width: 72px;
+    height: 72px;
+}
+.movement-keys {
+    display: grid;
+    grid-template-columns: repeat(3, 36px);
+    grid-template-rows: repeat(2, 36px);
+    gap: 2px;
+    align-content: center;
+}
+.movement-keys img:first-child {
+    grid-column: 2;
+}
+.movement-keys img:nth-child(2) {
+    grid-column: 1;
+    grid-row: 2;
+}
+.movement-keys img:nth-child(3), .movement-keys img:nth-child(4) {
+    grid-row: 2;
+}
+.control-label {
+    color: #e6eef5;
+    font-size: 14px;
+    line-height: 1.4;
 }
 #loading h1 {
     margin: 0 0 16px;
@@ -92,15 +169,50 @@ canvas { width: 100%; height: 100% }
     display: none;
 }
 #play-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
     background: transparent;
     border: 0;
+    border-radius: 12px;
     padding: 8px 16px;
     color: inherit;
     font: inherit;
     font-size: 40px;
+    font-weight: bold;
     cursor: pointer;
+}
+#play-button:hover {
+    background: rgba(180, 210, 229, 0.08);
 }
 #play-button:focus-visible, #retry-loading:focus-visible {
     outline: 2px solid #fff;
     outline-offset: 4px;
+}
+@media (max-width: 600px) {
+    #blocker {
+        padding: 68px 12px 24px;
+    }
+    #instructions {
+        padding: 20px;
+    }
+    #play-button {
+        padding: 8px;
+        font-size: 30px;
+    }
+    .controls-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+}
+@media (max-width: 360px) {
+    .movement-keys {
+        grid-template-columns: repeat(3, 30px);
+        grid-template-rows: repeat(2, 30px);
+    }
+    .movement-keys img {
+        width: 30px;
+        height: 30px;
+    }
 }

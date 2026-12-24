@@ -5,6 +5,8 @@ import * as THREE from 'three';
 import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
 import { townDoors } from '../scripts/town-doors.mjs';
 import { arrangeTownLamps } from '../scripts/town-lamps.mjs';
+import { townBuildings } from '../scripts/town-buildings.mjs';
+import { isTownMarket, marketSquares } from '../scripts/town-market.mjs';
 
 const town = JSON.parse(readFileSync(new URL('../public/entities/town.json', import.meta.url)));
 const templates = new Map();
@@ -62,67 +64,73 @@ test('every town doorway has a fitted, uniformly scaled door with a deterministi
     const frames = town.objects.filter(item => / - doorway$/.test(item.name));
     assert.equal(doors.length, frames.length);
     assert.deepEqual(doors, townDoors(town.objects), 'town regeneration must preserve door placement and flags');
-    assert.ok(doors.some(item => item.door.interactable) && doors.some(item => !item.door.interactable));
+    assert.ok(doors.every(item => item.door.interactable), 'all homes must be accessible');
     for (let i = 0; i < frames.length; i++) {
         const frame = frames[i], door = doors[i];
-        assert.deepEqual(door.scale, frame.scale);
+        assert.equal(door.scale.y, frame.scale.y);
+        assert.equal(door.scale.z, frame.scale.z);
         assert.equal(door.scale.x, door.scale.y);
         assert.equal(door.scale.x, door.scale.z);
         const frameObject = model(frame);
-        const local = new THREE.Vector3(2, 0.7, frame.mesh.includes('_Wide_') ? 0.5 : 0);
+        const local = new THREE.Vector3(2 * frame.scale.y / frame.scale.x, 0.7, frame.mesh.includes('_Wide_') ? 0.5 : 0);
         const origin = frameObject.localToWorld(local);
         const direction = new THREE.Vector3(-1, 0, 0).transformDirection(frameObject.matrixWorld);
-        const ray = new THREE.Raycaster(origin, direction, 0, frame.scale.x * 4);
+        const ray = new THREE.Raycaster(origin, direction, 0, frame.scale.y * 4);
         assert.equal(ray.intersectObject(frameObject, true).length, 0, `${frame.name}: probe must pass through the opening`);
         assert.ok(ray.intersectObject(model(door), true).length, `${door.name}: leaf must fill the opening`);
     }
 });
 
-test('town stone panels face outward rather than showing their flat backs', () => {
-    for (const [name, items] of buildings) {
-        const origin = center(items);
-        for (const item of items.filter(item => / - (back|left|right) wall /.test(item.name))) {
+test('town exterior stone panels face outward, including the recessed faces of L-shaped houses', () => {
+    for (const house of townBuildings()) {
+        const items = buildings.get(house.name);
+        for (const item of items.filter(item => / - exterior .* panel /.test(item.name))) {
+            const [, , , dx, dz] = item.name.match(/ - exterior \d+ (\d+) (\d+) (-?\d+) (-?\d+) panel /);
             const object = model(item);
-            const position = new THREE.Box3().setFromObject(object).getCenter(new THREE.Vector3());
-            const outward = position.clone().sub(origin).setY(0).normalize();
+            const outward = new THREE.Vector3(Number(dx), 0, Number(dz)).applyAxisAngle(new THREE.Vector3(0, 1, 0), house.angle);
             const stoneFace = new THREE.Vector3(1, 0, 0).transformDirection(object.matrixWorld);
-            assert.ok(stoneFace.dot(outward) > 0.8, `${name}: inward-facing ${item.name}`);
+            assert.ok(stoneFace.dot(outward) > 0.999, `inward-facing ${item.name}`);
         }
     }
 });
 
-test('perpendicular town wall panels overlap at exterior rear corners on each floor', () => {
-    for (const items of buildings.values()) {
-        for (const back of items.filter(item => / - back wall /.test(item.name))) {
-            const backBox = bounds(back);
-            const backCenter = backBox.getCenter(new THREE.Vector3());
-            const sides = items.filter(item =>
-                / - (left|right) wall /.test(item.name) && item.position.y === back.position.y
-            );
-            sides.sort((a, b) => bounds(a).distanceToPoint(backCenter) - bounds(b).distanceToPoint(backCenter));
-            const overlap = backBox.intersect(bounds(sides[0])).getSize(new THREE.Vector3());
-            assert.ok(overlap.x > back.scale.x * 0.02 && overlap.z > back.scale.x * 0.02,
-                `${back.name}: corner must overlap rather than meet at an exposed edge`);
-        }
-    }
-});
-
-test('front facades cover the side-panel ends without coplanar corner faces', () => {
-    for (const items of buildings.values()) {
-        const fronts = items.filter(item => / - (doorway|front window)$/.test(item.name));
-        for (const front of fronts) {
-            const normal = new THREE.Vector3(Math.cos(front.rotation.y), 0, -Math.sin(front.rotation.y));
-            const facadePlane = new THREE.Vector3().copy(front.position).dot(normal) + front.scale.x * 0.5;
-            for (const side of items.filter(item => / - (left|right) wall /.test(item.name))) {
-                const box = bounds(side);
-                let end = -Infinity;
-                for (const x of [box.min.x, box.max.x]) {
-                    for (const z of [box.min.z, box.max.z]) {
-                        end = Math.max(end, new THREE.Vector3(x, 0, z).dot(normal));
+test('generated house walls have no exposed seams around corners or facade inserts on any floor', () => {
+    const examples = new Map(townBuildings().map(house => [house.plan.id, house]));
+    for (const house of examples.values()) {
+        const models = buildings.get(house.name).map(model);
+        for (let floor = 0; floor < house.plan.floors; floor++) {
+            const active = house.cells.filter(cell => cell.floors > floor);
+            for (const cell of active) {
+                for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+                    if (active.some(other => other.column === cell.column + dx && other.row === cell.row + dz)) continue;
+                    for (const t of [-9.9, -6, -5.7, 0, 5.7, 6, 9.9]) {
+                        const origin = new THREE.Vector3().copy(house.point(cell.x + dx * 13 + dz * t,
+                            floor * 24 + 22, cell.z + dz * 13 + dx * t));
+                        const direction = new THREE.Vector3(-dx, 0, -dz).applyAxisAngle(new THREE.Vector3(0, 1, 0), house.angle);
+                        assert.ok(new THREE.Raycaster(origin, direction, 0, 6).intersectObjects(models, true).length,
+                            `${house.name}: open exterior seam on floor ${floor}, cell ${cell.column},${cell.row}, offset ${t}`);
                     }
                 }
-                assert.ok(facadePlane - end > 0.001, `${side.name}: front joint is exposed or coplanar`);
             }
+        }
+    }
+});
+
+test('larger buildings and their roofs stay clear of streets and neighboring houses', () => {
+    const houses = townBuildings().map(house => ({
+        house, box: buildings.get(house.name).reduce((box, item) =>
+            item.name.includes('entrance path') ? box : box.union(bounds(item)), new THREE.Box3())
+    }));
+    for (let index = 0; index < houses.length; index++) {
+        const { house, box } = houses[index];
+        for (const street of [-420, -300, -180, -60, 60, 180, 300, 420]) {
+            assert.ok(!(box.min.z < street + 20 && box.max.z > street - 20), house.name);
+        }
+        for (const street of [-570, -190, 0, 190, 570]) {
+            assert.ok(!(box.min.x < street + 20 && box.max.x > street - 20), house.name);
+        }
+        for (const other of houses.slice(index + 1)) {
+            assert.ok(!horizontalOverlap(box, other.box), `${house.name} clips ${other.house.name}`);
         }
     }
 });
@@ -195,7 +203,8 @@ test('lamp placement repairs a paved assembly without moving other objects and i
     const objects = structuredClone(town.objects);
     const lamp = objects.find(item => item.mesh.endsWith('/Prop_Lamp_Street.obj'));
     const base = objects.find(item => item.name === lamp.name + ' base');
-    for (const part of [lamp, base]) part.position.z += 10;
+    const dzToRoad = -60 - bounds(base).getCenter(new THREE.Vector3()).z;
+    for (const part of [lamp, base]) part.position.z += dzToRoad;
     const before = structuredClone(objects);
     const result = arrangeTownLamps(objects, bounds);
     assert.equal(result.moved, 1);
@@ -215,7 +224,9 @@ test('lamp placement repairs a paved assembly without moving other objects and i
 });
 
 test('market canopy underside frames sit on the posts with the fabric draped below', () => {
-    for (const name of ['West market', 'East market', 'North market']) {
+    const names = new Set(town.objects.filter(item => isTownMarket(item) && item.name.includes('canopy'))
+        .map(item => item.name.split(' canopy')[0]));
+    for (const name of names) {
         const canopies = town.objects.filter(item => item.name.startsWith(name + ' canopy'));
         assert.ok(canopies.length > 0);
         const roofs = canopies.map(model);
@@ -261,9 +272,9 @@ test('single market stalls open toward the street rather than showing a curtain 
 });
 
 test('complete market assemblies stand on dirt, clear of road tiles and surrounding foliage', () => {
-    const market = town.objects.filter(item => /^(West|East|North) market /.test(item.name));
+    const market = town.objects.filter(isTownMarket);
     const roads = town.objects.filter(item => item.name.includes('tile')).map(bounds);
-    const footprints = market.filter(item => item.name.includes('canopy')).map(item => bounds(item).expandByScalar(1));
+    const footprints = market.map(item => bounds(item).expandByScalar(1));
     for (const item of market) {
         const box = bounds(item);
         assert.ok(!roads.some(road => horizontalOverlap(box, road)), `${item.name}: must not overhang cobblestone`);
@@ -275,7 +286,7 @@ test('complete market assemblies stand on dirt, clear of road tiles and surround
 });
 
 test('market stalls do not clip houses and merchandise stays clear of the support posts', () => {
-    const market = town.objects.filter(item => /^(West|East|North) market /.test(item.name));
+    const market = town.objects.filter(isTownMarket);
     const houseParts = town.objects.filter(item => item.name.includes(' - ')).map(item => ({ name: item.name, box: bounds(item) }));
     function penetrates(a, b) {
         const size = a.clone().intersect(b).getSize(new THREE.Vector3());
@@ -285,8 +296,25 @@ test('market stalls do not clip houses and merchandise stays clear of the suppor
         const box = bounds(item);
         assert.ok(!houseParts.some(part => penetrates(box, part.box)), `${item.name}: must not clip a house`);
         if (!/crate|barrel/.test(item.name)) continue;
-        const posts = market.filter(post => post.name.startsWith(item.name.split(' ')[0] + ' market post '));
+        const prefix = item.name.split(/ crate| barrel/)[0];
+        const posts = market.filter(post => post.name.startsWith(prefix + ' post '));
         assert.ok(!posts.some(post => penetrates(box, bounds(post))), `${item.name}: merchandise must not clip a post`);
+    }
+});
+
+test('district markets supplement the central square and barrels and crates are sized to the player', () => {
+    const canopies = town.objects.filter(item => isTownMarket(item) && item.name.includes('canopy'));
+    assert.equal(canopies.length, 28);
+    for (const square of marketSquares()) {
+        assert.equal(canopies.filter(item => Math.abs(item.position.x - square.x) <= 21 && item.position.z === square.z).length, 3);
+    }
+    const clutter = town.objects.filter(item => item.name.startsWith('Clutter '));
+    assert.ok(clutter.length >= 350, 'add substantially more than the original 196 clutter props');
+    for (const item of town.objects.filter(item => /\/Prop_(?:Barrel|Crate)_/.test(item.mesh))) {
+        const size = bounds(item).getSize(new THREE.Vector3());
+        assert.ok(size.y >= 5.9 && size.y <= 8.5, `${item.name}: expected waist/chest-sized supplies, got ${size.y}`);
+        assert.equal(item.scale.x, item.scale.y);
+        assert.equal(item.scale.z, item.scale.y);
     }
 });
 

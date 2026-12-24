@@ -2,8 +2,9 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { Box3, Matrix4, Quaternion, Vector3 } from 'three';
 import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
 import { townDoors } from './town-doors.mjs';
-import { arrangeTownMarket, isTownMarket, townMarket } from './town-market.mjs';
+import { arrangeTownMarket, isTownMarket, marketSquares, townMarket } from './town-market.mjs';
 import { arrangeTownLamps } from './town-lamps.mjs';
+import { townBuildings } from './town-buildings.mjs';
 
 const file = new URL('../public/entities/town.json', import.meta.url);
 const scene = JSON.parse(readFileSync(file, 'utf8'));
@@ -11,8 +12,9 @@ const village = 'assets/FertileSoil/modular_village/';
 const terrain = 'assets/FertileSoil/modular_terrain/';
 const villageMaterial = village + 'Materials_Modular_Village.mtl';
 const terrainMaterial = terrain + 'Materials_Modular_Terrain.mtl';
-const generated = /^(Expansion |Foliage |Clutter |Border |North market |Door: )/;
-const core = scene.objects.filter(item => !generated.test(item.name) && !isTownMarket(item));
+const generated = /^(Expansion |Town house |Foliage |Clutter |Border |North market |Door: |Cart |Supplies )/;
+const oldHouse = /^(North|South) district (north|south) \d+ - /;
+const core = scene.objects.filter(item => !generated.test(item.name) && !isTownMarket(item) && !oldHouse.test(item.name));
 const objects = [...core];
 const boxes = new Map();
 const matrix = new Matrix4();
@@ -66,6 +68,16 @@ if (process.argv.includes('--market-only')) {
     process.exit(0);
 }
 
+for (const lamp of core.filter(item => item.mesh.endsWith('/Prop_Lamp_Street.obj'))) {
+    const match = lamp.name.match(/^Street lamp (-?\d+) (-?\d+) (-?1)$/);
+    if (!match) continue;
+    const [, street, x, side] = match;
+    const dx = Number(x) - lamp.position.x, dz = Number(street) + Number(side) * 18 - lamp.position.z;
+    for (const item of [lamp, core.find(item => item.name === lamp.name + ' base')]) {
+        item.position.x = round(item.position.x + dx);
+        item.position.z = round(item.position.z + dz);
+    }
+}
 const ground = core.find(item => item.name === 'Town ground');
 ground.position.x = 760;
 ground.scale.x = 1520;
@@ -111,18 +123,7 @@ for (const street of horizontal) {
     }
 }
 
-const templates = new Map();
-for (const item of core) {
-    const [name, role] = item.name.split(' - ');
-    if (!role) continue;
-    if (!templates.has(name)) templates.set(name, []);
-    templates.get(name).push(item);
-}
-function houseCenter(items) {
-    const roofs = items.filter(item => / - (front|back) roof /.test(item.name));
-    return roofs.reduce((sum, item) => sum.add(item.position), new Vector3()).divideScalar(roofs.length);
-}
-const houses = [...templates].map(([name, items]) => ({ name, items, center: houseCenter(items) }));
+const houses = townBuildings();
 const reservations = [];
 const occupied = new Map();
 function reserve(box) {
@@ -135,42 +136,37 @@ function reserve(box) {
         }
     }
 }
-function reserveHouse(items) {
+function reserveHouse(house) {
     const box = new Box3();
-    for (const item of items) box.union(bounds(item));
+    for (const item of house.items) box.union(bounds(item));
     reserve(box.expandByScalar(2));
-    const door = items.find(item => item.name.endsWith(' - doorway'));
-    const front = new Vector3(Math.cos(door.rotation.y), 0, -Math.sin(door.rotation.y));
-    const center = new Vector3().copy(door.position).addScaledVector(front, door.scale.x * 0.5 + 4);
-    reserve(new Box3().setFromCenterAndSize(center, new Vector3(6, 40, 10)));
-}
-for (const house of houses) reserveHouse(house.items);
-let houseIndex = 0;
-for (const street of horizontal) {
-    for (const side of [-1, 1]) {
-        const candidates = houses.filter(house => Math.sign(Math.sin(house.items[0].rotation.y)) === side);
-        for (const sign of [-1, 1]) {
-            for (let distance = 40; distance <= 690; distance += 50) {
-                const x = sign * distance, z = street + side * 38;
-                if (vertical.some(road => Math.abs(x - road) < 38)) continue;
-                if (Math.abs(street) === 60 && Math.abs(x) <= 140) continue;
-                const source = candidates[houseIndex++ % candidates.length];
-                const name = `Expansion district ${street} ${side} ${x}`;
-                const items = source.items.map(item => ({
-                    ...structuredClone(item), name: name + ' - ' + item.name.split(' - ')[1],
-                    position: { x: round(item.position.x + x - source.center.x), y: item.position.y,
-                        z: round(item.position.z + z - source.center.z) }
-                }));
-                objects.push(...items);
-                reserveHouse(items);
-                houses.push({ name, items, center: new Vector3(x, 0, z) });
-            }
-        }
+    const front = new Vector3(Math.sin(house.angle), 0, Math.cos(house.angle));
+    const length = 60 - house.depth / 2 - 20;
+    for (let distance = 5; distance < length; distance += 10) {
+        const p = new Vector3().copy(house.entrance).addScaledVector(front, distance);
+        const path = centered(house.name + ' - entrance path ' + distance, village + 'Stone_Floor_1.obj', p.x, p.z, 10);
+        path.position.y = -0.02;
+        objects.push(path);
     }
+    const center = new Vector3().copy(house.entrance).addScaledVector(front, length / 2);
+    reserve(new Box3().setFromCenterAndSize(center, new Vector3(12, 100, length + 4)));
+}
+for (const house of houses) {
+    objects.push(...house.items);
+    reserveHouse(house);
 }
 
-for (const canopy of objects.filter(item => isTownMarket(item) && item.name.includes('canopy'))) {
-    reserve(bounds(canopy).expandByScalar(1));
+for (const item of objects.filter(isTownMarket)) {
+    reserve(bounds(item).expandByScalar(1));
+}
+for (const square of marketSquares()) {
+    reserve(new Box3().setFromCenterAndSize(new Vector3(square.x, 0, square.z + 5),
+        new Vector3(square.width, 100, square.depth)));
+}
+objects.push(...townDoors(objects));
+arrangeTownLamps(objects, bounds);
+for (const item of objects.filter(item => item.name === 'Central well' || /lamp/.test(item.name))) {
+    reserve(bounds(item).expandByScalar(1));
 }
 
 function free(item, margin = 0) {
@@ -202,16 +198,18 @@ function plant(mesh, x, z, scale) {
     reserve(bounds(item).expandByScalar(0.5));
 }
 for (const house of houses) {
-    const door = house.items[0];
-    const side = Math.sign(Math.sin(door.rotation.y));
-    const scale = door.scale.x;
-    plant('Hilly_Prop_Tree_' + choose(trees), house.center.x, house.center.z + side * (scale + 11), choose([5, 6, 7]));
+    plant('Hilly_Prop_Tree_' + choose(trees), house.center.x, house.center.z - house.depth / 2 - 9, choose([5, 6, 7]));
     for (const sign of [-1, 1]) {
-        const x = house.center.x + sign * (scale + 6);
+        const x = house.center.x + sign * (house.width / 2 + 5);
         plant('Hilly_Prop_Bush_' + choose([1, 2, 3, 4]), x, house.center.z, choose([2, 3]));
         for (let i = 0; i < 3; i++) {
             plant('Hilly_Prop_Flower_' + choose(flowers), x + (random() - 0.5) * 5,
                 house.center.z + (i - 1) * 2.5, choose([2, 3]));
+        }
+    }
+    for (const z of [-462, 462]) {
+        for (let x = -690; x <= 690; x += 35) {
+            plant('Hilly_Prop_Tree_' + choose(trees), x, z, choose([4, 5]));
         }
     }
 }
@@ -224,19 +222,22 @@ for (let x = -700; x <= 700; x += 16) {
     }
 }
 const debris = [
-    [village + 'Prop_Crate_1.obj', [3.5, 4]], [village + 'Prop_Crate_1_Open.obj', [3.5]],
-    [village + 'Prop_Barrel_1.obj', [4, 5]], [village + 'Prop_Barrel_2.obj', [4, 5]],
-    [village + 'Prop_Cart_1.obj', [4]], [village + 'Prop_Hay_1.obj', [4]],
+    [village + 'Prop_Crate_1.obj', [6, 7]], [village + 'Prop_Crate_1_Open.obj', [6]],
+    [village + 'Prop_Barrel_1.obj', [12, 14]], [village + 'Prop_Barrel_2.obj', [12, 14]],
+    [village + 'Prop_Cart_1.obj', [5]], [village + 'Prop_Cart_1_Hay.obj', [5]],
+    [village + 'Prop_Cart_1_Barrels.obj', [5]], [village + 'Prop_Hay_1.obj', [7]],
     [terrain + 'Hilly_Prop_Camp_Wood_Pile.obj', [4, 5]], [terrain + 'Hilly_Prop_Stump.obj', [3, 4]],
     ...[1, 2, 3].map(i => [terrain + `Hilly_Prop_Branch_${i}.obj`, [3, 4]]),
     ...[1, 2, 3, 4].map(i => [terrain + `Hilly_Prop_Rock_${i}.obj`, [3, 4]])
 ];
 for (const house of houses) {
-    for (let i = 0; i < 3; i++) {
+    for (let i = 0; i < 28; i++) {
         const [mesh, scales] = choose(debris);
+        const alongSide = i % 2 === 0;
         const item = centered('Clutter ' + (++clutter), mesh,
-            house.center.x + choose([-1, 1]) * (house.items[0].scale.x + 5),
-            house.center.z + (random() - 0.5) * 14, choose(scales), Math.floor(random() * 4) * Math.PI / 2);
+            house.center.x + (alongSide ? choose([-1, 1]) * (house.width / 2 + 6) : (random() - 0.5) * house.width),
+            house.center.z + (alongSide ? (random() - 0.5) * house.depth : choose([-1, 1]) * (house.depth / 2 + 7)),
+            choose(scales), Math.floor(random() * 4) * Math.PI / 2);
         if (!free(item, 0.25)) { clutter--; continue; }
         objects.push(item);
         reserve(bounds(item).expandByScalar(0.5));
@@ -261,7 +262,6 @@ for (const axis of ['x', 'z']) {
     }
 }
 
-objects.push(...townDoors(objects));
 arrangeTownLamps(objects, bounds);
 
 const names = new Set();

@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 	<head>
 		<meta charset=utf-8>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>My first three.js app</title>
         <link rel="stylesheet" type="text/css" href="style.css">
         <link rel="icon" href="data:,">
@@ -18,12 +19,54 @@
                 <progress id="loading-progress" aria-label="Scene loading progress"></progress>
                 <button id="retry-loading" type="button" hidden>Retry loading</button>
             </section>
-            <div id="instructions" hidden>
-                <button id="play-button" type="button">Click to play</button>
-                <p>W, A, S, D = Move &middot; SHIFT = Move faster forward/backward &middot; SPACE = Jump &middot; MOUSE = Look around</p>
-                <p>F3 = Toggle debug overlay (position and FPS)</p>
-                <p>E = Open or close the door you are looking at</p>
-            </div>
+            <section id="instructions" aria-label="Game controls" hidden>
+                <button id="play-button" type="button">
+                    <img src="assets/inputs/Keyboard%20%26%20Mouse/Vector/mouse_left.svg" width="40" height="40" alt="">
+                    <span>Click to play</span>
+                </button>
+                <p class="controls-heading">Keyboard &amp; mouse</p>
+                <ul class="controls-grid">
+                    <li class="control-hint">
+                        <span class="control-input movement-keys" role="img" aria-label="W, A, S, D">
+                            <img src="assets/inputs/Keyboard%20%26%20Mouse/Vector/keyboard_w.svg" width="36" height="36" alt="">
+                            <img src="assets/inputs/Keyboard%20%26%20Mouse/Vector/keyboard_a.svg" width="36" height="36" alt="">
+                            <img src="assets/inputs/Keyboard%20%26%20Mouse/Vector/keyboard_s.svg" width="36" height="36" alt="">
+                            <img src="assets/inputs/Keyboard%20%26%20Mouse/Vector/keyboard_d.svg" width="36" height="36" alt="">
+                        </span>
+                        <span class="control-label">Move</span>
+                    </li>
+                    <li class="control-hint">
+                        <span class="control-input">
+                            <img class="input-icon" src="assets/inputs/Keyboard%20%26%20Mouse/Vector/mouse_move.svg" width="52" height="52" alt="Mouse">
+                        </span>
+                        <span class="control-label">Look around</span>
+                    </li>
+                    <li class="control-hint">
+                        <span class="control-input">
+                            <img class="input-icon input-icon-wide" src="assets/inputs/Keyboard%20%26%20Mouse/Vector/keyboard_shift.svg" width="72" height="72" alt="Shift">
+                        </span>
+                        <span class="control-label">Sprint</span>
+                    </li>
+                    <li class="control-hint">
+                        <span class="control-input">
+                            <img class="input-icon input-icon-wide" src="assets/inputs/Keyboard%20%26%20Mouse/Vector/keyboard_space.svg" width="72" height="72" alt="Space">
+                        </span>
+                        <span class="control-label">Jump</span>
+                    </li>
+                    <li class="control-hint">
+                        <span class="control-input">
+                            <img class="input-icon" src="assets/inputs/Keyboard%20%26%20Mouse/Vector/keyboard_e.svg" width="52" height="52" alt="E">
+                        </span>
+                        <span class="control-label">Interact</span>
+                    </li>
+                    <li class="control-hint">
+                        <span class="control-input">
+                            <img class="input-icon" src="assets/inputs/Keyboard%20%26%20Mouse/Vector/keyboard_f3.svg" width="52" height="52" alt="F3">
+                        </span>
+                        <span class="control-label">Toggle debug overlay</span>
+                    </li>
+                </ul>
+            </section>
             <a id="editor-link" href="editor.html">Open scene editor</a>
         </div>
 

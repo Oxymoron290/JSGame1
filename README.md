@@ -81,17 +81,28 @@ with **Open JSON** in the editor. To play it instead of the default scene,
 change the `loadObjFromJSON` path in `public/game.js` to `entities/town.json`.
 
 The expanded town occupies 1520 by 1040 world units (four times the original
-width and depth, sixteen times its area). The original center is retained,
-with connected outer districts, planted gardens, roadside clutter, and a
-boulder/cliff perimeter that leaves the streets' exits open. The market
-stalls stand on the dirt verges with their openings facing the street. A two-bay
-stall northwest of the well also stands off the paving and has an open interior.
+width and depth, sixteen times its area). Its street grid, central well, and
+original market openings are preserved. There are 118 larger homes in six
+layouts: two-room cottages, four-room farmhouses, townhouses, longhouses,
+wide houses, and L-shaped inns with lower wings. Buildings have one to three
+storeys, connected rooms on every floor, and usable switchback stairs with
+turn landings and open stairwells. Larger plots replace rows of identical
+small houses rather than crowding the streets.
 
-Run `npm run generate:town` to regenerate the outer districts and landscaping
-deterministically. This preserves the original named center objects but replaces
-generated objects named `Expansion ...`, `Foliage ...`, `Clutter ...`, `Border ...`,
-and `West market ...`, `East market ...`, or `North market ...`; edits to those
-generated objects will be overwritten. Use `npm run generate:town -- --market-only`
+Eight district market squares add 24 stalls to the original four canopy bays,
+with wagons, merchandise displays, and stacked supplies. The northwest two-bay
+stall retains its open interior facing the street and well. All stalls stay on
+dirt. There are 479 roadside clutter props, plus market merchandise; barrels
+are now roughly 6-8 units tall and crates 6-7 units tall against the 10-unit
+player. Gardens, perimeter trees, and border rocks leave streets and entrances clear.
+
+Run `npm run generate:town` to regenerate the buildings, markets, and landscaping
+deterministically. It replaces the old named house assemblies and generated
+objects named `Town house ...`, `Expansion ...`, `Foliage ...`, `Clutter ...`,
+`Border ...`, `Door: ...`, and `West/East/North/District market ...`; edits to those
+objects will be overwritten. Old `Cart ...` and `Supplies ...` placements are
+replaced by the new clutter and market supplies. Other landmarks and scene
+sky/lighting settings are retained. Use `npm run generate:town -- --market-only`
 to restore just the market layout and clear vegetation/clutter from its footprints
 without rebuilding the other districts.
 Use `npm run generate:town -- --lamps-only` to move street-lamp assemblies onto
@@ -103,7 +114,7 @@ Generated `Door: ...` objects are also replaced, including their interaction fla
 The game shares collision trees between repeated models, uses a spatial collision
 index, and batches repeated static OBJ meshes for rendering large scenes.
 The loading counter measures scene placements, not unique model downloads: the
-town's 15,828 placements reuse 68 OBJ models. Each OBJ/MTL combination is loaded
+town's 26,619 placements reuse 69 OBJ models. Each OBJ/MTL combination is loaded
 and parsed once per scene, and material libraries are shared across models within
 that load. Placement preparation uses short time slices with shared browser
 yields and throttled progress updates instead of a timer for every placement.
@@ -144,8 +155,9 @@ In the game, use WASD to move, Shift to run, and Space to jump. Scene meshes
 block the player, who automatically steps onto obstacles up to one-third of
 the player height (currently 3⅓ world units).
 
-Every town doorway has a matching, uniformly scaled village-pack door. One in
-three doors is available for interaction by default; the others remain closed.
+Every town entrance has a matching, uniformly scaled village-pack door, and
+all generated homes are available for interaction. Interior framed passages
+remain open so rooms and upper floors are reachable without locked doors.
 While playing, aim the crosshair at an enabled door within 12 world units and
 press **E**. The prompt shows **Open door** or **Close door**; each press runs
 one distinct action and holding E does not repeat it. Doors swing around their
