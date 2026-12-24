@@ -1,0 +1,21 @@
+{
+  "id": "desert-traveler",
+  "name": "Desert traveler",
+  "model": "assets/Characters/AdventurerMan.glb",
+  "position": { "x": 0, "y": 0.65, "z": 0 },
+  "scale": 6.5,
+  "modelOffset": { "x": 0, "y": 0.11, "z": 0 },
+  "modelYaw": 0,
+  "material": { "roughness": 1, "metalness": 0 },
+  "animation": {
+    "clip": "CharacterArmature|Walk",
+    "playbackRate": 1
+  },
+  "ai": {
+    "type": "patrol",
+    "mode": "ping-pong",
+    "route": "routes/countryside-desert.json",
+    "speed": 9,
+    "turnDuration": 0.7
+  }
+}

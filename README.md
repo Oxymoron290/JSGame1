@@ -76,13 +76,75 @@ To use a saved scene in the game, place it under
 `public/entities` and call `loadObjFromJSON` with its relative path in
 `public/game.js`.
 
+The default scene is `public/entities/countryside_desert.json`: approximately
+8,000 world units of winding desert trail, 18-28 units wide, through sandy
+valleys, scrub, dry grass, sandstone boulders, and rocky hills. There are no
+saguaros. The trail starts at the player spawn and ends in a small turning area.
+Rocks and hills guide travel without completely enclosing the landscape.
+Twelve flat side clearings, 48-70 units across, have open connecting
+spurs for future campsites, traveling merchants, or bandit encounters.
+The first contains a decorative raven hovering at eye level; the others remain
+empty. They contain no encounter logic or furnishings.
+
+Run `npm run generate:countryside-desert` to regenerate just the desert scene
+and its derived assets deterministically. This overwrites
+`public/entities/countryside_desert.json` and the generated models/materials
+under `public/assets/generated/countryside-desert`, not the town. Its 4,500
+placements reuse 82 models, including the raven and short curved trail chunks; shrubs,
+grass, rocks, hills, and ground share models. Desert materials and plants
+derive from the bundled CC0 Kenney Nature Kit, with procedural terrain and
+deadwood. Original vendor assets are unchanged.
+The desert uses the existing 240-second day/night cycle with stars and moon,
+starting at sunrise on first play. Open the JSON in the editor to inspect
+or edit it. Named `Desert clearing 01` through `Desert clearing 12` ground and
+approach objects identify the reserved encounter spaces.
+
+The hovering raven starts in `Glide` and repeats `Glide`, `raven_flyA`,
+`raven_flyA`, `Glide`, `Glide`, `raven_flyA`, playing each clip once at its
+original speed. Short crossfades soften clip changes. One glide per sequence
+includes a brief, smoothly eased bank of up to 12 degrees, alternating sides
+across cycles; the bird stays in place and is otherwise straight and level.
+Its scene `animation` descriptor is preserved through editor save/open and
+copy/paste, with playback in both game and editor. Animated decorative objects
+do not use static collision geometry.
+
+NPCs are loaded independently of scene objects. `public/npcs/manifest.json`
+maps scene paths to individual NPC JSON files; no scene JSON changes are needed.
+The desert loads `public/npcs/desert-traveler.json`, an adventurer who walks
+the entire trail centerline, smoothly turns at the finish, and returns to the
+start indefinitely. The relaxed 9-unit/second walk continues at the play/pause
+overlay; reloading the page restarts the patrol at the player's spawn.
+The traveler is noninteractive and nonblocking: neither player nor NPC obstructs
+the other. NPCs are game-only and are not added to editor scene files.
+
+Each NPC definition provides `id`, `name`, `model`, feet/root `position`,
+uniform `scale`, internal `modelOffset`, `modelYaw` in radians,
+`animation.clip`, and `animation.playbackRate`. The initial `ai` behavior is
+`{ type: "patrol", mode: "ping-pong", route, speed, turnDuration }`, with speed
+in world units per second and turning duration in seconds. Spawn must match
+the route's first world-space point; model grounding adjustments belong in
+`modelOffset`. References are URLs relative to the public root, not filesystem
+paths. Model loading is shared, but skeletons and animation state are independent.
+Missing or invalid referenced NPC resources fail the normal loading screen.
+An optional `material: { roughness, metalness }` overrides the NPC's PBR surface
+finish with values from 0 to 1, preserving its colors and textures. The traveler
+uses roughness 1 and metalness 0 for a matte, nonmetallic appearance. Overrides
+use independent materials without modifying the source model or other actors.
+
+`npm run generate:countryside-desert` also exports
+`public/routes/countryside-desert.json` from the exact trail centerline, including
+surface heights. It does not overwrite NPC definitions or the NPC manifest.
+This first behavior follows explicit routes without navigation, obstacle
+avoidance, interaction, or saved progress. Future AI can add behavior types
+without changing static scene placement.
+
 An alternative village is available as `public/entities/town.json`. Open it
 with **Open JSON** in the editor. To play it instead of the default scene,
 change the `loadObjFromJSON` path in `public/game.js` to `entities/town.json`.
 
 The expanded town occupies 1520 by 1040 world units (four times the original
 width and depth, sixteen times its area). Its street grid, central well, and
-original market openings are preserved. There are 118 larger homes in six
+original market openings are preserved. There are 117 larger homes in six
 layouts: two-room cottages, four-room farmhouses, townhouses, longhouses,
 wide houses, and L-shaped inns with lower wings. Buildings have one to three
 storeys, connected rooms on every floor, and usable switchback stairs with
@@ -92,14 +154,24 @@ small houses rather than crowding the streets.
 Eight district market squares add 24 stalls to the original four canopy bays,
 with wagons, merchandise displays, and stacked supplies. The northwest two-bay
 stall retains its open interior facing the street and well. All stalls stay on
-dirt. There are 479 roadside clutter props, plus market merchandise; barrels
+dirt. There are 459 roadside clutter props, plus market merchandise; barrels
 are now roughly 6-8 units tall and crates 6-7 units tall against the 10-unit
-player. Gardens, perimeter trees, and border rocks leave streets and entrances clear.
+player. Interior gardens remain, but the old perimeter foliage, boulders, rocks,
+and cliffs have been replaced by a continuous stone city wall.
 
-Run `npm run generate:town` to regenerate the buildings, markets, and landscaping
+The defenses have 18 watchtowers, walkable ramparts 72 units above ground,
+and lookout decks at 96 units. Enter towers from inside the city and use their
+switchback stairs; parapets and stairwell guards protect the upper routes.
+The centered east (+X) gate is permanently open, with its portcullis raised
+and drawbridge lowered across a short moat. A cleared, paved forecourt connects
+the gate to the existing streets; the former house on that plot is removed.
+Exterior dirt provides a landing beyond the bridge. The fortifications reuse
+cleaned, generated models derived from the bundled CC0 Kenney Castle Kit.
+
+Run `npm run generate:town` to regenerate the buildings, markets, defenses, and landscaping
 deterministically. It replaces the old named house assemblies and generated
 objects named `Town house ...`, `Expansion ...`, `Foliage ...`, `Clutter ...`,
-`Border ...`, `Door: ...`, and `West/East/North/District market ...`; edits to those
+`Border ...`, `City wall ...`, `Door: ...`, and `West/East/North/District market ...`; edits to those
 objects will be overwritten. Old `Cart ...` and `Supplies ...` placements are
 replaced by the new clutter and market supplies. Other landmarks and scene
 sky/lighting settings are retained. Use `npm run generate:town -- --market-only`
@@ -114,7 +186,7 @@ Generated `Door: ...` objects are also replaced, including their interaction fla
 The game shares collision trees between repeated models, uses a spatial collision
 index, and batches repeated static OBJ meshes for rendering large scenes.
 The loading counter measures scene placements, not unique model downloads: the
-town's 26,619 placements reuse 69 OBJ models. Each OBJ/MTL combination is loaded
+town's 31,832 placements reuse 66 OBJ models. Each OBJ/MTL combination is loaded
 and parsed once per scene, and material libraries are shared across models within
 that load. Placement preparation uses short time slices with shared browser
 yields and throttled progress updates instead of a timer for every placement.

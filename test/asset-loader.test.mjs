@@ -2,12 +2,29 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { FileLoader, LoadingManager } from 'three';
 import { MTLLoader } from 'three/addons/loaders/MTLLoader.js';
+import { readFileSync } from 'node:fs';
+import { SceneAnimation } from '../public/scene-animation.js';
 
 globalThis.window = { location: new URL('http://localhost:3000/') };
 await import('../public/asset-loader.js');
 const loadAsset = window.loadSceneAsset;
 const obj = 'mtllib shared.mtl\nv 0 0 0\nv 1 0 0\nv 0 1 0\nusemtl Stone\nf 1 2 3\n';
 const mtl = 'newmtl Stone\nKd 0.4 0.5 0.6\n';
+
+test('loaded GLB clips remain available for the raven sequence and drive its morph targets', async t => {
+    const bytes = readFileSync(new URL('../public/assets/Characters/FlyingRavenAnimated.glb', import.meta.url));
+    t.mock.method(FileLoader.prototype, 'load', function (url, onLoad) {
+        queueMicrotask(() => onLoad(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength)));
+        return this;
+    });
+    const result = await loadAsset('assets/Characters/FlyingRavenAnimated.glb', '');
+    const animation = new SceneAnimation(result.object, { sequence: ['Glide', 'raven_flyA'] });
+    const weights = result.object.children[0].morphTargetInfluences.slice();
+    animation.update(animation.clip.duration + 0.2);
+    assert.equal(animation.clip.name, 'raven_flyA');
+    assert.notDeepEqual(result.object.children[0].morphTargetInfluences, weights);
+    animation.dispose();
+});
 
 test('shares in-flight and completed material libraries within one scene load only', async t => {
     const requests = [];

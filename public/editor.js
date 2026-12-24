@@ -4,6 +4,7 @@ import { TransformControls } from 'three/addons/controls/TransformControls.js';
 import { normalizeDoor } from './doors.js';
 import { StreetLampLights } from './street-lights.js';
 import { EditorAssetCache, disposeEditorObject } from './editor-assets.js';
+import { SceneAnimation, normalizeAnimation } from './scene-animation.js';
 import { loadGameScene as loadEditorScene } from './scene-loading.js';
 import './asset-loader.js';
 import './skyboxes.js';
@@ -18,6 +19,7 @@ import './scene-lighting.js';
     var modelPaths = new Set();
     var materialPaths = new Set();
     var objects = [];
+    var animations = new Map();
     var sceneAssets = new EditorAssetCache(loadSceneAsset);
     var selected = null;
     var selection = [];
@@ -321,6 +323,8 @@ import './scene-lighting.js';
     }
 
     function dispose(object) {
+        animations.get(object)?.dispose();
+        animations.delete(object);
         disposeEditorObject(object);
     }
 
@@ -736,6 +740,7 @@ import './scene-lighting.js';
         root.name = data.name;
         root.userData.mesh = data.mesh;
         root.userData.material = result.material;
+        if (data.animation !== undefined) root.userData.animation = normalizeAnimation(data.animation);
         if (data.door !== undefined) root.userData.door = normalizeDoor(data.door);
         else if (/\/Wall_Prop_Door_(Simple|Ornate)\.obj$/i.test(data.mesh)) {
             root.userData.door = normalizeDoor({ hinge: { x: 0.35, y: 0, z: 0.35 } });
@@ -743,7 +748,13 @@ import './scene-lighting.js';
         root.position.set(data.position.x, data.position.y, data.position.z);
         root.rotation.set(data.rotation.x, data.rotation.y, data.rotation.z);
         root.scale.set(data.scale.x, data.scale.y, data.scale.z);
-        root.add(result.object);
+        if (data.animation !== undefined) {
+            var animation;
+            try { animation = new SceneAnimation(result.object, data.animation); }
+            catch (error) { disposeEditorObject(result.object); throw error; }
+            root.add(animation.root);
+            animations.set(root, animation);
+        } else root.add(result.object);
         streetLights.register(root, data.mesh);
         return root;
     }
@@ -852,7 +863,8 @@ import './scene-lighting.js';
             rotation: vector(object.rotation),
             mesh: object.userData.mesh,
             material: object.userData.material,
-            door: object.userData.door ? normalizeDoor(object.userData.door) : undefined
+            door: object.userData.door ? normalizeDoor(object.userData.door) : undefined,
+            animation: normalizeAnimation(object.userData.animation)
         };
     }
 
@@ -895,7 +907,8 @@ import './scene-lighting.js';
                     position: { x: data.position.x + offset, y: data.position.y, z: data.position.z + offset },
                     rotation: data.rotation,
                     scale: data.scale,
-                    door: data.door
+                    door: data.door,
+                    animation: data.animation
                 }));
             }
             pasted.forEach(addToScene);
@@ -937,6 +950,7 @@ import './scene-lighting.js';
             }
         });
         normalizeDoor(item.door);
+        normalizeAnimation(item.animation);
     }
 
     $('open').addEventListener('click', function () { if (!busy) $('open-file').click(); });
@@ -1043,6 +1057,9 @@ import './scene-lighting.js';
     function animate() {
         requestAnimationFrame(animate);
         var delta = Math.min(clock.getDelta(), 0.1);
+        animations.forEach(function (animation, object) {
+            if (object.parent && !openingScene) animation.update(delta);
+        });
         var forward = new THREE.Vector3().subVectors(orbit.target, camera.position);
         forward.y = 0;
         forward.normalize();

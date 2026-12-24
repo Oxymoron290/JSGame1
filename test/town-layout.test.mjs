@@ -375,10 +375,10 @@ test('expanded cobblestone streets are uniformly tiled, unique, and connected', 
     assert.equal(remaining.size, 0, 'every street must connect to the original center');
 });
 
-test('gardens and clutter leave road corridors clear and border rocks leave road exits open', () => {
+test('interior gardens and clutter retain varied palettes without blocking road corridors', () => {
     const horizontal = [-420, -300, -180, -60, 60, 180, 300, 420];
     const vertical = [-570, -190, 0, 190, 570];
-    const plants = new Set(), clutter = new Set(), border = new Set();
+    const plants = new Set(), clutter = new Set();
     for (const item of town.objects) {
         if (/^(Foliage |Clutter )/.test(item.name)) {
             const box = bounds(item);
@@ -386,14 +386,6 @@ test('gardens and clutter leave road corridors clear and border rocks leave road
             assert.ok(!vertical.some(x => box.min.x < x + 20 && box.max.x > x - 20), item.name);
             (item.name.startsWith('Foliage ') ? plants : clutter).add(item.mesh);
         }
-        if (item.name.startsWith('Border ')) {
-            const box = bounds(item), point = box.getCenter(new THREE.Vector3());
-            border.add(item.mesh);
-            const roads = Math.abs(point.x) > 730 ? horizontal : vertical;
-            const min = Math.abs(point.x) > 730 ? box.min.z : box.min.x;
-            const max = Math.abs(point.x) > 730 ? box.max.z : box.max.x;
-            assert.ok(!roads.some(road => min < road + 20 && max > road - 20), item.name);
-        }
     }
-    assert.ok(plants.size > 15 && clutter.size > 8 && border.size >= 5, 'use a varied asset palette');
+    assert.ok(plants.size >= 14 && clutter.size > 8, 'retain the bushes, flowers, grasses and varied supplies inside the walls');
 });

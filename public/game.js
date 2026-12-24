@@ -6,6 +6,8 @@ import { DebugOverlay } from './debug-overlay.js';
 import { batchStaticAssets, StaticBatchVisibility } from './static-batches.js';
 import { DoorInteractions } from './doors.js';
 import { StreetLampLights } from './street-lights.js';
+import { SceneAnimation } from './scene-animation.js';
+import { NPCSystem } from './npc-system.js';
 import './asset-loader.js';
 import './skyboxes.js';
 import './scene-lighting.js';
@@ -15,6 +17,8 @@ var game = function(){
     var skybox = null, skyResource = null;
     var skyStartedAt, sceneLighting = null;
     var ready = false;
+    var animations = [], animationTime = performance.now();
+    var npcs = null;
     var staticVisibility = null, animatedBarrel = null;
     var debugOverlay = new DebugOverlay(document.getElementById('debug-overlay'));
     var dayFog = new THREE.Color(0xafc4f2), nightFog = new THREE.Color(0x2e3b68);
@@ -194,7 +198,7 @@ var game = function(){
         // });
         // loadObjFromJSON('entities/FertileSoil/modular_terrain.json');
         //loadObjFromJSON('entities/scene.json');
-        loadObjFromJSON('entities/town.json');
+        loadObjFromJSON('entities/countryside_desert.json');
     }
 
     function init(){
@@ -236,6 +240,10 @@ var game = function(){
         requestAnimationFrame( animate );
         if ( !ready ) return;
         var time = performance.now();
+        var animationDelta = Math.min((time - animationTime) / 1000, 0.1);
+        animationTime = time;
+        animations.forEach(function (animation) { animation.update(animationDelta); });
+        if (npcs) npcs.update(animationDelta);
         var delta = Math.min(( time - prevTime ) / 1000, 0.05);
         if ( controls.isLocked === true ) {
             velocity.x -= velocity.x * 10.0 * delta;
@@ -331,6 +339,15 @@ var game = function(){
                     }
                 }
             });
+            message.textContent = 'Loading NPCs...';
+            progress.removeAttribute('value');
+            npcs = await NPCSystem.load(path, {
+                loadAsset: loadSceneAsset,
+                onProgress: function (completed, total) {
+                    message.textContent = 'Preparing NPCs: ' + completed + ' / ' + total;
+                }
+            });
+            npcs.attach(scene);
             animatedBarrel = scene.getObjectByName('Prop_Barrel_1', true);
             if (animatedBarrel) {
                 var animatedRoot = animatedBarrel;
@@ -355,11 +372,13 @@ var game = function(){
             if (staticVisibility) staticVisibility.update(camera);
             if (renderer.isWebGPURenderer) await renderer.renderAsync(scene, camera);
             else renderer.render(scene, camera);
+            animationTime = performance.now();
             ready = true;
             loading.hidden = true;
             loading.setAttribute('aria-busy', 'false');
             document.getElementById('instructions').hidden = false;
         } catch (error) {
+            if (npcs) { npcs.dispose(); npcs = null; }
             console.error('Failed to load scene ' + path, error);
             document.getElementById('loading-title').textContent = 'Unable to load scene';
             message.textContent = error.message || 'An unexpected error occurred while loading.';
@@ -388,12 +407,17 @@ var game = function(){
             result = await loadSceneAsset(entity.mesh, entity.material, manager);
         }
         var obj = result.object;
+        if (entity.animation !== undefined) {
+            var animation = new SceneAnimation(obj, entity.animation);
+            animations.push(animation);
+            obj = animation.root;
+        }
         obj.name = entity.name;
         obj.position.set(entity.position.x + offset.position.x, entity.position.y + offset.position.y, entity.position.z + offset.position.z);
         obj.scale.set(entity.scale.x + offset.scale.x, entity.scale.y + offset.scale.y, entity.scale.z + offset.scale.z);
         obj.rotation.set(entity.rotation.x + offset.rotation.x, entity.rotation.y + offset.rotation.y, entity.rotation.z + offset.rotation.z);
         var door = entity.door !== undefined ? doors.add(obj, entity.door) : null;
-        collisionWorld.add(obj, door?.settings.interactable ? door.pivot : null);
+        if (entity.animation === undefined) collisionWorld.add(obj, door?.settings.interactable ? door.pivot : null);
         scene.add(obj);
         streetLights.register(obj, entity.mesh);
         return obj;

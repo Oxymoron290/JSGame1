@@ -73,6 +73,7 @@ import { TDSLoader } from 'three/addons/loaders/TDSLoader.js';
                     throw new Error('glTF DDS textures are not supported: ' + mesh);
                 }
                 object = gltf.scene;
+                object.animations = gltf.animations;
             } finally {
                 dracoLoader.dispose();
             }

@@ -6,6 +6,7 @@
   "scripts": {
     "start": "node index.js",
     "generate:town": "node scripts/expand-town.mjs",
+    "generate:countryside-desert": "node scripts/generate-desert-countryside.mjs",
     "test": "node --test"
   },
   "author": "",

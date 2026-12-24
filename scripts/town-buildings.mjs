@@ -148,6 +148,7 @@ export function townBuildings() {
                 const x = min + spacing * (slot + 0.5);
                 if ((district === 1 || district === 4) && row % 2 === 0 && Math.abs(Math.abs(x) - 380) < 55) continue;
                 const variant = index++;
+                if (row === 3 && district === 5 && slot === 1) continue;
                 let plan = buildingPlans[variant % buildingPlans.length];
                 if (plan.columns * 20 > spacing - 4) plan = buildingPlans[2 + variant % 2];
                 houses.push(buildHouse({

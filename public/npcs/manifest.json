@@ -1,0 +1,5 @@
+{
+  "scenes": {
+    "entities/countryside_desert.json": ["npcs/desert-traveler.json"]
+  }
+}

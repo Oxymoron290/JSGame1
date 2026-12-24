@@ -1,10 +1,12 @@
 import { readFileSync, writeFileSync } from 'node:fs';
-import { Box3, Matrix4, Quaternion, Vector3 } from 'three';
+import { Box3, Euler, Matrix4, Quaternion, Vector3 } from 'three';
 import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
 import { townDoors } from './town-doors.mjs';
 import { arrangeTownMarket, isTownMarket, marketSquares, townMarket } from './town-market.mjs';
 import { arrangeTownLamps } from './town-lamps.mjs';
 import { townBuildings } from './town-buildings.mjs';
+import { prepareFortificationAssets } from './town-fortification-assets.mjs';
+import { townFortifications } from './town-fortifications.mjs';
 
 const file = new URL('../public/entities/town.json', import.meta.url);
 const scene = JSON.parse(readFileSync(file, 'utf8'));
@@ -12,13 +14,12 @@ const village = 'assets/FertileSoil/modular_village/';
 const terrain = 'assets/FertileSoil/modular_terrain/';
 const villageMaterial = village + 'Materials_Modular_Village.mtl';
 const terrainMaterial = terrain + 'Materials_Modular_Terrain.mtl';
-const generated = /^(Expansion |Town house |Foliage |Clutter |Border |North market |Door: |Cart |Supplies )/;
+const generated = /^(Expansion |Town house |City wall |Foliage |Clutter |Border |North market |Door: |Cart |Supplies )/;
 const oldHouse = /^(North|South) district (north|south) \d+ - /;
 const core = scene.objects.filter(item => !generated.test(item.name) && !isTownMarket(item) && !oldHouse.test(item.name));
 const objects = [...core];
 const boxes = new Map();
 const matrix = new Matrix4();
-const up = new Vector3(0, 1, 0);
 const horizontal = [-420, -300, -180, -60, 60, 180, 300, 420];
 const vertical = [-570, -190, 0, 190, 570];
 const round = value => Number(value.toFixed(6));
@@ -37,7 +38,8 @@ function localBox(mesh) {
 }
 function bounds(item) {
     matrix.compose(new Vector3().copy(item.position),
-        new Quaternion().setFromAxisAngle(up, item.rotation.y), new Vector3().copy(item.scale));
+        new Quaternion().setFromEuler(new Euler(item.rotation.x, item.rotation.y, item.rotation.z)),
+        new Vector3().copy(item.scale));
     return localBox(item.mesh).clone().applyMatrix4(matrix);
 }
 function entity(name, mesh, x, y, z, scale, angle = 0) {
@@ -83,6 +85,9 @@ ground.position.x = 760;
 ground.scale.x = 1520;
 ground.scale.z = 1040;
 objects.push(...townMarket());
+prepareFortificationAssets();
+const fortifications = townFortifications();
+objects.push(...fortifications.objects);
 
 const roadCells = new Set(core.filter(item => item.name.includes('tile')).map(item => {
     const center = bounds(item).getCenter(new Vector3());
@@ -135,6 +140,10 @@ function reserve(box) {
             occupied.get(key).push(index);
         }
     }
+}
+for (const area of fortifications.reservations) {
+    reserve(new Box3().setFromCenterAndSize(new Vector3(area.x, 0, area.z),
+        new Vector3(area.width, 240, area.depth)));
 }
 function reserveHouse(house) {
     const box = new Box3();
@@ -189,10 +198,11 @@ function free(item, margin = 0) {
     return true;
 }
 let foliage = 0, clutter = 0;
-const trees = ['Oak_1', 'Oak_2', 'Oak_3', 'Pine_1', 'Pine_2', 'Cedar_1', 'Cedar_2'];
 const flowers = ['Daisy', 'Lily_Blue', 'Lily_Pink', 'Rose', 'Sunflower', 'Tulip'];
 function plant(mesh, x, z, scale) {
     const item = centered('Foliage ' + (++foliage), terrain + mesh + '.obj', x, z, scale, Math.floor(random() * 4) * Math.PI / 2, 0.02);
+    const box = bounds(item);
+    if (box.min.x < -710 || box.max.x > 710 || box.min.z < -444 || box.max.z > 444) { foliage--; return; }
     if (!free(item, 0.5)) { foliage--; return; }
     objects.push(item);
     reserve(bounds(item).expandByScalar(0.5));
@@ -205,11 +215,6 @@ for (const house of houses) {
         for (let i = 0; i < 3; i++) {
             plant('Hilly_Prop_Flower_' + choose(flowers), x + (random() - 0.5) * 5,
                 house.center.z + (i - 1) * 2.5, choose([2, 3]));
-        }
-    }
-    for (const z of [-462, 462]) {
-        for (let x = -690; x <= 690; x += 35) {
-            plant('Hilly_Prop_Tree_' + choose(trees), x, z, choose([4, 5]));
         }
     }
 }
@@ -244,24 +249,6 @@ for (const house of houses) {
     }
 }
 
-let border = 0;
-for (const axis of ['x', 'z']) {
-    const length = axis === 'x' ? 1000 : 1480;
-    for (const sign of [-1, 1]) {
-        for (let along = -length / 2 + 16; along < length / 2; along += 24) {
-            const gates = axis === 'x' ? horizontal : vertical;
-            if (gates.some(gate => Math.abs(along - gate) < 48)) continue;
-            const cliff = random() < 0.4;
-            const mesh = terrain + (cliff ? 'Cliff_Terrain_Side_Top.obj' : `Shared_Prop_Boulder_${choose([1, 2, 3, 4, 5])}.obj`);
-            const scale = choose(cliff ? [20, 24, 28] : [16, 20, 24]);
-            const angle = axis === 'x' ? (sign > 0 ? Math.PI : 0) : (sign > 0 ? Math.PI / 2 : -Math.PI / 2);
-            objects.push(centered('Border ' + (++border), mesh,
-                axis === 'x' ? sign * 743 : along, axis === 'z' ? sign * 503 : along, scale,
-                cliff ? angle : Math.floor(random() * 4) * Math.PI / 2, cliff ? 1 : 2));
-        }
-    }
-}
-
 arrangeTownLamps(objects, bounds);
 
 const names = new Set();
@@ -271,5 +258,5 @@ for (const item of objects) {
 }
 scene.objects = objects;
 writeFileSync(file, JSON.stringify(scene, null, 2) + '\n');
-console.log(`Expanded town: 1520 × 1040; ${houses.length} buildings, ${roadCells.size} road tiles, ` +
-    `${foliage} plants, ${clutter} clutter props, ${border} border rocks/cliffs; ${objects.length} objects.`);
+console.log(`Fortified town: 1520 × 1040; ${houses.length} buildings, ${objects.filter(item => item.name.includes('tile')).length} road tiles, ` +
+    `${foliage} plants, ${clutter} clutter props, ${fortifications.towers.length} watchtowers; ${objects.length} objects.`);
