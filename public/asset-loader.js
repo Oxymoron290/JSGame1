@@ -9,6 +9,8 @@ import { STLLoader } from 'three/addons/loaders/STLLoader.js';
 import { TDSLoader } from 'three/addons/loaders/TDSLoader.js';
 
 (function () {
+    var materialCaches = new WeakMap();
+
     function url(path) {
         return path.split('/').map(encodeURIComponent).join('/');
     }
@@ -17,6 +19,19 @@ import { TDSLoader } from 'three/addons/loaders/TDSLoader.js';
         return new Promise(function (resolve, reject) {
             loader.load(url(path), resolve, undefined, reject);
         });
+    }
+
+    function loadMaterials(path, manager) {
+        if (!manager) return loadWith(new MTLLoader(), path);
+        if (!materialCaches.has(manager)) materialCaches.set(manager, new Map());
+        var cache = materialCaches.get(manager);
+        if (!cache.has(path)) {
+            cache.set(path, loadWith(new MTLLoader(manager), path).catch(function (error) {
+                cache.delete(path);
+                throw error;
+            }));
+        }
+        return cache.get(path);
     }
 
     function relativeMaterial(mesh, reference) {
@@ -41,7 +56,7 @@ import { TDSLoader } from 'three/addons/loaders/TDSLoader.js';
             }
             var loader = new OBJLoader(manager);
             if (resolvedMaterial) {
-                var materials = await loadWith(new MTLLoader(manager), resolvedMaterial);
+                var materials = await loadMaterials(resolvedMaterial, manager);
                 loader.setMaterials(materials);
             }
             object = loader.parse(text);

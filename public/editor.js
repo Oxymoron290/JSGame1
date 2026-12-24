@@ -3,6 +3,8 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { TransformControls } from 'three/addons/controls/TransformControls.js';
 import { normalizeDoor } from './doors.js';
 import { StreetLampLights } from './street-lights.js';
+import { EditorAssetCache, disposeEditorObject } from './editor-assets.js';
+import { loadGameScene as loadEditorScene } from './scene-loading.js';
 import './asset-loader.js';
 import './skyboxes.js';
 import './scene-lighting.js';
@@ -16,6 +18,7 @@ import './scene-lighting.js';
     var modelPaths = new Set();
     var materialPaths = new Set();
     var objects = [];
+    var sceneAssets = new EditorAssetCache(loadSceneAsset);
     var selected = null;
     var selection = [];
     var selectionHelpers = [];
@@ -36,6 +39,7 @@ import './scene-lighting.js';
     var previewAsset = null;
     var previewRequest = 0;
     var busy = false;
+    var openingScene = false;
     var keys = new Set();
     var clock = new THREE.Clock();
 
@@ -317,16 +321,7 @@ import './scene-lighting.js';
     }
 
     function dispose(object) {
-        object.traverse(function (child) {
-            if (child.geometry) child.geometry.dispose();
-            var materials = Array.isArray(child.material) ? child.material : [child.material];
-            materials.filter(Boolean).forEach(function (material) {
-                Object.keys(material).forEach(function (key) {
-                    if (material[key] && material[key].isTexture) material[key].dispose();
-                });
-                material.dispose();
-            });
-        });
+        disposeEditorObject(object);
     }
 
     function updateHistoryButtons() {
@@ -790,7 +785,7 @@ import './scene-lighting.js';
                 position.z = Math.round(position.z / size) * size;
             }
             report('Adding ' + asset.mesh + '...');
-            var result = await loadSceneAsset(asset.mesh, asset.material);
+            var result = await sceneAssets.load(asset.mesh, asset.material);
             var object = addModel(result, {
                 name: asset.mesh.split('/').pop().replace(/\.[^.]+$/, ''),
                 mesh: asset.mesh,
@@ -893,7 +888,7 @@ import './scene-lighting.js';
                 while (names.has(name)) name = data.name + ' copy ' + suffix++;
                 names.add(name);
                 report('Pasting: ' + (i + 1) + ' / ' + clipboard.length);
-                var result = await loadSceneAsset(data.mesh, data.material);
+                var result = await sceneAssets.load(data.mesh, data.material);
                 pasted.push(addModel(result, {
                     name: name,
                     mesh: data.mesh,
@@ -951,27 +946,46 @@ import './scene-lighting.js';
         if (!file || busy) return;
         var loaded = [];
         var prepared = null;
+        var nextAssets = new EditorAssetCache(loadSceneAsset);
         busy = true;
+        openingScene = true;
         $('skybox').disabled = true;
         $('scene-lighting').disabled = true;
         $('sky-settings').disabled = true;
         try {
-            var raw = JSON.parse(await file.text());
-            var documentData = SceneSkyboxes.normalize(raw);
-            var nextLighting = SceneLighting.normalize(raw.lighting, documentData.skybox);
-            var data = documentData.objects;
-            data.forEach(validate);
-            for (var i = 0; i < data.length; i++) {
-                report('Opening scene: ' + (i + 1) + ' / ' + data.length);
-                var result = await loadSceneAsset(data[i].mesh, data[i].material);
-                loaded.push(addModel(result, data[i]));
-            }
-            prepared = await SceneSkyboxes.prepare(documentData.skybox, camera, 0x252c37);
+            var nextLighting;
+            await loadEditorScene({
+                manager: nextAssets.manager,
+                readScene: async function () { return JSON.parse(await file.text()); },
+                normalize: function (raw) {
+                    var documentData = SceneSkyboxes.normalize(raw);
+                    nextLighting = SceneLighting.normalize(raw.lighting, documentData.skybox);
+                    documentData.objects.forEach(validate);
+                    return documentData;
+                },
+                prepareSky: async function (raw, documentData) {
+                    prepared = await SceneSkyboxes.prepare(documentData.skybox, camera, 0x252c37);
+                },
+                loadObject: async function (data, manager, index) {
+                    var result = await nextAssets.load(data.mesh, data.material);
+                    loaded[index] = addModel(result, data);
+                },
+                onProgress: function (state) {
+                    if (state.phase === 'scene') report('Reading scene JSON...');
+                    else if (state.phase === 'assets') {
+                        report('Opening placements: ' + state.completed.toLocaleString() + ' / ' +
+                            state.total.toLocaleString() + ' (' + nextAssets.size + ' shared models)');
+                    } else if (state.phase === 'finishing') report('Finishing textures and sky...');
+                }
+            });
             commitSky(prepared);
             prepared = null;
             selectObject(null);
             clearHistory();
             objects.forEach(function (object) { scene.remove(object); dispose(object); });
+            sceneAssets.dispose();
+            sceneAssets = nextAssets;
+            nextAssets = null;
             objects = [];
             loaded.forEach(addToScene);
             $('skybox').value = SceneSkyboxes.type(skybox) || '';
@@ -980,13 +994,15 @@ import './scene-lighting.js';
             report('Opened ' + file.name + ' (' + objects.length + ' objects).');
         } catch (error) {
             loaded.forEach(dispose);
+            if (nextAssets) nextAssets.dispose();
             if (prepared) {
                 SceneSkyboxes.dispose(prepared.resource);
                 prepared.renderer.dispose();
             }
-            report('Could not open scene: ' + error.message, error);
+            report('Could not open scene: ' + (error.cause ? error.cause.message : error.message), error);
         } finally {
             busy = false;
+            openingScene = false;
             $('skybox').disabled = false;
             $('scene-lighting').disabled = false;
             $('sky-settings').disabled = false;
@@ -1055,7 +1071,7 @@ import './scene-lighting.js';
             }
         }
         streetLights.update(camera, SceneSkyboxes.nightFactor(skybox, frame));
-        mainRenderer.render(scene, camera);
+        if (!openingScene) mainRenderer.render(scene, camera);
         previewRenderer.render(previewScene, previewCamera);
     }
     animate();

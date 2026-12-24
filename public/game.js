@@ -92,7 +92,7 @@ var game = function(){
                     moveRight = true;
                     break;
                 case 32: // space
-                    if ( canJump === true ) velocity.y += 350;
+                    if ( canJump === true ) velocity.y += 175;
                     canJump = false;
                     break;
             }
@@ -324,7 +324,8 @@ var game = function(){
                     } else if (state.phase === 'assets') {
                         progress.max = state.total + 1;
                         progress.value = state.completed;
-                        message.textContent = 'Preparing objects: ' + state.completed + ' / ' + state.total;
+                        message.textContent = 'Preparing placements: ' + state.completed.toLocaleString() + ' / ' +
+                            state.total.toLocaleString() + ' (' + objCache.size + ' shared OBJ models)';
                     } else if (state.phase === 'finishing') {
                         message.textContent = 'Finishing textures and sky...';
                     }

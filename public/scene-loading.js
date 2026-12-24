@@ -7,6 +7,27 @@ export async function loadGameScene({ readScene, normalize, prepareSky, loadObje
     const failedResources = new Set();
     let completed = 0;
     let next = 0;
+    let reported = 0;
+    let resumeAt = performance.now() + 8;
+    let pause;
+
+    function reportAssets() {
+        if (completed === reported) return;
+        reported = completed;
+        onProgress({ phase: 'assets', completed, total });
+    }
+
+    function yieldToBrowser() {
+        if (!pause) {
+            reportAssets();
+            pause = new Promise(resolve => setTimeout(() => {
+                resumeAt = performance.now() + 8;
+                pause = null;
+                resolve();
+            }, 0));
+        }
+        return pause;
+    }
 
     const resourcesDone = new Promise(resolve => { manager.onLoad = resolve; });
     manager.onError = url => failedResources.add(url);
@@ -18,20 +39,21 @@ export async function loadGameScene({ readScene, normalize, prepareSky, loadObje
     });
     async function worker() {
         while (next < total) {
-            const item = scene.objects[next++];
+            const index = next++;
+            const item = scene.objects[index];
             try {
-                await loadObject(item, manager);
+                await loadObject(item, manager, index);
             } catch (error) {
                 failures.push({ name: item.name || item.mesh || 'asset', error });
             }
             completed++;
-            onProgress({ phase: 'assets', completed, total });
-            await new Promise(resolve => setTimeout(resolve, 0));
+            if (performance.now() >= resumeAt) await yieldToBrowser();
         }
     }
 
     try {
         await Promise.all(Array.from({ length: Math.min(concurrency, total) }, worker));
+        reportAssets();
         onProgress({ phase: 'finishing', completed, total });
         await sky;
     } finally {
@@ -40,7 +62,8 @@ export async function loadGameScene({ readScene, normalize, prepareSky, loadObje
     await resourcesDone;
     if (failures.length || failedResources.size) {
         const detail = failures.length ? failures[0].name : Array.from(failedResources)[0];
-        throw new Error('Could not load ' + detail + '. Check the connection and try again.');
+        throw new Error('Could not load ' + detail + '. Check the connection and try again.',
+            failures.length ? { cause: failures[0].error } : undefined);
     }
     onProgress({ phase: 'ready', completed, total });
     return scene;

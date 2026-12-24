@@ -64,7 +64,15 @@ For multiple objects, origin mode uses the last selected model's origin and
 center mode uses the combined selection's bounding box.
 
 **Save JSON** downloads a scene file; **Open JSON** reopens saved scenes or
-existing scene files. To use a saved scene in the game, place it under
+existing scene files. The editor loads each mesh/material combination once and
+reuses it for repeated placements, drops, and pastes. Geometry and textures are
+shared safely; transforms, materials, and character skeletons remain independent.
+Scene opens use bounded, time-sliced preparation and wait for textures and the
+sky before replacing the current scene. Failed opens retain the previous scene
+and history. The viewport retains its previous frame during a scene open rather
+than repeatedly rendering the old scene while preparing the replacement.
+Previews remain separate from the scene cache.
+To use a saved scene in the game, place it under
 `public/entities` and call `loadObjFromJSON` with its relative path in
 `public/game.js`.
 
@@ -94,6 +102,11 @@ applies this check.
 Generated `Door: ...` objects are also replaced, including their interaction flags.
 The game shares collision trees between repeated models, uses a spatial collision
 index, and batches repeated static OBJ meshes for rendering large scenes.
+The loading counter measures scene placements, not unique model downloads: the
+town's 15,828 placements reuse 68 OBJ models. Each OBJ/MTL combination is loaded
+and parsed once per scene, and material libraries are shared across models within
+that load. Placement preparation uses short time slices with shared browser
+yields and throttled progress updates instead of a timer for every placement.
 Large scenes cull individual instances outside the camera's view, including
 behind it, rather than drawing a whole batch whenever any part is visible.
 Static transforms are cached; interactive doors remain dynamic and collision
