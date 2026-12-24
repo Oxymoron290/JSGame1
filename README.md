@@ -15,7 +15,8 @@ geometry, textures, and the sky. Play becomes available after loading finishes;
 if a resource fails, use **Retry loading** to try again.
 
 Press **F3** on the game page to toggle diagnostics: world-space X/Y/Z camera
-coordinates (Y is the eye position) and FPS averaged over half a second.
+coordinates (Y is the eye position), FPS averaged over half a second, draw calls,
+and submitted triangles.
 The overlay starts hidden and works while playing or paused. Unmodified F3
 suppresses the browser's Find action on this page; OS or browser-reserved
 shortcuts may still take precedence. Additional diagnostics can be registered
@@ -87,7 +88,13 @@ to restore just the market layout and clear vegetation/clutter from its footprin
 without rebuilding the other districts.
 Generated `Door: ...` objects are also replaced, including their interaction flags.
 The game shares collision trees between repeated models, uses a spatial collision
-index, and batches static OBJ meshes by area for rendering large scenes.
+index, and batches repeated static OBJ meshes for rendering large scenes.
+Large scenes cull individual instances outside the camera's view, including
+behind it, rather than drawing a whole batch whenever any part is visible.
+Static transforms are cached; interactive doors remain dynamic and collision
+geometry stays available independently of rendering. The game's render distance
+is 320 world units, with fog becoming opaque at 300 to hide the cutoff; adjust
+`renderDistance` in `public/game.js` to change this. The editor keeps its wider view.
 
 Street-lamp models automatically get warm point lighting at their lanterns and
 glowing inset panels in both the game and editor. The nearest eight lanterns
@@ -102,10 +109,16 @@ of dynamic lights; street lamps do not cast shadows. Nearby lighting fades in,
 and outgoing lamps fade out before their light slots are reassigned, avoiding
 abrupt changes while walking. Distant lantern panels retain their nighttime glow.
 
-The town uses the procedural **Sky** atmosphere with drifting clouds and stars,
+The town uses the procedural **Sky** atmosphere with drifting clouds, stars, and a moon,
 starting at noon. Its full cycle is **240 seconds: 120 seconds of daylight and
 120 seconds of night**, with twilight around sunrise and sunset. The editor's
 Atmosphere panel can change the cycle duration, starting hour, clouds, and stars.
+The full moon rises opposite the sun at sunset and sets at sunrise, fading near
+the horizon. Its cratered surface is generated locally without another download.
+Stars rotate around a celestial pole tilted 45 degrees above the northern
+horizon, once per game day, with individual stars rising and setting. Both
+motions follow the saved cycle clock, not the camera. This is a stylized sky,
+not a calendar-based lunar-phase or astronomical simulation.
 
 In the game, use WASD to move, Shift to run, and Space to jump. Scene meshes
 block the player, who automatically steps onto obstacles up to one-third of
@@ -159,12 +172,14 @@ skies use a brighter daylight lighting preset when first selected. Choose
 **Day**, **Night**, **Day/night cycle**, or **Manual** in the Atmosphere panel.
 Day and Night set the sun elevation; all three modes reset exposure and apply
 matching lighting presets. Their atmosphere and lighting remain editable.
-Enable **Stars** to show a star field
-at night; it fades in and out near the horizon.
+Enable **Stars** to show the rotating star field at night; it fades at twilight
+and individual stars fade at the horizon. This toggle does not hide the moon.
 
 The cycle starts at the configured hour (0 is midnight, 12 is noon) and repeats
 over the configured duration, which defaults to 300 seconds. It moves the sun,
-fades the stars, and blends the scene lights and game fog between day and night.
+rotates the stars, moves the moon opposite the sun, and blends the scene lights
+and game fog between day and night. Fixed Day, Night, and Manual modes keep
+celestial positions fixed while clouds can still animate.
 During the cycle, Scene lighting controls edit the daytime baseline; the night
 endpoint uses the built-in night preset. The saved starting hour is used whenever
 the editor reopens the scene or the game loads it. Selecting Manual keeps a fixed,

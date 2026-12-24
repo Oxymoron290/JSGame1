@@ -3,7 +3,7 @@ import { PointerLockControls } from 'three/addons/controls/PointerLockControls.j
 import { CollisionWorld, PlayerCollider } from './player-collision.js';
 import { loadGameScene } from './scene-loading.js';
 import { DebugOverlay } from './debug-overlay.js';
-import { batchStaticAssets } from './static-batches.js';
+import { batchStaticAssets, StaticBatchVisibility } from './static-batches.js';
 import { DoorInteractions } from './doors.js';
 import { StreetLampLights } from './street-lights.js';
 import './asset-loader.js';
@@ -15,10 +15,12 @@ var game = function(){
     var skybox = null, skyResource = null;
     var skyStartedAt = 0, sceneLighting = null;
     var ready = false;
+    var staticVisibility = null, animatedBarrel = null;
     var debugOverlay = new DebugOverlay(document.getElementById('debug-overlay'));
     var dayFog = new THREE.Color(0xafc4f2), nightFog = new THREE.Color(0x2e3b68);
 
     var playerHeight = 10;
+    var renderDistance = 320;
     var collisionWorld = new CollisionWorld();
     var playerCollider = new PlayerCollider(collisionWorld, playerHeight);
     var doors = new DoorInteractions(collisionWorld, document.getElementById('interaction-prompt'));
@@ -195,17 +197,19 @@ var game = function(){
     }
 
     function init(){
-        camera = new THREE.PerspectiveCamera( 75, window.innerWidth / window.innerHeight, 0.1, 1000 );
+        camera = new THREE.PerspectiveCamera( 75, window.innerWidth / window.innerHeight, 0.1, renderDistance );
         camera.position.y = playerHeight;
         playerCollider.setPosition(camera.position);
         debugOverlay.addMetric('X', function () { return camera.position.x.toFixed(2); });
         debugOverlay.addMetric('Y (eye height)', function () { return camera.position.y.toFixed(2); });
         debugOverlay.addMetric('Z', function () { return camera.position.z.toFixed(2); });
+        debugOverlay.addMetric('Draw calls', function () { return renderer.info.render.calls.toLocaleString(); });
+        debugOverlay.addMetric('Triangles', function () { return renderer.info.render.triangles.toLocaleString(); });
 
         scene = new THREE.Scene();
         streetLights = new StreetLampLights(scene);
         scene.background = new THREE.Color( 0x333333 );
-        scene.fog = new THREE.Fog( 0x333333, 0, 750 );
+        scene.fog = new THREE.Fog( 0x333333, renderDistance * 0.45, renderDistance - 20 );
 
         sceneLights = SceneLighting.create(scene);
         SceneLighting.apply(sceneLights, SceneLighting.preset(null));
@@ -254,10 +258,9 @@ var game = function(){
         }
 
         doors.update(delta, camera, controls.isLocked, playerCollider.capsule);
-        var pinkie = scene.getObjectByName("Prop_Barrel_1", true);
-        if(pinkie){
-            pinkie.rotation.y += 0.01;
-            collisionWorld.update(pinkie);
+        if(animatedBarrel){
+            animatedBarrel.rotation.y += 0.01;
+            collisionWorld.update(animatedBarrel);
         }
         var skyFrame = SceneSkyboxes.tick(skyResource, skybox, camera, performance.now() / 1000, skyStartedAt);
         if (skyFrame && skybox.timeOfDay.mode === 'cycle') {
@@ -265,6 +268,7 @@ var game = function(){
             scene.fog.color.copy(nightFog).lerp(dayFog, daylight);
         }
         streetLights.update(camera, SceneSkyboxes.nightFactor(skybox, skyFrame));
+        if (staticVisibility) staticVisibility.update(camera);
         renderer.render( scene, camera );
         debugOverlay.update(performance.now());
     }
@@ -326,14 +330,28 @@ var game = function(){
                     }
                 }
             });
+            animatedBarrel = scene.getObjectByName('Prop_Barrel_1', true);
+            if (animatedBarrel) {
+                var animatedRoot = animatedBarrel;
+                while (animatedRoot.parent && animatedRoot.parent !== scene) animatedRoot = animatedRoot.parent;
+                staticAssets = staticAssets.filter(function (object) { return object !== animatedRoot; });
+            }
             if (staticAssets.length > 2000) {
                 message.textContent = 'Optimizing scene rendering...';
                 await new Promise(function (resolve) { setTimeout(resolve, 0); });
-                batchStaticAssets(scene, staticAssets);
+                batchStaticAssets(scene, staticAssets, Infinity);
+                for (const object of staticAssets) {
+                    object.traverse(function (child) {
+                        child.matrixAutoUpdate = false;
+                        child.matrixWorldAutoUpdate = false;
+                    });
+                }
+                staticVisibility = new StaticBatchVisibility(scene);
             }
             message.textContent = 'Preparing the first frame...';
             await new Promise(function (resolve) { requestAnimationFrame(resolve); });
             streetLights.update(camera, SceneSkyboxes.nightFactor(skybox));
+            if (staticVisibility) staticVisibility.update(camera);
             if (renderer.isWebGPURenderer) await renderer.renderAsync(scene, camera);
             else renderer.render(scene, camera);
             ready = true;

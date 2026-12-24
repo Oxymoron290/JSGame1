@@ -3,6 +3,7 @@ import { WebGPURenderer } from 'three/webgpu';
 import { normalWorldGeometry } from 'three/tsl';
 import { Sky } from 'three/addons/objects/Sky.js';
 import { SkyMesh, sky as skyNode } from 'three/addons/objects/SkyMesh.js';
+import { NightSky } from './night-sky.js';
 
 (function () {
     'use strict';
@@ -39,7 +40,7 @@ import { SkyMesh, sky as skyNode } from 'three/addons/objects/SkyMesh.js';
         cloudSpeed: { label: 'Cloud speed', value: 0.00002, min: 0, max: 0.01, step: 0.00001 }
     };
 
-    var starFields = new WeakMap();
+    var nightSkies = new WeakMap();
     function type(value) { return value && typeof value === 'object' ? value.type : value; }
     function procedural(value) { return ['sky', 'skymesh', 'skynode'].includes(type(value)); }
     function defaults(id) {
@@ -96,24 +97,6 @@ import { SkyMesh, sky as skyNode } from 'three/addons/objects/SkyMesh.js';
             cycleAt(value.timeOfDay, 0).elevation : value.parameters.elevation;
         return 1 - daylight(elevation);
     }
-    function makeStars(resource) {
-        var coordinates = [], seed = 12037;
-        function random() { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
-        for (var i = 0; i < 1200; i++) {
-            var y = 0.02 + random() * 0.98;
-            var angle = random() * Math.PI * 2;
-            var radius = Math.sqrt(1 - y * y);
-            coordinates.push(Math.cos(angle) * radius, y, Math.sin(angle) * radius);
-        }
-        var geometry = new THREE.BufferGeometry();
-        geometry.setAttribute('position', new THREE.Float32BufferAttribute(coordinates, 3));
-        var material = new THREE.PointsMaterial({ color: 0xffffff, size: 2, sizeAttenuation: false,
-            transparent: true, opacity: 0, depthWrite: false, toneMapped: false });
-        var stars = new THREE.Points(geometry, material);
-        stars.frustumCulled = false;
-        stars.renderOrder = 1;
-        starFields.set(resource, stars);
-    }
     function normalize(data) {
         if (Array.isArray(data)) return { skybox: null, objects: data };
         if (!data || !Array.isArray(data.objects)) throw new Error('Scene JSON must contain an objects array.');
@@ -150,18 +133,16 @@ import { SkyMesh, sky as skyNode } from 'three/addons/objects/SkyMesh.js';
         if (resource && resource.isTexture) scene.background = resource;
         else if (resource && type(value) === 'skynode') scene.backgroundNode = resource;
         else if (resource) scene.add(resource);
-        if (resource && starFields.has(resource)) scene.add(starFields.get(resource));
+        if (resource && nightSkies.has(resource)) scene.add(nightSkies.get(resource));
         if (scene.fog) scene.fog.color.setHex(value === null ? defaultColor :
             procedural(value) && value.timeOfDay.mode === 'night' ? skies.night.fog : skies[type(value)].fog);
     }
     function dispose(resource) {
         if (!resource) return;
-        var stars = starFields.get(resource);
-        if (stars) {
-            if (stars.parent) stars.parent.remove(stars);
-            stars.geometry.dispose();
-            stars.material.dispose();
-            starFields.delete(resource);
+        var night = nightSkies.get(resource);
+        if (night) {
+            night.dispose();
+            nightSkies.delete(resource);
         }
         if (resource.parent) resource.parent.remove(resource);
         resource.dispose();
@@ -175,13 +156,8 @@ import { SkyMesh, sky as skyNode } from 'three/addons/objects/SkyMesh.js';
             { elevation: value.parameters.elevation, azimuth: value.parameters.azimuth };
         var uniforms = type(value) === 'sky' ? resource.material.uniforms : resource;
         uniforms.sunPosition.value.setFromSphericalCoords(1, THREE.MathUtils.degToRad(90 - info.elevation), THREE.MathUtils.degToRad(info.azimuth));
-        var stars = starFields.get(resource);
-        if (stars) {
-            stars.position.copy(camera.position);
-            stars.scale.setScalar(camera.far * 0.8);
-            stars.material.opacity = value.timeOfDay.stars ? 1 - daylight(info.elevation) : 0;
-            stars.visible = stars.material.opacity > 0;
-        }
+        var night = nightSkies.get(resource);
+        if (night) night.update(camera, info, nightFactor(value, info), value.timeOfDay.stars);
         return info;
     }
     async function prepare(value, camera, defaultColor) {
@@ -199,7 +175,7 @@ import { SkyMesh, sky as skyNode } from 'three/addons/objects/SkyMesh.js';
                     resource.scale.setScalar(10000);
                     resource.frustumCulled = false;
                 }
-                makeStars(resource);
+                nightSkies.set(resource, new NightSky());
                 update(resource, value, renderer);
             } else {
                 resource = await load(value);
@@ -215,8 +191,8 @@ import { SkyMesh, sky as skyNode } from 'three/addons/objects/SkyMesh.js';
                 renderer.render(testScene, testCamera);
             }
             if (resource && resource.parent === testScene) testScene.remove(resource);
-            var stars = resource && starFields.get(resource);
-            if (stars && stars.parent === testScene) testScene.remove(stars);
+            var night = resource && nightSkies.get(resource);
+            if (night && night.parent === testScene) testScene.remove(night);
             return { renderer: renderer, resource: resource, skybox: value };
         } catch (error) {
             dispose(resource);

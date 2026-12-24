@@ -1,4 +1,6 @@
-import { Box3, InstancedMesh, Vector3 } from 'three';
+import { Box3, DynamicDrawUsage, Frustum, InstancedMesh, Matrix4, Sphere, Vector3 } from 'three';
+
+const batchData = new WeakMap();
 
 function compactMaterials(source) {
     const groups = new Map();
@@ -66,8 +68,67 @@ export function batchStaticAssets(scene, roots, cellSize = 256) {
         });
         batch.instanceMatrix.needsUpdate = true;
         batch.computeBoundingSphere();
+        if (!render.geometry.boundingSphere) render.geometry.computeBoundingSphere();
+        batchData.set(batch, {
+            matrices: batch.instanceMatrix.array.slice(),
+            spheres: meshes.map(mesh => {
+                const sphere = render.geometry.boundingSphere.clone().applyMatrix4(mesh.matrixWorld);
+                sphere.radius += 0.01;
+                return sphere;
+            }),
+            indices: Uint32Array.from(meshes, (_, index) => index)
+        });
         scene.add(batch);
         instances += meshes.length;
     }
     return instances;
+}
+
+export class StaticBatchVisibility {
+    constructor(scene) {
+        this.batches = scene.children.filter(object => batchData.has(object));
+        this.frustum = new Frustum();
+        this.projection = new Matrix4();
+        this.previousProjection = null;
+        this.sphere = new Sphere();
+        this.visibleInstances = 0;
+        for (const batch of this.batches) {
+            batch.updateWorldMatrix(true, false);
+            batch.matrixAutoUpdate = false;
+            batch.matrixWorldAutoUpdate = false;
+            batch.instanceMatrix.setUsage(DynamicDrawUsage);
+        }
+    }
+
+    update(camera) {
+        camera.updateWorldMatrix(true, false);
+        this.projection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
+        if (this.previousProjection?.equals(this.projection)) return;
+        if (!this.previousProjection) this.previousProjection = new Matrix4();
+        this.previousProjection.copy(this.projection);
+        this.frustum.setFromProjectionMatrix(this.projection, camera.coordinateSystem, camera.reversedDepth);
+        this.visibleInstances = 0;
+        for (const batch of this.batches) {
+            const data = batchData.get(batch);
+            let count = 0, changed = false;
+            for (let index = 0; index < data.spheres.length; index++) {
+                this.sphere.copy(data.spheres[index]).applyMatrix4(batch.matrixWorld);
+                if (!this.frustum.intersectsSphere(this.sphere)) continue;
+                if (data.indices[count] !== index) {
+                    batch.instanceMatrix.array.set(data.matrices.subarray(index * 16, index * 16 + 16), count * 16);
+                    data.indices[count] = index;
+                    changed = true;
+                }
+                count++;
+            }
+            batch.count = count;
+            batch.visible = count > 0;
+            this.visibleInstances += count;
+            if (changed) {
+                batch.instanceMatrix.clearUpdateRanges();
+                batch.instanceMatrix.addUpdateRange(0, count * 16);
+                batch.instanceMatrix.needsUpdate = true;
+            }
+        }
+    }
 }
