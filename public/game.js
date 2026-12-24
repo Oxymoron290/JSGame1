@@ -1,6 +1,8 @@
 import * as THREE from 'three';
 import { PointerLockControls } from 'three/addons/controls/PointerLockControls.js';
 import { CollisionWorld, PlayerCollider } from './player-collision.js';
+import { loadGameScene } from './scene-loading.js';
+import { DebugOverlay } from './debug-overlay.js';
 import './asset-loader.js';
 import './skyboxes.js';
 import './scene-lighting.js';
@@ -9,6 +11,8 @@ var game = function(){
     var scene, camera, renderer, controls, sceneLights;
     var skybox = null, skyResource = null;
     var skyStartedAt = 0, sceneLighting = null;
+    var ready = false;
+    var debugOverlay = new DebugOverlay(document.getElementById('debug-overlay'));
     var dayFog = new THREE.Color(0xafc4f2), nightFog = new THREE.Color(0x2e3b68);
 
     var playerHeight = 10;
@@ -37,8 +41,8 @@ var game = function(){
         var blocker = document.getElementById( 'blocker' );
         var instructions = document.getElementById( 'instructions' );
 
-        instructions.addEventListener( 'click', function () {
-            controls.lock();
+        blocker.addEventListener( 'click', function ( event ) {
+            if ( ready && !event.target.closest('a') ) controls.lock();
         }, false );
 
         controls.addEventListener( 'lock', function () {
@@ -49,13 +53,15 @@ var game = function(){
 
         controls.addEventListener( 'unlock', function () {
             speedBoost = false;
-            blocker.style.display = 'block';
+            blocker.style.display = '';
             instructions.style.display = '';
         } );
         
         scene.add( camera );
 
         var onKeyDown = function ( event ) {
+            debugOverlay.handleKey(event);
+            if ( !controls.isLocked ) return;
             speedBoost = event.shiftKey;
             switch ( event.keyCode ) {
                 case 38: // up
@@ -184,6 +190,9 @@ var game = function(){
         camera = new THREE.PerspectiveCamera( 75, window.innerWidth / window.innerHeight, 0.1, 1000 );
         camera.position.y = playerHeight;
         playerCollider.setPosition(camera.position);
+        debugOverlay.addMetric('X', function () { return camera.position.x.toFixed(2); });
+        debugOverlay.addMetric('Y (eye height)', function () { return camera.position.y.toFixed(2); });
+        debugOverlay.addMetric('Z', function () { return camera.position.z.toFixed(2); });
 
         scene = new THREE.Scene();
         scene.background = new THREE.Color( 0x333333 );
@@ -194,14 +203,13 @@ var game = function(){
 
         initControls();
 
-        initScene();
-
         renderer = new THREE.WebGLRenderer( { antialias: true } );
         renderer.setPixelRatio( window.devicePixelRatio );
         renderer.setSize( window.innerWidth, window.innerHeight );
         document.body.appendChild( renderer.domElement );
 
         window.addEventListener( 'resize', onWindowResize, false );
+        initScene();
     }
 
     function onWindowResize() {
@@ -246,54 +254,80 @@ var game = function(){
             scene.fog.color.copy(nightFog).lerp(dayFog, daylight);
         }
         renderer.render( scene, camera );
+        debugOverlay.update(performance.now());
     }
     
-    function loadObjFromJSON(path, offset){
-        var xobj = new XMLHttpRequest();
-        xobj.overrideMimeType("application/json");
-        xobj.open('GET', path, true); // Replace 'my_data' with the path to your file
-        xobj.onreadystatechange = function () {
-            if (xobj.readyState == 4 && xobj.status == "200") {
-                // Required use of an anonymous callback as .open will NOT return a value but simply returns undefined in asynchronous mode
-                
-                try {
-                    var raw = JSON.parse(xobj.responseText);
-                    var result = SceneSkyboxes.normalize(raw);
-                    if (!Array.isArray(raw)) {
-                        var lighting = SceneLighting.normalize(raw.lighting, result.skybox);
-                        SceneSkyboxes.prepare(result.skybox, camera, 0x333333).then(function(prepared) {
-                            var oldRenderer = renderer;
-                            document.body.replaceChild(prepared.renderer.domElement, oldRenderer.domElement);
-                            renderer = prepared.renderer;
-                            renderer.setSize(window.innerWidth, window.innerHeight);
-                            SceneSkyboxes.apply(scene, prepared.skybox, prepared.resource, 0x333333);
-                            SceneSkyboxes.dispose(skyResource);
-                            skybox = prepared.skybox;
-                            skyResource = prepared.resource;
-                            skyStartedAt = performance.now() / 1000;
-                            sceneLighting = lighting;
-                            SceneLighting.apply(sceneLights, lighting);
-                            if (SceneSkyboxes.procedural(skybox) && skybox.timeOfDay.mode !== 'manual') {
-                                SceneLighting.positionSun(sceneLights, skybox.parameters.elevation, skybox.parameters.azimuth);
-                            } else sceneLights.sun.position.set(20, 40, 25);
-                            oldRenderer.dispose();
-                            document.getElementById('game-status').textContent = '';
-                        }).catch(function(error) {
-                            console.error('Failed to load scene skybox', error);
-                            document.getElementById('game-status').textContent = 'Could not load scene sky: ' + error.message;
-                        });
+    async function loadObjFromJSON(path, offset){
+        var loading = document.getElementById('loading');
+        var message = document.getElementById('loading-message');
+        var progress = document.getElementById('loading-progress');
+        var retry = document.getElementById('retry-loading');
+        var manager = new THREE.LoadingManager();
+        var objCache = new Map();
+        retry.addEventListener('click', function () { window.location.reload(); });
+
+        try {
+            await loadGameScene({
+                manager: manager,
+                readScene: async function () {
+                    var response = await fetch(path);
+                    if (!response.ok) throw new Error('Could not fetch scene (' + response.status + ').');
+                    return response.json();
+                },
+                normalize: SceneSkyboxes.normalize,
+                prepareSky: async function (raw, result) {
+                    if (Array.isArray(raw)) return;
+                    var lighting = SceneLighting.normalize(raw.lighting, result.skybox);
+                    var prepared = await SceneSkyboxes.prepare(result.skybox, camera, 0x333333);
+                    var oldRenderer = renderer;
+                    document.body.replaceChild(prepared.renderer.domElement, oldRenderer.domElement);
+                    renderer = prepared.renderer;
+                    renderer.setSize(window.innerWidth, window.innerHeight);
+                    SceneSkyboxes.apply(scene, prepared.skybox, prepared.resource, 0x333333);
+                    SceneSkyboxes.dispose(skyResource);
+                    skybox = prepared.skybox;
+                    skyResource = prepared.resource;
+                    skyStartedAt = performance.now() / 1000;
+                    sceneLighting = lighting;
+                    SceneLighting.apply(sceneLights, lighting);
+                    if (SceneSkyboxes.procedural(skybox) && skybox.timeOfDay.mode !== 'manual') {
+                        SceneLighting.positionSun(sceneLights, skybox.parameters.elevation, skybox.parameters.azimuth);
+                    } else sceneLights.sun.position.set(20, 40, 25);
+                    oldRenderer.dispose();
+                },
+                loadObject: function (entity) { return loadObj(entity, offset, manager, objCache); },
+                onProgress: function (state) {
+                    if (state.phase === 'scene') {
+                        message.textContent = 'Fetching scene data...';
+                        progress.removeAttribute('value');
+                    } else if (state.phase === 'assets') {
+                        progress.max = state.total + 1;
+                        progress.value = state.completed;
+                        message.textContent = 'Preparing objects: ' + state.completed + ' / ' + state.total;
+                    } else if (state.phase === 'finishing') {
+                        message.textContent = 'Finishing textures and sky...';
                     }
-                    result.objects.forEach((item) => loadObj(item, offset));
-                } catch (error) {
-                    console.error('Failed to read scene ' + path, error);
-                    document.getElementById('game-status').textContent = 'Could not load scene: ' + error.message;
                 }
-            }
-        };
-        xobj.send(null);
+            });
+            message.textContent = 'Preparing the first frame...';
+            await new Promise(function (resolve) { requestAnimationFrame(resolve); });
+            if (renderer.isWebGPURenderer) await renderer.renderAsync(scene, camera);
+            else renderer.render(scene, camera);
+            ready = true;
+            loading.hidden = true;
+            loading.setAttribute('aria-busy', 'false');
+            document.getElementById('instructions').hidden = false;
+        } catch (error) {
+            console.error('Failed to load scene ' + path, error);
+            document.getElementById('loading-title').textContent = 'Unable to load scene';
+            message.textContent = error.message || 'An unexpected error occurred while loading.';
+            progress.hidden = true;
+            loading.setAttribute('aria-busy', 'false');
+            retry.hidden = false;
+        }
     }
 
-    function loadObj(entity, offset){
+    async function loadObj(entity, offset, manager, objCache){
         if(!offset){
             offset = {
                 position: {x: 0, y: 0, z: 0},
@@ -302,16 +336,21 @@ var game = function(){
             }
         }
 
-        loadSceneAsset(entity.mesh, entity.material).then(function(result) {
-            var obj = result.object;
-            obj.name = entity.name;
-            obj.position.set(entity.position.x + offset.position.x, entity.position.y + offset.position.y, entity.position.z + offset.position.z);
-            obj.scale.set(entity.scale.x + offset.scale.x, entity.scale.y + offset.scale.y, entity.scale.z + offset.scale.z);
-            obj.rotation.set(entity.rotation.x + offset.rotation.x, entity.rotation.y + offset.rotation.y, entity.rotation.z + offset.rotation.z);
-            scene.add(obj);
-            collisionWorld.add(obj);
-        }).catch(function(error) {
-            console.error('Failed to load ' + entity.mesh, error);
-        });
+        var result;
+        if (/\.obj$/i.test(entity.mesh)) {
+            var key = JSON.stringify([entity.mesh, entity.material === undefined ? { automatic: true } : entity.material]);
+            if (!objCache.has(key)) objCache.set(key, loadSceneAsset(entity.mesh, entity.material, manager));
+            result = await objCache.get(key);
+            result = { object: result.object.clone(true) };
+        } else {
+            result = await loadSceneAsset(entity.mesh, entity.material, manager);
+        }
+        var obj = result.object;
+        obj.name = entity.name;
+        obj.position.set(entity.position.x + offset.position.x, entity.position.y + offset.position.y, entity.position.z + offset.position.z);
+        obj.scale.set(entity.scale.x + offset.scale.x, entity.scale.y + offset.scale.y, entity.scale.z + offset.scale.z);
+        obj.rotation.set(entity.rotation.x + offset.rotation.x, entity.rotation.y + offset.rotation.y, entity.rotation.z + offset.rotation.z);
+        collisionWorld.add(obj);
+        scene.add(obj);
     }
 }();

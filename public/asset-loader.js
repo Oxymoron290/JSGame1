@@ -28,28 +28,28 @@ import { TDSLoader } from 'three/addons/loaders/TDSLoader.js';
         return decodeURIComponent(resolved.pathname.slice(1));
     }
 
-    window.loadSceneAsset = async function (mesh, material) {
+    window.loadSceneAsset = async function (mesh, material, manager) {
         var extension = mesh.split('.').pop().toLowerCase();
         var object;
         var resolvedMaterial = material || '';
 
         if (extension === 'obj') {
-            var text = await loadWith(new THREE.FileLoader(), mesh);
+            var text = await loadWith(new THREE.FileLoader(manager), mesh);
             if (material === undefined) {
                 var match = text.match(/^\s*mtllib\s+(.+?)\s*$/im);
                 resolvedMaterial = match ? relativeMaterial(mesh, match[1]) : '';
             }
-            var loader = new OBJLoader();
+            var loader = new OBJLoader(manager);
             if (resolvedMaterial) {
-                var materials = await loadWith(new MTLLoader(), resolvedMaterial);
+                var materials = await loadWith(new MTLLoader(manager), resolvedMaterial);
                 loader.setMaterials(materials);
             }
             object = loader.parse(text);
         } else if (extension === 'fbx') {
-            object = await loadWith(new FBXLoader(), mesh);
+            object = await loadWith(new FBXLoader(manager), mesh);
         } else if (extension === 'gltf' || extension === 'glb') {
-            var gltfLoader = new GLTFLoader();
-            var dracoLoader = new DRACOLoader();
+            var gltfLoader = new GLTFLoader(manager);
+            var dracoLoader = new DRACOLoader(manager);
             dracoLoader.setDecoderPath('/three/addons/libs/draco/');
             gltfLoader.setDRACOLoader(dracoLoader);
             try {
@@ -62,11 +62,11 @@ import { TDSLoader } from 'three/addons/loaders/TDSLoader.js';
                 dracoLoader.dispose();
             }
         } else if (extension === 'dae') {
-            object = (await loadWith(new ColladaLoader(), mesh)).scene;
+            object = (await loadWith(new ColladaLoader(manager), mesh)).scene;
         } else if (extension === 'stl') {
-            object = new THREE.Mesh(await loadWith(new STLLoader(), mesh), new THREE.MeshStandardMaterial({ color: 0xb0b9c9 }));
+            object = new THREE.Mesh(await loadWith(new STLLoader(manager), mesh), new THREE.MeshStandardMaterial({ color: 0xb0b9c9 }));
         } else if (extension === '3ds') {
-            object = await loadWith(new TDSLoader(), mesh);
+            object = await loadWith(new TDSLoader(manager), mesh);
         } else {
             throw new Error('Unsupported model format: ' + mesh);
         }

@@ -8,12 +8,18 @@
 	</head>
 	<body>
         <div id="game-status" role="status" aria-live="polite"></div>
+        <aside id="debug-overlay" aria-label="Game diagnostics" hidden></aside>
         <div id="blocker">
-
-            <div id="instructions">
-                <span style="font-size:40px">Click to play</span>
-                <br />
-                (W, A, S, D = Move, SHIFT = Move faster forward/backward, SPACE = Jump, MOUSE = Look around)
+            <section id="loading" aria-busy="true">
+                <h1 id="loading-title">Loading scene</h1>
+                <p id="loading-message" role="status" aria-live="polite">Fetching scene data...</p>
+                <progress id="loading-progress" aria-label="Scene loading progress"></progress>
+                <button id="retry-loading" type="button" hidden>Retry loading</button>
+            </section>
+            <div id="instructions" hidden>
+                <button id="play-button" type="button">Click to play</button>
+                <p>W, A, S, D = Move &middot; SHIFT = Move faster forward/backward &middot; SPACE = Jump &middot; MOUSE = Look around</p>
+                <p>F3 = Toggle debug overlay (position and FPS)</p>
             </div>
             <a id="editor-link" href="editor.html">Open scene editor</a>
         </div>

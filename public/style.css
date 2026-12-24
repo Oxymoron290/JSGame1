@@ -10,6 +10,24 @@ body {
     font-family: arial;
 }
 canvas { width: 100%; height: 100% }
+#debug-overlay {
+    position: fixed;
+    z-index: 3;
+    top: 10px;
+    left: 10px;
+    min-width: 190px;
+    padding: 10px 12px;
+    background: rgba(0, 0, 0, 0.8);
+    color: #fff;
+    font: 14px/1.6 monospace;
+    pointer-events: none;
+    font-variant-numeric: tabular-nums;
+}
+#debug-overlay > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+}
 #game-status:not(:empty) {
     position: absolute;
     z-index: 2;
@@ -24,6 +42,11 @@ canvas { width: 100%; height: 100% }
     width: 100%;
     height: 100%;
     background-color: rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    text-align: center;
 }
 #editor-link {
     position: absolute;
@@ -31,22 +54,35 @@ canvas { width: 100%; height: 100% }
     right: 20px;
     color: #ffffff;
 }
-#instructions {
-    width: 100%;
-    height: 100%;
-    display: -webkit-box;
-    display: -moz-box;
-    display: box;
-    -webkit-box-orient: horizontal;
-    -moz-box-orient: horizontal;
-    box-orient: horizontal;
-    -webkit-box-pack: center;
-    -moz-box-pack: center;
-    box-pack: center;
-    -webkit-box-align: center;
-    -moz-box-align: center;
-    box-align: center;
-    color: #ffffff;
-    text-align: center;
+#loading, #instructions {
+    max-width: 720px;
+    padding: 24px;
+}
+#loading h1 {
+    margin: 0 0 16px;
+}
+#loading-progress {
+    width: min(400px, 80vw);
+    height: 18px;
+    accent-color: #9dc7ed;
+}
+#retry-loading {
+    display: block;
+    margin: 20px auto 0;
+}
+#retry-loading[hidden] {
+    display: none;
+}
+#play-button {
+    background: transparent;
+    border: 0;
+    padding: 8px 16px;
+    color: inherit;
+    font: inherit;
+    font-size: 40px;
     cursor: pointer;
+}
+#play-button:focus-visible, #retry-loading:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 4px;
 }

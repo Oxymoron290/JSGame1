@@ -1,0 +1,82 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { DebugOverlay } from '../public/debug-overlay.js';
+
+function element() {
+    return {
+        children: [],
+        hidden: false,
+        textContent: '',
+        ownerDocument: { createElement: element },
+        append(...children) { this.children.push(...children); }
+    };
+}
+
+function key(overrides = {}) {
+    return {
+        code: 'F3',
+        repeat: false,
+        prevented: false,
+        preventDefault() { this.prevented = true; },
+        ...overrides
+    };
+}
+
+test('F3 toggles diagnostics and suppresses Find without toggling on key repeat', () => {
+    const root = element();
+    const overlay = new DebugOverlay(root);
+    assert.equal(root.hidden, true);
+    const press = key();
+    overlay.handleKey(press);
+    assert.equal(press.prevented, true);
+    assert.equal(root.hidden, false);
+    const repeat = key({ repeat: true });
+    overlay.handleKey(repeat);
+    assert.equal(repeat.prevented, true);
+    assert.equal(root.hidden, false);
+    overlay.handleKey(key());
+    assert.equal(root.hidden, true);
+});
+
+test('leaves other shortcuts and editable controls alone', () => {
+    const root = element();
+    const overlay = new DebugOverlay(root);
+    for (const overrides of [
+        { code: 'F4' }, { ctrlKey: true }, { altKey: true },
+        { metaKey: true }, { shiftKey: true },
+        { target: { closest: () => ({}) } }
+    ]) {
+        const event = key(overrides);
+        overlay.handleKey(event);
+        assert.equal(event.prevented, false);
+        assert.equal(root.hidden, true);
+    }
+});
+
+test('samples actual elapsed frame time, updates added metrics, and resets after hiding', () => {
+    const root = element();
+    const overlay = new DebugOverlay(root);
+    let position = '10.25';
+    let reads = 0;
+    overlay.addMetric('X', () => { reads++; return position; });
+    overlay.update(0);
+    assert.equal(reads, 0);
+    overlay.handleKey(key());
+    overlay.update(0);
+    assert.equal(root.children[0].children[1].textContent, '...');
+    assert.equal(root.children[1].children[1].textContent, '10.25');
+    position = '20.50';
+    for (let frame = 1; frame <= 30; frame++) overlay.update(frame * 1000 / 60);
+    assert.equal(root.children[0].children[1].textContent, '60');
+    assert.equal(root.children[1].children[1].textContent, '20.50');
+    assert.ok(reads <= 3, 'throttles DOM updates');
+    overlay.handleKey(key());
+    const previousReads = reads;
+    overlay.update(10000);
+    assert.equal(reads, previousReads);
+    overlay.handleKey(key());
+    overlay.update(20000);
+    assert.equal(root.children[0].children[1].textContent, '...');
+    for (let frame = 1; frame <= 15; frame++) overlay.update(20000 + frame * 1000 / 30);
+    assert.equal(root.children[0].children[1].textContent, '30');
+});

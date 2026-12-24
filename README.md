@@ -10,6 +10,17 @@ Install Node.js, then run `npm install` and `npm start`. Open
 http://localhost:3000 for the game or http://localhost:3000/editor.html for
 the scene editor.
 
+The game shows loading progress while it prepares scene objects, collision
+geometry, textures, and the sky. Play becomes available after loading finishes;
+if a resource fails, use **Retry loading** to try again.
+
+Press **F3** on the game page to toggle diagnostics: world-space X/Y/Z camera
+coordinates (Y is the eye position) and FPS averaged over half a second.
+The overlay starts hidden and works while playing or paused. Unmodified F3
+suppresses the browser's Find action on this page; OS or browser-reserved
+shortcuts may still take precedence. Additional diagnostics can be registered
+with `DebugOverlay.addMetric(label, read)`.
+
 Search for a model, select it, and drag the **Drag into scene** button onto the
 ground grid. Drag the preview to orbit it and use the mouse wheel to zoom.
 For OBJ models, leave the material field blank to use the model's referenced
