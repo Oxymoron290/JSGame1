@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import * as THREE from 'three';
 import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
 import { townDoors } from '../scripts/town-doors.mjs';
+import { arrangeTownLamps } from '../scripts/town-lamps.mjs';
 
 const town = JSON.parse(readFileSync(new URL('../public/entities/town.json', import.meta.url)));
 const templates = new Map();
@@ -161,6 +162,56 @@ test('street lamps use varied grounded timber bases aligned and overlapped with 
         assert.ok(lampBox.max.y - postBox.min.y > lampHeight * 1.5, `${lamp.name}: assembly must be taller`);
     }
     assert.equal(variants.size, 3, 'use all three village timber-pillar variants');
+});
+
+test('all street-lamp bases stand on dirt, clear of stone paving and surrounding objects', () => {
+    const records = town.objects.map(item => ({ item, box: bounds(item) }));
+    const ground = records.find(record => record.item.name === 'Town ground').box;
+    const stone = records.filter(record =>
+        /\/(?:(?:Cobblestone|Stone)_Floor_|Hilly_Prop_Rock_|Cliff_)/.test(record.item.mesh));
+    const lamps = records.filter(record => record.item.mesh.endsWith('/Prop_Lamp_Street.obj'));
+    assert.ok(lamps.length > 0);
+    for (const lamp of lamps) {
+        const base = records.find(record => record.item.name === lamp.item.name + ' base');
+        assert.ok(base, `${lamp.item.name}: missing timber base`);
+        const footprint = base.box.clone().expandByScalar(0.5);
+        assert.ok(base.box.min.x >= ground.min.x && base.box.max.x <= ground.max.x &&
+            base.box.min.z >= ground.min.z && base.box.max.z <= ground.max.z,
+        `${lamp.item.name}: must stand within the dirt ground`);
+        assert.ok(!stone.some(record => horizontalOverlap(footprint, record.box)),
+            `${lamp.item.name}: timber base must clear cobblestone and stone by half a unit`);
+        for (const other of records) {
+            if (other === lamp || other === base || other.box === ground) continue;
+            for (const part of [base, lamp]) {
+                const overlap = part.box.clone().intersect(other.box).getSize(new THREE.Vector3());
+                assert.ok(Math.min(overlap.x, overlap.y, overlap.z) < 0.001,
+                    `${lamp.item.name}: must not intersect ${other.item.name}`);
+            }
+        }
+    }
+});
+
+test('lamp placement repairs a paved assembly without moving other objects and is idempotent', () => {
+    const objects = structuredClone(town.objects);
+    const lamp = objects.find(item => item.mesh.endsWith('/Prop_Lamp_Street.obj'));
+    const base = objects.find(item => item.name === lamp.name + ' base');
+    for (const part of [lamp, base]) part.position.z += 10;
+    const before = structuredClone(objects);
+    const result = arrangeTownLamps(objects, bounds);
+    assert.equal(result.moved, 1);
+    const dz = lamp.position.z - before.find(item => item.name === lamp.name).position.z;
+    assert.ok(Math.abs(dz) > 0.1);
+    for (let index = 0; index < objects.length; index++) {
+        const item = objects[index], original = before[index];
+        if (item === lamp || item === base) {
+            assert.deepEqual({ ...item, position: original.position }, original);
+            assert.equal(item.position.y, original.position.y);
+            assert.ok(Math.abs(item.position.z - original.position.z - dz) < 1e-6);
+        } else assert.deepEqual(item, original);
+    }
+    const placed = structuredClone(objects);
+    assert.equal(arrangeTownLamps(objects, bounds).moved, 0);
+    assert.deepEqual(objects, placed);
 });
 
 test('market canopy underside frames sit on the posts with the fabric draped below', () => {

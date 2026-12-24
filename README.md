@@ -86,6 +86,11 @@ and `West market ...`, `East market ...`, or `North market ...`; edits to those
 generated objects will be overwritten. Use `npm run generate:town -- --market-only`
 to restore just the market layout and clear vegetation/clutter from its footprints
 without rebuilding the other districts.
+Use `npm run generate:town -- --lamps-only` to move street-lamp assemblies onto
+the nearest clear dirt without rebuilding other objects. Placement checks the
+actual timber-base footprint, leaves a half-unit gap from cobblestone and stone,
+and moves each lamp and its timber support together. Full town generation also
+applies this check.
 Generated `Door: ...` objects are also replaced, including their interaction flags.
 The game shares collision trees between repeated models, uses a spatial collision
 index, and batches repeated static OBJ meshes for rendering large scenes.
@@ -110,8 +115,10 @@ and outgoing lamps fade out before their light slots are reassigned, avoiding
 abrupt changes while walking. Distant lantern panels retain their nighttime glow.
 
 The town uses the procedural **Sky** atmosphere with drifting clouds, stars, and a moon,
-starting at noon. Its full cycle is **240 seconds: 120 seconds of daylight and
-120 seconds of night**, with twilight around sunrise and sunset. The editor's
+starting at sunrise when you first click to play. Loading and waiting at the
+initial play screen do not consume daylight. Its full cycle is **240 seconds:
+120 seconds of daylight and 120 seconds of night**, with balanced twilight
+around sunrise and sunset. The editor's
 Atmosphere panel can change the cycle duration, starting hour, clouds, and stars.
 The full moon rises opposite the sun at sunset and sets at sunrise, fading near
 the horizon. Its cratered surface is generated locally without another download.
@@ -175,7 +182,7 @@ matching lighting presets. Their atmosphere and lighting remain editable.
 Enable **Stars** to show the rotating star field at night; it fades at twilight
 and individual stars fade at the horizon. This toggle does not hide the moon.
 
-The cycle starts at the configured hour (0 is midnight, 12 is noon) and repeats
+The cycle starts at the configured hour (0 is midnight, 6 is sunrise, 12 is noon) and repeats
 over the configured duration, which defaults to 300 seconds. It moves the sun,
 rotates the stars, moves the moon opposite the sun, and blends the scene lights
 and game fog between day and night. Fixed Day, Night, and Manual modes keep
@@ -184,6 +191,8 @@ During the cycle, Scene lighting controls edit the daytime baseline; the night
 endpoint uses the built-in night preset. The saved starting hour is used whenever
 the editor reopens the scene or the game loads it. Selecting Manual keeps a fixed,
 editable sun position and lighting.
+In the game the cycle begins on the first successful pointer lock and continues
+when the pause overlay is shown; resuming does not restart the day.
 
 Sky uses Three.js's WebGL renderer; SkyMesh and SkyNode use its WebGPU renderer,
 which can fall back to a WebGL 2 backend when native WebGPU is unavailable. The

@@ -64,12 +64,52 @@ test('town atmosphere repeats two-minute days and nights with stars enabled', ()
     assert.deepEqual(skies.cycleAt(sky.timeOfDay, 240), skies.cycleAt(sky.timeOfDay, 0));
 });
 
+test('town starts with a full two-minute day before its first two-minute night', () => {
+    const town = JSON.parse(readFileSync(new URL('../public/entities/town.json', import.meta.url), 'utf8'));
+    const sky = skies.normalize(town).skybox;
+    for (let second = 0; second < 240; second++) {
+        const frame = skies.cycleAt(sky.timeOfDay, second + 0.5);
+        assert.equal(frame.elevation > 0, second < 120, 'unexpected solar phase at second ' + second);
+    }
+});
+
+test('twilight gives equal time and weight to daylight and nighttime', () => {
+    const settings = { startHour: 0, duration: 240 };
+    let bright = 0, dark = 0, fullDay = 0, fullNight = 0, daylightWeight = 0;
+    for (let step = 0; step < 2400; step++) {
+        const frame = skies.cycleAt(settings, (step + 0.5) / 10);
+        const blend = skies.daylight(frame.elevation);
+        if (blend > 0.5) bright++;
+        else dark++;
+        if (blend === 1) fullDay++;
+        if (blend === 0) fullNight++;
+        daylightWeight += blend / 10;
+    }
+    assert.equal(bright, dark);
+    assert.equal(fullDay, fullNight);
+    assert.ok(Math.abs(daylightWeight - 120) < 1e-8);
+    assert.equal(skies.daylight(0), 0.5);
+});
+
+test('cycle stays at its saved start until a playback start time is supplied', () => {
+    const sky = skies.defaults('sky');
+    sky.timeOfDay = { ...sky.timeOfDay, mode: 'cycle', startHour: 6, duration: 240 };
+    const resource = new THREE.Object3D();
+    resource.material = { uniforms: { time: { value: 0 }, sunPosition: { value: new THREE.Vector3() } } };
+    const camera = new THREE.PerspectiveCamera();
+    assert.equal(skies.tick(resource, sky, camera, 100).hour, 6);
+    assert.equal(skies.tick(resource, sky, camera, 600).hour, 6);
+    assert.equal(skies.tick(resource, sky, camera, 660, 600).hour, 12);
+    assert.equal(skies.tick(resource, sky, camera, 720, 600).hour, 18);
+    assert.equal(skies.tick(resource, sky, camera, 840, 600).hour, 6);
+});
+
 test('night lighting follows the current sun through twilight and fixed sky changes', () => {
     const sky = skies.defaults('sky');
     sky.timeOfDay.mode = 'cycle';
     assert.equal(skies.nightFactor(sky), 0, 'a cycle starting at noon must initially leave lamps off');
     assert.equal(skies.nightFactor(sky, { elevation: -20 }), 1, 'live cycle elevation overrides saved daytime parameters');
-    const dusk = [12, 8, 0, -4, -8].map(elevation => skies.nightFactor(sky, { elevation }));
+    const dusk = [8, 4, 0, -4, -8].map(elevation => skies.nightFactor(sky, { elevation }));
     assert.equal(dusk[0], 0);
     assert.equal(dusk.at(-1), 1);
     assert.ok(dusk.every((value, index) => !index || value > dusk[index - 1]));

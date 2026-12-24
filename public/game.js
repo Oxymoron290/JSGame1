@@ -13,7 +13,7 @@ import './scene-lighting.js';
 var game = function(){
     var scene, camera, renderer, controls, sceneLights, streetLights;
     var skybox = null, skyResource = null;
-    var skyStartedAt = 0, sceneLighting = null;
+    var skyStartedAt, sceneLighting = null;
     var ready = false;
     var staticVisibility = null, animatedBarrel = null;
     var debugOverlay = new DebugOverlay(document.getElementById('debug-overlay'));
@@ -53,6 +53,7 @@ var game = function(){
 
         controls.addEventListener( 'lock', function () {
             prevTime = performance.now();
+            if (skyStartedAt === undefined) skyStartedAt = prevTime / 1000;
             instructions.style.display = 'none';
             blocker.style.display = 'none';
             document.getElementById('crosshair').hidden = false;
@@ -304,7 +305,6 @@ var game = function(){
                     SceneSkyboxes.dispose(skyResource);
                     skybox = prepared.skybox;
                     skyResource = prepared.resource;
-                    skyStartedAt = performance.now() / 1000;
                     sceneLighting = lighting;
                     SceneLighting.apply(sceneLights, lighting);
                     if (SceneSkyboxes.procedural(skybox) && skybox.timeOfDay.mode !== 'manual') {

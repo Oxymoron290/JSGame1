@@ -3,6 +3,7 @@ import { Box3, Matrix4, Quaternion, Vector3 } from 'three';
 import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
 import { townDoors } from './town-doors.mjs';
 import { arrangeTownMarket, isTownMarket, townMarket } from './town-market.mjs';
+import { arrangeTownLamps } from './town-lamps.mjs';
 
 const file = new URL('../public/entities/town.json', import.meta.url);
 const scene = JSON.parse(readFileSync(file, 'utf8'));
@@ -49,6 +50,13 @@ function centered(name, mesh, x, z, scale, angle = 0, buried = 0) {
     const box = bounds(item), center = box.getCenter(new Vector3());
     item.position = { x: round(x - center.x), y: round(-box.min.y - buried), z: round(z - center.z) };
     return item;
+}
+
+if (process.argv.includes('--lamps-only')) {
+    const result = arrangeTownLamps(scene.objects, bounds);
+    writeFileSync(file, JSON.stringify(scene, null, 2) + '\n');
+    console.log(`Checked ${result.checked} street lamps; moved ${result.moved} to nearby dirt (up to ${result.maxDistance} units).`);
+    process.exit(0);
 }
 
 if (process.argv.includes('--market-only')) {
@@ -254,6 +262,7 @@ for (const axis of ['x', 'z']) {
 }
 
 objects.push(...townDoors(objects));
+arrangeTownLamps(objects, bounds);
 
 const names = new Set();
 for (const item of objects) {

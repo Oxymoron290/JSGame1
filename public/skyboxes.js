@@ -88,7 +88,7 @@ import { NightSky } from './night-sky.js';
         return { hour: hour, elevation: elevation, azimuth: azimuth };
     }
     function daylight(elevation) {
-        var x = THREE.MathUtils.clamp((elevation + 8) / 20, 0, 1);
+        var x = THREE.MathUtils.clamp((elevation + 8) / 16, 0, 1);
         return x * x * (3 - 2 * x);
     }
     function nightFactor(value, frame) {
