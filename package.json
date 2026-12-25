@@ -8,6 +8,7 @@
     "generate:town": "node scripts/expand-town.mjs",
     "generate:countryside-desert": "node scripts/generate-desert-countryside.mjs",
     "generate:countryside-forest": "node scripts/generate-forest-countryside.mjs",
+    "generate:basgiath": "node scripts/generate-basgiath.mjs",
     "generate:modular-gallery": "node scripts/generate-modular-gallery.mjs",
     "generate:modular-desert": "node scripts/generate-modular-desert.mjs && npm run generate:modular-gallery",
     "test": "node --test"

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="96" viewBox="0 0 512 96">
+  <rect width="512" height="96" fill="#2c2926"/>
+  <rect x="5" y="5" width="502" height="86" fill="none" stroke="#9d8359" stroke-width="3"/>
+  <text x="256" y="62" text-anchor="middle" fill="#f1dfb7" font-family="serif" font-size="39" font-weight="bold" textLength="445" lengthAdjust="spacing">SCRIBE QUADRANT</text>
+</svg>

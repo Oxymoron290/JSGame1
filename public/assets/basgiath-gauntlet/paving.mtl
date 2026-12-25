@@ -1,0 +1,8 @@
+newmtl Sandstone_Floor
+Kd 1 1 1
+Ks 0 0 0
+map_Kd -s 5 5 1 paving.svg
+
+newmtl Sandstone_Trim
+Kd 0.38 0.37 0.35
+Ks 0 0 0

@@ -69,6 +69,58 @@ test('forest ambience starts in the new default scene and stops when traveling t
     assert.equal(audio.day.paused, true);
     assert.equal(audio.night.paused, true);
 });
+
+test('Basgiath swaps outdoor and enclosed sound beds without leaking loops across travel', () => {
+    const { audio } = setup();
+    const activate = scene => audio.setScene(`entities/basgiath_${scene}.json`);
+    activate('scribe');
+    assert.equal(audio.day.plays, 0, 'start is still gated on user interaction');
+    audio.start();
+    assert.match(audio.day.src, /Interior%20Night\/Inside%20Night\.ogg$/);
+    assert.equal(audio.night.paused, true);
+    audio.setNightFactor(1);
+    assert.equal(audio.day.volume, 0.5 * 0.27, 'the archive sound bed does not change with the sky');
+    activate('interior');
+    assert.match(audio.day.src, /Interior%20Day\/Inside%20Day\.ogg$/);
+    assert.equal(audio.day.paused, false);
+    activate('exterior');
+    assert.match(audio.night.src, /Forest%20Night\/Forest%20Night\.ogg$/);
+    assert.equal(audio.day.volume, 0);
+    assert.ok(audio.night.volume > 0);
+    assert.equal(audio.night.paused, false);
+    const plays = audio.day.plays;
+    activate('exterior');
+    assert.equal(audio.day.plays, plays, 'a repeated scene update does not restart the track');
+    activate('threshing');
+    assert.ok(audio.night.volume > 0.5 * 0.42, 'the wooded basin uses a more present outdoor bed');
+    activate('gauntlet');
+    assert.match(audio.day.src, /Cave\/Cave\.ogg$/);
+    assert.equal(audio.night.paused, true);
+    accessSync(new URL('../public/' + audio.day.src, import.meta.url));
+    audio.setScene(null);
+    assert.equal(audio.day.paused, true);
+    assert.equal(audio.night.paused, true);
+});
+
+test('Basgiath water uses local river loops and restores the forest sound on return', () => {
+    const { audio } = setup();
+    audio.start();
+    for (const [path, clip, gain] of [
+        ['basgiath_exterior', 'River Loop', 0.55],
+        ['basgiath_threshing', 'River Stream Loop', 0.42],
+        ['countryside_forest', 'Sea', 1]
+    ]) {
+        audio.setScene(`entities/${path}.json`);
+        assert.equal(audio.waterFactor, 0);
+        if (audio.sea) assert.equal(audio.sea.paused, true);
+        audio.updateWaterAmbience(10, 2);
+        assert.match(decodeURIComponent(audio.sea.src), new RegExp(`/${clip}\\.ogg$`));
+        accessSync(new URL('../public/' + audio.sea.src, import.meta.url));
+        assert.ok(Math.abs(audio.sea.volume - audio.sfxVolume * gain) < 0.01);
+        assert.equal(audio.sea.paused, false);
+    }
+});
+
 test('preloads and starts music before gameplay without restarting it on play', async () => {
     const { audio } = setup();
     assert.equal(audio.music.preload, 'auto');
@@ -252,6 +304,10 @@ test('uses WAV sound effects when Ogg Vorbis is unavailable', () => {
     audio.effect('dirt', 'jump');
     assert.match(audio.day.src, /Forest%20Day\.wav$/);
     assert.match(audio.effects[0].src, /Dirt%20Jump\.wav$/);
+    audio.updateListener({ x: 0, y: 0, z: 0 }, { x: 0, y: 0, z: -1 }, { x: 0, y: 1, z: 0 });
+    audio.effectAt('door', 'open', { x: 0, y: 0, z: 0 }, () => 0);
+    assert.match(audio.positionalEffects[0].sound.src, /Door%20Open%201\.wav$/);
+    accessSync(new URL('../public/' + audio.positionalEffects[0].sound.src, import.meta.url));
     audio.updateWaterAmbience(10, 0.1);
     assert.match(audio.sea.src, /Sea\/Sea\.wav$/);
     accessSync(new URL('../public/' + audio.sea.src, import.meta.url));
@@ -372,6 +428,34 @@ test('distance attenuation remains available without Web Audio', () => {
     assert.equal(sound.volume, 0.05);
     audio.setVolume('sfx', 0);
     assert.equal(audio.canHear(position), false);
+});
+
+test('door opening and closing sounds use distinct reusable variants and valid assets', () => {
+    const audio = new GameAudio({ storage: null, createAudio: () => new FakeAudio() });
+    const position = { x: 0, y: 0, z: 0 };
+    audio.start();
+    audio.updateListener(position, { x: 0, y: 0, z: -1 }, { x: 0, y: 1, z: 0 });
+
+    const play = (profile, action, random = () => 0) => {
+        audio.effectAt(profile, action, position, random);
+        const sound = audio.positionalEffects.at(-1).sound;
+        accessSync(new URL('../public/' + sound.src, import.meta.url));
+        return sound.src;
+    };
+
+    const openOne = play('door', 'open');
+    const openTwo = play('door', 'open');
+    const closeOne = play('door', 'close');
+    const closeTwo = play('door', 'close');
+    assert.match(openOne, /Door%20Open%201\.ogg$/);
+    assert.match(openTwo, /Door%20Open%202\.ogg$/);
+    assert.match(closeOne, /Door%20Close%201\.ogg$/);
+    assert.match(closeTwo, /Door%20Close%202\.ogg$/);
+    assert.notEqual(openOne, closeOne, 'opening and closing must sound distinct');
+    assert.match(play('gate', 'open'), /Gate%20Open\.ogg$/);
+    assert.match(play('gate', 'close'), /Gate%20Close\.ogg$/);
+    assert.match(play('portcullis', 'open'), /Portcullis%20Gate\.ogg$/);
+    assert.match(play('portcullis', 'close'), /Gate%20Close\.ogg$/);
 });
 
 test('falls back to distance-based volume if a spatial panner is unavailable', () => {

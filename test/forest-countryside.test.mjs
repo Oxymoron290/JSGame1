@@ -4,11 +4,12 @@ import { readFileSync } from 'node:fs';
 import { Box3, DoubleSide, PerspectiveCamera, Ray, Raycaster, Vector3 } from 'three';
 import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
 import { forestLayout, forestLength } from '../scripts/forest-countryside.mjs';
+import { DoorInteractions } from '../public/doors.js';
 import { CollisionWorld, PlayerCollider } from '../public/player-collision.js';
 import { SceneTransitions, normalizeSceneTravel, placePlayer } from '../public/scene-transitions.js';
 
 const layout = forestLayout(), world = new CollisionWorld(), borderWorld = new CollisionWorld(),
-    templates = new Map(), caves = [], water = [];
+    templates = new Map(), caves = [], water = [], doorObjects = [];
 const read = path => readFileSync(new URL('../public/' + path, import.meta.url), 'utf8');
 for (const item of layout.scene.objects) {
     if (!templates.has(item.mesh)) templates.set(item.mesh, new OBJLoader().parse(read(item.mesh)));
@@ -18,6 +19,7 @@ for (const item of layout.scene.objects) {
     object.rotation.set(item.rotation.x, item.rotation.y, item.rotation.z);
     object.updateMatrixWorld(true);
     if (item.collision !== false) world.add(object);
+    if (item.door) doorObjects.push({ item, object });
     if (/^Forest (boundary \/|ground )/.test(item.name)) borderWorld.add(object);
     if (/Forest (near|far) cave \//.test(item.name)) caves.push(object);
     if (/^Forest stream \d/.test(item.name)) water.push(object);
@@ -37,6 +39,15 @@ function walk(player, target) {
         player.move(delta.clampLength(0, 0.5), -0.2);
     }
     assert.fail('blocked at ' + JSON.stringify(player.getPosition(new Vector3())) + ' toward ' + JSON.stringify(target));
+}
+
+function reaches(player, target) {
+    for (let i = 0; i < 2500; i++) {
+        const p = player.getPosition(new Vector3()), delta = new Vector3(target.x - p.x, 0, target.z - p.z);
+        if (delta.length() < 0.03) return true;
+        player.move(delta.clampLength(0, 0.5), -0.2);
+    }
+    return false;
 }
 
 function placed(item, spin = 0) {
@@ -119,11 +130,35 @@ test('the mill connects to its wheel and the fenced yard, building, and stable h
     walk(player, mill.gate);
     walk(player, clearing);
     walk(player, mill.gate);
-    walk(player, mill.point(-52, 0.65, 24));
-    walk(player, mill.door);
-    walk(player, mill.point(-23, 0.7, 24));
-    walk(player, mill.door);
-    walk(player, mill.point(-52, 0.65, 24));
+    const outsideTarget = mill.point(-52, 0.65, 24), insideTarget = mill.point(-23, 0.7, 24);
+    walk(player, outsideTarget);
+    assert.equal(reaches(player, insideTarget), false, 'closed door collision must block mill access');
+    const { item: doorItem, object: doorObject } =
+        doorObjects.find(({ item }) => item.name === 'Forest sawmill front door');
+    assert.ok(doorItem.door.interactable);
+    assert.equal(doorItem.door.sound, 'door');
+    const prompt = { hidden: true, textContent: '' }, sounds = [];
+    const interactions = new DoorInteractions(world, prompt, 12,
+        (profile, action) => sounds.push([profile, action]));
+    const door = interactions.add(doorObject, doorItem.door);
+    world.add(doorObject, door.pivot);
+    const target = new Box3().setFromObject(doorObject).getCenter(new Vector3());
+    const camera = new PerspectiveCamera();
+    camera.position.copy(player.getPosition(new Vector3()));
+    camera.lookAt(target);
+    assert.equal(interactions.findTarget(camera), door, 'the closed entrance leaf should be targetable');
+    assert.equal(interactions.handleKey({ code: 'KeyE', preventDefault() {} }, camera, true), true);
+    door.update(1);
+    assert.equal(door.targetOpen, true);
+    assert.deepEqual(sounds, [['door', 'open']]);
+    walk(player, insideTarget);
+    walk(player, outsideTarget);
+    assert.equal(interactions.closeDoor(doorObject), true);
+    door.update(1);
+    assert.deepEqual(sounds, [['door', 'open'], ['door', 'close']]);
+    const outsidePlayer = playerAt({ position: { ...outsideTarget, y: 0.65 }, yaw: 0 }).player;
+    assert.equal(reaches(outsidePlayer, insideTarget), false,
+        'closing the door must restore its collision across the doorway');
     walk(player, mill.point(-52, 0.2, 60));
     walk(player, mill.point(-52, 0.2, 84));
     walk(player, mill.point(-26, 0.62, 84));

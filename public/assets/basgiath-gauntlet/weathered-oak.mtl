@@ -1,0 +1,4 @@
+newmtl Gauntlet_Weathered_Oak
+Kd 1 1 1
+Ks 0.05 0.04 0.03
+map_Kd -s 1.5 2 1 weathered-oak.svg

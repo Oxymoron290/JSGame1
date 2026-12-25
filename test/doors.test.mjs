@@ -24,12 +24,15 @@ function player(world, x, z) {
 test('validates door flags, hinges and swing angles without sharing saved metadata', () => {
     assert.equal(normalizeDoor(undefined), null);
     assert.equal(normalizeDoor({}).interactable, false);
+    assert.equal(normalizeDoor({}).sound, 'door');
+    assert.equal(normalizeDoor({ sound: 'gate' }).sound, 'gate');
     const raw = { interactable: true, hinge: { x: 0.35, y: 0, z: 0.35 }, openAngle: -Math.PI / 2 };
     const normalized = normalizeDoor(raw);
     normalized.hinge.x = 5;
     assert.equal(raw.hinge.x, 0.35);
     for (const invalid of [null, [], { interactable: 'true' }, { interactable: null }, { initiallyOpen: 1 },
-        { hinge: null }, { hinge: { x: NaN } }, { openAngle: 0 }, { openAngle: Infinity }, { openAngle: Math.PI * 2 }]) {
+        { hinge: null }, { hinge: { x: NaN } }, { openAngle: 0 }, { openAngle: Infinity }, { openAngle: Math.PI * 2 },
+        { sound: 'unknown' }]) {
         assert.throws(() => normalizeDoor(invalid), /Invalid door/);
     }
 });
@@ -162,6 +165,28 @@ test('E selects one explicit action, ignores repeats and only works while playin
     assert.equal(interactions.handleKey(event, camera, true), true);
     interactions.update(1, camera, true);
     assert.ok(Math.abs(door.pivot.rotation.y) < 1e-8);
+});
+
+test('successful door interactions emit one spatial sound per action using door metadata', () => {
+    const world = new CollisionWorld();
+    const sounds = [];
+    const interactions = new DoorInteractions(world, { hidden: true, textContent: '' }, 12,
+        (profile, action, position) => sounds.push({ profile, action, position }));
+    const root = model(8, -5);
+    const door = interactions.add(root, { interactable: true, sound: 'gate' });
+    world.add(root, door.pivot);
+
+    assert.equal(interactions.openDoor(root), true);
+    assert.equal(interactions.openDoor(root), false, 'repeated actions must not replay a sound');
+    assert.equal(interactions.closeDoor(root), true);
+    assert.equal(interactions.closeDoor(root), false);
+    assert.deepEqual(sounds.map(({ profile, action }) => [profile, action]), [['gate', 'open'], ['gate', 'close']]);
+    assert.deepEqual(sounds[0].position, new Vector3(8, 0, -5));
+
+    const unflagged = model();
+    interactions.add(unflagged, {});
+    assert.equal(interactions.openDoor(unflagged), false);
+    assert.equal(sounds.length, 2, 'rejected actions must remain silent');
 });
 
 test('targeting respects reach, translated colliders and occluders, even with hidden batched source meshes', () => {

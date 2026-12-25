@@ -5,6 +5,7 @@ import { Sky } from 'three/addons/objects/Sky.js';
 import { SkyMesh, sky as skyNode } from 'three/addons/objects/SkyMesh.js';
 import { NightSky } from './night-sky.js';
 import { normalizeSceneTravel } from './scene-transitions.js';
+import { normalizeSceneFog } from './scene-visibility.js';
 
 (function () {
     'use strict';
@@ -104,8 +105,10 @@ import { normalizeSceneTravel } from './scene-transitions.js';
         if (data.modelLabels !== undefined && typeof data.modelLabels !== 'boolean') {
             throw new Error('Scene modelLabels must be a boolean.');
         }
+        var fog = normalizeSceneFog(data.fog);
         return {
             skybox: normalizeSky(data.skybox), ...normalizeSceneTravel(data),
+            ...(fog === undefined ? {} : { fog: fog }),
             ...(data.modelLabels === undefined ? {} : { modelLabels: data.modelLabels }),
             objects: data.objects
         };

@@ -44078,6 +44078,37 @@
       }
     },
     {
+      "name": "Forest sawmill front door",
+      "mesh": "assets/FertileSoil/modular_village/Wall_Prop_Door_Simple.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": 396.073268,
+        "y": 0.7,
+        "z": -3387.909838
+      },
+      "scale": {
+        "x": 12,
+        "y": 12,
+        "z": 12
+      },
+      "rotation": {
+        "x": 0,
+        "y": -3.116424,
+        "z": 0
+      },
+      "door": {
+        "interactable": true,
+        "initiallyOpen": false,
+        "hinge": {
+          "x": 0.35,
+          "y": 0,
+          "z": 0.35
+        },
+        "openAngle": 1.5707963267948966,
+        "sound": "door"
+      }
+    },
+    {
       "name": "Forest mill timber facade post",
       "mesh": "assets/FertileSoil/modular_village/Wood_Post_Large.obj",
       "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",

@@ -1,6 +1,6 @@
 import { buildHouse } from './town-buildings.mjs';
 import { readFileSync } from 'node:fs';
-import { DoubleSide, Raycaster, Vector3 } from 'three';
+import { DoubleSide, Euler, Raycaster, Vector3 } from 'three';
 import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
 
 const village = 'assets/FertileSoil/modular_village/';
@@ -59,6 +59,24 @@ export function forestMill(p, wheel, add, origin = wheel.position) {
             item.scale, item.rotation.y, { material: item.material,
                 ...(mesh.includes('Wood_Floor') ? { footstepSurface: 'wood' } : {}) }));
     }
+    const entrance = house.items.find(item => item.name.endsWith(' - doorway'));
+    if (!entrance) throw new Error('Forest sawmill has no main entrance.');
+    const doorOffset = new Vector3(0.35 * (entrance.scale.x - entrance.scale.y), 0, 0)
+        .applyEuler(new Euler(entrance.rotation.x, entrance.rotation.y, entrance.rotation.z));
+    const doorPosition = {
+        x: round(entrance.position.x + doorOffset.x),
+        y: round(entrance.position.y + 0.62),
+        z: round(entrance.position.z + doorOffset.z)
+    };
+    const doorScale = { x: entrance.scale.y, y: entrance.scale.y, z: entrance.scale.z };
+    items.push(add('Forest sawmill front door', village + 'Wall_Prop_Door_Simple.obj', doorPosition,
+        doorScale, entrance.rotation.y, {
+            material: village + 'Materials_Modular_Village.mtl',
+            door: {
+                interactable: true, initiallyOpen: false, hinge: { x: 0.35, y: 0, z: 0.35 },
+                openAngle: Math.PI / 2, sound: 'door'
+            }
+        }));
     // Native posts have a grid-corner pivot at (-0.5, +0.5).
     for (const u of [-43, -3]) {
         for (const v of [-6, 14, 34, 54]) {

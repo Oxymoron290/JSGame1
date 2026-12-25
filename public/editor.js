@@ -24,6 +24,7 @@ import './scene-lighting.js';
     var materialPaths = new Set();
     var objects = [];
     var travel = {};
+    var sceneFog;
     var modelLabels = null, showModelLabels;
     var animations = new Map();
     var sceneAssets = new EditorAssetCache(loadSceneAsset);
@@ -970,7 +971,7 @@ import './scene-lighting.js';
             return;
         }
         var blob = new Blob([JSON.stringify({
-            skybox: skybox, lighting: lighting,
+            skybox: skybox, lighting: lighting, fog: sceneFog,
             modelLabels: showModelLabels,
             arrivals: travel.arrivals, gates: travel.gates, objects: objects.map(serialize)
         }, null, 2)], { type: 'application/json' });
@@ -1047,6 +1048,7 @@ import './scene-lighting.js';
             objects = [];
             loaded.forEach(addToScene);
             travel = normalizeSceneTravel(openedDocument);
+            sceneFog = openedDocument.fog;
             if (modelLabels) modelLabels.dispose();
             showModelLabels = openedDocument.modelLabels;
             modelLabels = showModelLabels ? new ModelLabels(scene) : null;
@@ -1129,7 +1131,7 @@ import './scene-lighting.js';
         previewOrbit.update();
         var frame = SceneSkyboxes.tick(skyResource, skybox, camera, performance.now() / 1000, skyStartedAt);
         if (frame && skybox.timeOfDay.mode === 'cycle') {
-            SceneLighting.applyCycle(sceneLights, lighting, frame.elevation, frame.azimuth);
+            SceneLighting.applyFrame(sceneLights, lighting, frame.elevation, frame.azimuth);
             var minute = Math.floor(frame.hour * 60);
             if (minute !== displayedMinute) {
                 displayedMinute = minute;

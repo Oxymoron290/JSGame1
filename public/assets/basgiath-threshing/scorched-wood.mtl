@@ -1,0 +1,9 @@
+newmtl Wood_Dark
+Kd 0.13 0.115 0.10
+Ks 0 0 0
+map_Kd charred-grain.svg
+
+newmtl Wood_Light
+Kd 0.24 0.20 0.15
+Ks 0 0 0
+map_Kd charred-grain.svg

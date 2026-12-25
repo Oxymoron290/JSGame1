@@ -1,0 +1,8 @@
+newmtl Sandstone_Floor
+Kd 0.72 0.74 0.76
+Ks 0 0 0
+map_Kd riders-pavers.svg
+
+newmtl Sandstone_Trim
+Kd 0.29 0.30 0.31
+Ks 0 0 0

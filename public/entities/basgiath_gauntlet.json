@@ -1,0 +1,5854 @@
+{
+  "fog": {
+    "near": 2000,
+    "far": 4400
+  },
+  "skybox": {
+    "type": "sky",
+    "parameters": {
+      "exposure": 0.23,
+      "cloudCoverage": 0.35,
+      "cloudDensity": 0.35
+    },
+    "timeOfDay": {
+      "mode": "cycle",
+      "duration": 240,
+      "startHour": 6,
+      "stars": true
+    }
+  },
+  "lighting": {
+    "skyColor": "#b8cbd4",
+    "groundColor": "#514e48",
+    "ambientIntensity": 5.1,
+    "sunColor": "#fff0d7",
+    "sunIntensity": 6.2,
+    "localIntensity": 3.2
+  },
+  "arrivals": {
+    "start": {
+      "position": {
+        "x": 8,
+        "y": 0,
+        "z": 0
+      },
+      "yaw": 0
+    },
+    "fromExterior": {
+      "position": {
+        "x": 8,
+        "y": 0,
+        "z": 0
+      },
+      "yaw": 0
+    }
+  },
+  "gates": [
+    {
+      "id": "to-exterior",
+      "center": {
+        "x": -32,
+        "y": 0,
+        "z": 0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "halfWidth": 20,
+      "minY": -1,
+      "maxY": 3,
+      "destination": {
+        "scene": "entities/basgiath_exterior.json",
+        "arrival": "fromGauntlet"
+      }
+    }
+  ],
+  "objects": [
+    {
+      "name": "Gauntlet terrace 1 stone paving",
+      "mesh": "assets/FertileSoil/modular_temple/Floor_Normal_Square.obj",
+      "material": "assets/basgiath-gauntlet/paving.mtl",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 1,
+        "z": 96
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Cliff mass below terrace 1",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": 0,
+        "y": -12,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 11.9,
+        "z": 96
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Exposed cliff face at terrace 1",
+      "mesh": "assets/FertileSoil/modular_terrain/Cliff_Terrain_Side_Base.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 0,
+        "y": -12,
+        "z": -13.333333333333332
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 106.66666666666667,
+        "y": 11.9,
+        "z": 80
+      },
+      "collision": false
+    },
+    {
+      "name": "Gauntlet terrace 1 stone paving",
+      "mesh": "assets/FertileSoil/modular_temple/Floor_Normal_Square.obj",
+      "material": "assets/basgiath-gauntlet/paving.mtl",
+      "position": {
+        "x": 80,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 1,
+        "z": 96
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Cliff mass below terrace 1",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": 80,
+        "y": -12,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 11.9,
+        "z": 96
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Exposed cliff face at terrace 1",
+      "mesh": "assets/FertileSoil/modular_terrain/Cliff_Terrain_Side_Base.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 80,
+        "y": -12,
+        "z": -13.333333333333332
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 106.66666666666667,
+        "y": 11.9,
+        "z": 80
+      },
+      "collision": false
+    },
+    {
+      "name": "Gauntlet terrace 1 stone paving",
+      "mesh": "assets/FertileSoil/modular_temple/Floor_Normal_Square.obj",
+      "material": "assets/basgiath-gauntlet/paving.mtl",
+      "position": {
+        "x": 160,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 1,
+        "z": 96
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Cliff mass below terrace 1",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": 160,
+        "y": -12,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 11.9,
+        "z": 96
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Exposed cliff face at terrace 1",
+      "mesh": "assets/FertileSoil/modular_terrain/Cliff_Terrain_Side_Base.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 160,
+        "y": -12,
+        "z": -13.333333333333332
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 106.66666666666667,
+        "y": 11.9,
+        "z": 80
+      },
+      "collision": false
+    },
+    {
+      "name": "Gauntlet terrace 1 stone paving",
+      "mesh": "assets/FertileSoil/modular_temple/Floor_Normal_Square.obj",
+      "material": "assets/basgiath-gauntlet/paving.mtl",
+      "position": {
+        "x": 240,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 1,
+        "z": 96
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Cliff mass below terrace 1",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": 240,
+        "y": -12,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 11.9,
+        "z": 96
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Exposed cliff face at terrace 1",
+      "mesh": "assets/FertileSoil/modular_terrain/Cliff_Terrain_Side_Base.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 240,
+        "y": -12,
+        "z": -13.333333333333332
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 106.66666666666667,
+        "y": 11.9,
+        "z": 80
+      },
+      "collision": false
+    },
+    {
+      "name": "Gauntlet terrace 1 stone paving",
+      "mesh": "assets/FertileSoil/modular_temple/Floor_Normal_Square.obj",
+      "material": "assets/basgiath-gauntlet/paving.mtl",
+      "position": {
+        "x": 320,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 1,
+        "z": 96
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Cliff mass below terrace 1",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": 320,
+        "y": -12,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 11.9,
+        "z": 96
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Exposed cliff face at terrace 1",
+      "mesh": "assets/FertileSoil/modular_terrain/Cliff_Terrain_Side_Base.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 320,
+        "y": -12,
+        "z": -13.333333333333332
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 106.66666666666667,
+        "y": 11.9,
+        "z": 80
+      },
+      "collision": false
+    },
+    {
+      "name": "Gauntlet terrace 1 stone paving",
+      "mesh": "assets/FertileSoil/modular_temple/Floor_Normal_Square.obj",
+      "material": "assets/basgiath-gauntlet/paving.mtl",
+      "position": {
+        "x": 400,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 1,
+        "z": 96
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Visual cliff mass beside switchback 1",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": 400,
+        "y": -12,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 11.9,
+        "z": 96
+      },
+      "collision": false,
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Gauntlet terrace 1 stone paving",
+      "mesh": "assets/FertileSoil/modular_temple/Floor_Normal_Square.obj",
+      "material": "assets/basgiath-gauntlet/paving.mtl",
+      "position": {
+        "x": 480,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 1,
+        "z": 96
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Visual cliff mass beside switchback 1",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": 480,
+        "y": -12,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 11.9,
+        "z": 96
+      },
+      "collision": false,
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Gauntlet terrace 2 stone paving",
+      "mesh": "assets/FertileSoil/modular_temple/Floor_Normal_Square.obj",
+      "material": "assets/basgiath-gauntlet/paving.mtl",
+      "position": {
+        "x": 0,
+        "y": 12,
+        "z": -96
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 1,
+        "z": 96
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Visual cliff mass beside switchback 2",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": -96
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 11.9,
+        "z": 96
+      },
+      "collision": false,
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Gauntlet terrace 2 stone paving",
+      "mesh": "assets/FertileSoil/modular_temple/Floor_Normal_Square.obj",
+      "material": "assets/basgiath-gauntlet/paving.mtl",
+      "position": {
+        "x": 80,
+        "y": 12,
+        "z": -96
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 1,
+        "z": 96
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Visual cliff mass beside switchback 2",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": 80,
+        "y": 0,
+        "z": -96
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 11.9,
+        "z": 96
+      },
+      "collision": false,
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Gauntlet terrace 2 stone paving",
+      "mesh": "assets/FertileSoil/modular_temple/Floor_Normal_Square.obj",
+      "material": "assets/basgiath-gauntlet/paving.mtl",
+      "position": {
+        "x": 160,
+        "y": 12,
+        "z": -96
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 1,
+        "z": 96
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Cliff mass below terrace 2",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": 160,
+        "y": 0,
+        "z": -96
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 11.9,
+        "z": 96
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Exposed cliff face at terrace 2",
+      "mesh": "assets/FertileSoil/modular_terrain/Cliff_Terrain_Side_Base.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 160,
+        "y": 0,
+        "z": -109.33333333333333
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 106.66666666666667,
+        "y": 11.9,
+        "z": 80
+      },
+      "collision": false
+    },
+    {
+      "name": "Gauntlet terrace 2 stone paving",
+      "mesh": "assets/FertileSoil/modular_temple/Floor_Normal_Square.obj",
+      "material": "assets/basgiath-gauntlet/paving.mtl",
+      "position": {
+        "x": 240,
+        "y": 12,
+        "z": -96
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 1,
+        "z": 96
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Cliff mass below terrace 2",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": 240,
+        "y": 0,
+        "z": -96
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 11.9,
+        "z": 96
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Exposed cliff face at terrace 2",
+      "mesh": "assets/FertileSoil/modular_terrain/Cliff_Terrain_Side_Base.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 240,
+        "y": 0,
+        "z": -109.33333333333333
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 106.66666666666667,
+        "y": 11.9,
+        "z": 80
+      },
+      "collision": false
+    },
+    {
+      "name": "Gauntlet terrace 2 stone paving",
+      "mesh": "assets/FertileSoil/modular_temple/Floor_Normal_Square.obj",
+      "material": "assets/basgiath-gauntlet/paving.mtl",
+      "position": {
+        "x": 320,
+        "y": 12,
+        "z": -96
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 1,
+        "z": 96
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Cliff mass below terrace 2",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": 320,
+        "y": 0,
+        "z": -96
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 11.9,
+        "z": 96
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Exposed cliff face at terrace 2",
+      "mesh": "assets/FertileSoil/modular_terrain/Cliff_Terrain_Side_Base.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 320,
+        "y": 0,
+        "z": -109.33333333333333
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 106.66666666666667,
+        "y": 11.9,
+        "z": 80
+      },
+      "collision": false
+    },
+    {
+      "name": "Gauntlet terrace 2 stone paving",
+      "mesh": "assets/FertileSoil/modular_temple/Floor_Normal_Square.obj",
+      "material": "assets/basgiath-gauntlet/paving.mtl",
+      "position": {
+        "x": 400,
+        "y": 12,
+        "z": -96
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 1,
+        "z": 96
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Visual cliff mass beside switchback 2",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": 400,
+        "y": 0,
+        "z": -96
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 11.9,
+        "z": 96
+      },
+      "collision": false,
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Gauntlet terrace 2 stone paving",
+      "mesh": "assets/FertileSoil/modular_temple/Floor_Normal_Square.obj",
+      "material": "assets/basgiath-gauntlet/paving.mtl",
+      "position": {
+        "x": 480,
+        "y": 12,
+        "z": -96
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 1,
+        "z": 96
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Visual cliff mass beside switchback 2",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": 480,
+        "y": 0,
+        "z": -96
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 11.9,
+        "z": 96
+      },
+      "collision": false,
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Gauntlet terrace 3 stone paving",
+      "mesh": "assets/FertileSoil/modular_temple/Floor_Normal_Square.obj",
+      "material": "assets/basgiath-gauntlet/paving.mtl",
+      "position": {
+        "x": 0,
+        "y": 24,
+        "z": -192
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 1,
+        "z": 96
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Visual cliff mass beside switchback 3",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": 0,
+        "y": 12,
+        "z": -192
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 11.9,
+        "z": 96
+      },
+      "collision": false,
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Gauntlet terrace 3 stone paving",
+      "mesh": "assets/FertileSoil/modular_temple/Floor_Normal_Square.obj",
+      "material": "assets/basgiath-gauntlet/paving.mtl",
+      "position": {
+        "x": 80,
+        "y": 24,
+        "z": -192
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 1,
+        "z": 96
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Visual cliff mass beside switchback 3",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": 80,
+        "y": 12,
+        "z": -192
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 11.9,
+        "z": 96
+      },
+      "collision": false,
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Gauntlet terrace 3 stone paving",
+      "mesh": "assets/FertileSoil/modular_temple/Floor_Normal_Square.obj",
+      "material": "assets/basgiath-gauntlet/paving.mtl",
+      "position": {
+        "x": 160,
+        "y": 24,
+        "z": -192
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 1,
+        "z": 96
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Cliff mass below terrace 3",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": 160,
+        "y": 12,
+        "z": -192
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 11.9,
+        "z": 96
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Exposed cliff face at terrace 3",
+      "mesh": "assets/FertileSoil/modular_terrain/Cliff_Terrain_Side_Base.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 160,
+        "y": 12,
+        "z": -205.33333333333334
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 106.66666666666667,
+        "y": 11.9,
+        "z": 80
+      },
+      "collision": false
+    },
+    {
+      "name": "Gauntlet terrace 3 stone paving",
+      "mesh": "assets/FertileSoil/modular_temple/Floor_Normal_Square.obj",
+      "material": "assets/basgiath-gauntlet/paving.mtl",
+      "position": {
+        "x": 240,
+        "y": 24,
+        "z": -192
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 1,
+        "z": 96
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Cliff mass below terrace 3",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": 240,
+        "y": 12,
+        "z": -192
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 11.9,
+        "z": 96
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Exposed cliff face at terrace 3",
+      "mesh": "assets/FertileSoil/modular_terrain/Cliff_Terrain_Side_Base.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 240,
+        "y": 12,
+        "z": -205.33333333333334
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 106.66666666666667,
+        "y": 11.9,
+        "z": 80
+      },
+      "collision": false
+    },
+    {
+      "name": "Gauntlet terrace 3 stone paving",
+      "mesh": "assets/FertileSoil/modular_temple/Floor_Normal_Square.obj",
+      "material": "assets/basgiath-gauntlet/paving.mtl",
+      "position": {
+        "x": 320,
+        "y": 24,
+        "z": -192
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 1,
+        "z": 96
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Cliff mass below terrace 3",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": 320,
+        "y": 12,
+        "z": -192
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 11.9,
+        "z": 96
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Exposed cliff face at terrace 3",
+      "mesh": "assets/FertileSoil/modular_terrain/Cliff_Terrain_Side_Base.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 320,
+        "y": 12,
+        "z": -205.33333333333334
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 106.66666666666667,
+        "y": 11.9,
+        "z": 80
+      },
+      "collision": false
+    },
+    {
+      "name": "Gauntlet terrace 3 stone paving",
+      "mesh": "assets/FertileSoil/modular_temple/Floor_Normal_Square.obj",
+      "material": "assets/basgiath-gauntlet/paving.mtl",
+      "position": {
+        "x": 400,
+        "y": 24,
+        "z": -192
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 1,
+        "z": 96
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Visual cliff mass beside switchback 3",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": 400,
+        "y": 12,
+        "z": -192
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 11.9,
+        "z": 96
+      },
+      "collision": false,
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Gauntlet terrace 3 stone paving",
+      "mesh": "assets/FertileSoil/modular_temple/Floor_Normal_Square.obj",
+      "material": "assets/basgiath-gauntlet/paving.mtl",
+      "position": {
+        "x": 480,
+        "y": 24,
+        "z": -192
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 1,
+        "z": 96
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Visual cliff mass beside switchback 3",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": 480,
+        "y": 12,
+        "z": -192
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 11.9,
+        "z": 96
+      },
+      "collision": false,
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Gauntlet terrace 4 stone paving",
+      "mesh": "assets/FertileSoil/modular_temple/Floor_Normal_Square.obj",
+      "material": "assets/basgiath-gauntlet/paving.mtl",
+      "position": {
+        "x": 0,
+        "y": 36,
+        "z": -288
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 1,
+        "z": 96
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Visual cliff mass beside switchback 4",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": 0,
+        "y": 24,
+        "z": -288
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 11.9,
+        "z": 96
+      },
+      "collision": false,
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Gauntlet terrace 4 stone paving",
+      "mesh": "assets/FertileSoil/modular_temple/Floor_Normal_Square.obj",
+      "material": "assets/basgiath-gauntlet/paving.mtl",
+      "position": {
+        "x": 80,
+        "y": 36,
+        "z": -288
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 1,
+        "z": 96
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Visual cliff mass beside switchback 4",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": 80,
+        "y": 24,
+        "z": -288
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 11.9,
+        "z": 96
+      },
+      "collision": false,
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Gauntlet terrace 4 stone paving",
+      "mesh": "assets/FertileSoil/modular_temple/Floor_Normal_Square.obj",
+      "material": "assets/basgiath-gauntlet/paving.mtl",
+      "position": {
+        "x": 160,
+        "y": 36,
+        "z": -288
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 1,
+        "z": 96
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Cliff mass below terrace 4",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": 160,
+        "y": 24,
+        "z": -288
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 11.9,
+        "z": 96
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Exposed cliff face at terrace 4",
+      "mesh": "assets/FertileSoil/modular_terrain/Cliff_Terrain_Side_Base.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 160,
+        "y": 24,
+        "z": -301.3333333333333
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 106.66666666666667,
+        "y": 11.9,
+        "z": 80
+      },
+      "collision": false
+    },
+    {
+      "name": "Gauntlet terrace 4 stone paving",
+      "mesh": "assets/FertileSoil/modular_temple/Floor_Normal_Square.obj",
+      "material": "assets/basgiath-gauntlet/paving.mtl",
+      "position": {
+        "x": 240,
+        "y": 36,
+        "z": -288
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 1,
+        "z": 96
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Cliff mass below terrace 4",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": 240,
+        "y": 24,
+        "z": -288
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 11.9,
+        "z": 96
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Exposed cliff face at terrace 4",
+      "mesh": "assets/FertileSoil/modular_terrain/Cliff_Terrain_Side_Base.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 240,
+        "y": 24,
+        "z": -301.3333333333333
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 106.66666666666667,
+        "y": 11.9,
+        "z": 80
+      },
+      "collision": false
+    },
+    {
+      "name": "Gauntlet terrace 4 stone paving",
+      "mesh": "assets/FertileSoil/modular_temple/Floor_Normal_Square.obj",
+      "material": "assets/basgiath-gauntlet/paving.mtl",
+      "position": {
+        "x": 320,
+        "y": 36,
+        "z": -288
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 1,
+        "z": 96
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Cliff mass below terrace 4",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": 320,
+        "y": 24,
+        "z": -288
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 11.9,
+        "z": 96
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Exposed cliff face at terrace 4",
+      "mesh": "assets/FertileSoil/modular_terrain/Cliff_Terrain_Side_Base.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 320,
+        "y": 24,
+        "z": -301.3333333333333
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 106.66666666666667,
+        "y": 11.9,
+        "z": 80
+      },
+      "collision": false
+    },
+    {
+      "name": "Gauntlet terrace 4 stone paving",
+      "mesh": "assets/FertileSoil/modular_temple/Floor_Normal_Square.obj",
+      "material": "assets/basgiath-gauntlet/paving.mtl",
+      "position": {
+        "x": 400,
+        "y": 36,
+        "z": -288
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 1,
+        "z": 96
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Visual cliff mass beside switchback 4",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": 400,
+        "y": 24,
+        "z": -288
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 11.9,
+        "z": 96
+      },
+      "collision": false,
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Gauntlet terrace 4 stone paving",
+      "mesh": "assets/FertileSoil/modular_temple/Floor_Normal_Square.obj",
+      "material": "assets/basgiath-gauntlet/paving.mtl",
+      "position": {
+        "x": 480,
+        "y": 36,
+        "z": -288
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 1,
+        "z": 96
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Visual cliff mass beside switchback 4",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": 480,
+        "y": 24,
+        "z": -288
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 11.9,
+        "z": 96
+      },
+      "collision": false,
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Gauntlet terrace 5 stone paving",
+      "mesh": "assets/FertileSoil/modular_temple/Floor_Normal_Square.obj",
+      "material": "assets/basgiath-gauntlet/paving.mtl",
+      "position": {
+        "x": 0,
+        "y": 48,
+        "z": -384
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 1,
+        "z": 96
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Visual cliff mass beside switchback 5",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": 0,
+        "y": 36,
+        "z": -384
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 11.9,
+        "z": 96
+      },
+      "collision": false,
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Gauntlet terrace 5 stone paving",
+      "mesh": "assets/FertileSoil/modular_temple/Floor_Normal_Square.obj",
+      "material": "assets/basgiath-gauntlet/paving.mtl",
+      "position": {
+        "x": 80,
+        "y": 48,
+        "z": -384
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 1,
+        "z": 96
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Visual cliff mass beside switchback 5",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": 80,
+        "y": 36,
+        "z": -384
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 11.9,
+        "z": 96
+      },
+      "collision": false,
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Gauntlet terrace 5 stone paving",
+      "mesh": "assets/FertileSoil/modular_temple/Floor_Normal_Square.obj",
+      "material": "assets/basgiath-gauntlet/paving.mtl",
+      "position": {
+        "x": 160,
+        "y": 48,
+        "z": -384
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 1,
+        "z": 96
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Cliff mass below terrace 5",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": 160,
+        "y": 36,
+        "z": -384
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 11.9,
+        "z": 96
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Exposed cliff face at terrace 5",
+      "mesh": "assets/FertileSoil/modular_terrain/Cliff_Terrain_Side_Base.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 160,
+        "y": 36,
+        "z": -397.3333333333333
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 106.66666666666667,
+        "y": 11.9,
+        "z": 80
+      },
+      "collision": false
+    },
+    {
+      "name": "Gauntlet terrace 5 stone paving",
+      "mesh": "assets/FertileSoil/modular_temple/Floor_Normal_Square.obj",
+      "material": "assets/basgiath-gauntlet/paving.mtl",
+      "position": {
+        "x": 240,
+        "y": 48,
+        "z": -384
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 1,
+        "z": 96
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Cliff mass below terrace 5",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": 240,
+        "y": 36,
+        "z": -384
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 11.9,
+        "z": 96
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Exposed cliff face at terrace 5",
+      "mesh": "assets/FertileSoil/modular_terrain/Cliff_Terrain_Side_Base.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 240,
+        "y": 36,
+        "z": -397.3333333333333
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 106.66666666666667,
+        "y": 11.9,
+        "z": 80
+      },
+      "collision": false
+    },
+    {
+      "name": "Gauntlet terrace 5 stone paving",
+      "mesh": "assets/FertileSoil/modular_temple/Floor_Normal_Square.obj",
+      "material": "assets/basgiath-gauntlet/paving.mtl",
+      "position": {
+        "x": 320,
+        "y": 48,
+        "z": -384
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 1,
+        "z": 96
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Cliff mass below terrace 5",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": 320,
+        "y": 36,
+        "z": -384
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 11.9,
+        "z": 96
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Exposed cliff face at terrace 5",
+      "mesh": "assets/FertileSoil/modular_terrain/Cliff_Terrain_Side_Base.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 320,
+        "y": 36,
+        "z": -397.3333333333333
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 106.66666666666667,
+        "y": 11.9,
+        "z": 80
+      },
+      "collision": false
+    },
+    {
+      "name": "Gauntlet terrace 5 stone paving",
+      "mesh": "assets/FertileSoil/modular_temple/Floor_Normal_Square.obj",
+      "material": "assets/basgiath-gauntlet/paving.mtl",
+      "position": {
+        "x": 400,
+        "y": 48,
+        "z": -384
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 1,
+        "z": 96
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Visual cliff mass beside switchback 5",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": 400,
+        "y": 36,
+        "z": -384
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 11.9,
+        "z": 96
+      },
+      "collision": false,
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Gauntlet terrace 5 stone paving",
+      "mesh": "assets/FertileSoil/modular_temple/Floor_Normal_Square.obj",
+      "material": "assets/basgiath-gauntlet/paving.mtl",
+      "position": {
+        "x": 480,
+        "y": 48,
+        "z": -384
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 1,
+        "z": 96
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Visual cliff mass beside switchback 5",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": 480,
+        "y": 36,
+        "z": -384
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 11.9,
+        "z": 96
+      },
+      "collision": false,
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Gauntlet terrace 6 stone paving",
+      "mesh": "assets/FertileSoil/modular_temple/Floor_Normal_Square.obj",
+      "material": "assets/basgiath-gauntlet/paving.mtl",
+      "position": {
+        "x": 0,
+        "y": 60,
+        "z": -480
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 1,
+        "z": 96
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Cliff mass below terrace 6",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": 0,
+        "y": 48,
+        "z": -480
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 11.9,
+        "z": 96
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Exposed cliff face at terrace 6",
+      "mesh": "assets/FertileSoil/modular_terrain/Cliff_Terrain_Side_Base.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 0,
+        "y": 48,
+        "z": -493.3333333333333
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 106.66666666666667,
+        "y": 11.9,
+        "z": 80
+      },
+      "collision": false
+    },
+    {
+      "name": "Gauntlet terrace 6 stone paving",
+      "mesh": "assets/FertileSoil/modular_temple/Floor_Normal_Square.obj",
+      "material": "assets/basgiath-gauntlet/paving.mtl",
+      "position": {
+        "x": 80,
+        "y": 60,
+        "z": -480
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 1,
+        "z": 96
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Cliff mass below terrace 6",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": 80,
+        "y": 48,
+        "z": -480
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 11.9,
+        "z": 96
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Exposed cliff face at terrace 6",
+      "mesh": "assets/FertileSoil/modular_terrain/Cliff_Terrain_Side_Base.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 80,
+        "y": 48,
+        "z": -493.3333333333333
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 106.66666666666667,
+        "y": 11.9,
+        "z": 80
+      },
+      "collision": false
+    },
+    {
+      "name": "Gauntlet terrace 6 stone paving",
+      "mesh": "assets/FertileSoil/modular_temple/Floor_Normal_Square.obj",
+      "material": "assets/basgiath-gauntlet/paving.mtl",
+      "position": {
+        "x": 160,
+        "y": 60,
+        "z": -480
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 1,
+        "z": 96
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Cliff mass below terrace 6",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": 160,
+        "y": 48,
+        "z": -480
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 11.9,
+        "z": 96
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Exposed cliff face at terrace 6",
+      "mesh": "assets/FertileSoil/modular_terrain/Cliff_Terrain_Side_Base.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 160,
+        "y": 48,
+        "z": -493.3333333333333
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 106.66666666666667,
+        "y": 11.9,
+        "z": 80
+      },
+      "collision": false
+    },
+    {
+      "name": "Gauntlet terrace 6 stone paving",
+      "mesh": "assets/FertileSoil/modular_temple/Floor_Normal_Square.obj",
+      "material": "assets/basgiath-gauntlet/paving.mtl",
+      "position": {
+        "x": 240,
+        "y": 60,
+        "z": -480
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 1,
+        "z": 96
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Cliff mass below terrace 6",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": 240,
+        "y": 48,
+        "z": -480
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 11.9,
+        "z": 96
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Exposed cliff face at terrace 6",
+      "mesh": "assets/FertileSoil/modular_terrain/Cliff_Terrain_Side_Base.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 240,
+        "y": 48,
+        "z": -493.3333333333333
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 106.66666666666667,
+        "y": 11.9,
+        "z": 80
+      },
+      "collision": false
+    },
+    {
+      "name": "Gauntlet terrace 6 stone paving",
+      "mesh": "assets/FertileSoil/modular_temple/Floor_Normal_Square.obj",
+      "material": "assets/basgiath-gauntlet/paving.mtl",
+      "position": {
+        "x": 320,
+        "y": 60,
+        "z": -480
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 1,
+        "z": 96
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Cliff mass below terrace 6",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": 320,
+        "y": 48,
+        "z": -480
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 11.9,
+        "z": 96
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Exposed cliff face at terrace 6",
+      "mesh": "assets/FertileSoil/modular_terrain/Cliff_Terrain_Side_Base.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 320,
+        "y": 48,
+        "z": -493.3333333333333
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 106.66666666666667,
+        "y": 11.9,
+        "z": 80
+      },
+      "collision": false
+    },
+    {
+      "name": "Gauntlet terrace 6 stone paving",
+      "mesh": "assets/FertileSoil/modular_temple/Floor_Normal_Square.obj",
+      "material": "assets/basgiath-gauntlet/paving.mtl",
+      "position": {
+        "x": 400,
+        "y": 60,
+        "z": -480
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 1,
+        "z": 96
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Visual cliff mass beside switchback 6",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": 400,
+        "y": 48,
+        "z": -480
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 11.9,
+        "z": 96
+      },
+      "collision": false,
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Gauntlet terrace 6 stone paving",
+      "mesh": "assets/FertileSoil/modular_temple/Floor_Normal_Square.obj",
+      "material": "assets/basgiath-gauntlet/paving.mtl",
+      "position": {
+        "x": 480,
+        "y": 60,
+        "z": -480
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 1,
+        "z": 96
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Visual cliff mass beside switchback 6",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": 480,
+        "y": 48,
+        "z": -480
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 11.9,
+        "z": 96
+      },
+      "collision": false,
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Practice switchback ramp 1",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_large_straight_ramp.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_large_straight_ramp.mtl",
+      "position": {
+        "x": 436,
+        "y": 0,
+        "z": -64
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.5707963267948966,
+        "z": 0
+      },
+      "scale": {
+        "x": 96,
+        "y": 12,
+        "z": 72
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Practice switchback ramp 2",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_large_straight_ramp.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_large_straight_ramp.mtl",
+      "position": {
+        "x": 36,
+        "y": 12,
+        "z": -64
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.5707963267948966,
+        "z": 0
+      },
+      "scale": {
+        "x": 96,
+        "y": 12,
+        "z": 72
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Practice switchback ramp 3",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_large_straight_ramp.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_large_straight_ramp.mtl",
+      "position": {
+        "x": 436,
+        "y": 24,
+        "z": -256
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.5707963267948966,
+        "z": 0
+      },
+      "scale": {
+        "x": 96,
+        "y": 12,
+        "z": 72
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Practice switchback ramp 4",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_large_straight_ramp.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_large_straight_ramp.mtl",
+      "position": {
+        "x": 36,
+        "y": 36,
+        "z": -256
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.5707963267948966,
+        "z": 0
+      },
+      "scale": {
+        "x": 96,
+        "y": 12,
+        "z": 72
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Practice switchback ramp 5",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_large_straight_ramp.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_large_straight_ramp.mtl",
+      "position": {
+        "x": 436,
+        "y": 48,
+        "z": -448
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.5707963267948966,
+        "z": 0
+      },
+      "scale": {
+        "x": 96,
+        "y": 12,
+        "z": 72
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Flight Field overlook stone landing",
+      "mesh": "assets/FertileSoil/modular_temple/Floor_Normal_Square.obj",
+      "material": "assets/basgiath-gauntlet/paving.mtl",
+      "position": {
+        "x": 400,
+        "y": 60,
+        "z": -560
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 1,
+        "z": 80
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Flight Field overlook stone landing",
+      "mesh": "assets/FertileSoil/modular_temple/Floor_Normal_Square.obj",
+      "material": "assets/basgiath-gauntlet/paving.mtl",
+      "position": {
+        "x": 480,
+        "y": 60,
+        "z": -560
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 1,
+        "z": 80
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Canyon wall outcrop 1",
+      "mesh": "assets/FertileSoil/modular_terrain/Cliff_Prop_Rock_1.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 80,
+        "y": -8,
+        "z": -48
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 7,
+        "y": 7,
+        "z": 7
+      },
+      "collision": false
+    },
+    {
+      "name": "Canyon wall outcrop 1",
+      "mesh": "assets/FertileSoil/modular_terrain/Cliff_Prop_Rock_1.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 240,
+        "y": -8,
+        "z": -48
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 7,
+        "y": 7,
+        "z": 7
+      },
+      "collision": false
+    },
+    {
+      "name": "Canyon wall outcrop 1",
+      "mesh": "assets/FertileSoil/modular_terrain/Cliff_Prop_Rock_1.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 400,
+        "y": -8,
+        "z": -48
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 7,
+        "y": 7,
+        "z": 7
+      },
+      "collision": false
+    },
+    {
+      "name": "Canyon wall outcrop 2",
+      "mesh": "assets/FertileSoil/modular_terrain/Cliff_Prop_Rock_2.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 80,
+        "y": 4,
+        "z": -144
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 7,
+        "y": 7,
+        "z": 7
+      },
+      "collision": false
+    },
+    {
+      "name": "Canyon wall outcrop 2",
+      "mesh": "assets/FertileSoil/modular_terrain/Cliff_Prop_Rock_2.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 240,
+        "y": 4,
+        "z": -144
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 7,
+        "y": 7,
+        "z": 7
+      },
+      "collision": false
+    },
+    {
+      "name": "Canyon wall outcrop 2",
+      "mesh": "assets/FertileSoil/modular_terrain/Cliff_Prop_Rock_2.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 400,
+        "y": 4,
+        "z": -144
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 7,
+        "y": 7,
+        "z": 7
+      },
+      "collision": false
+    },
+    {
+      "name": "Canyon wall outcrop 3",
+      "mesh": "assets/FertileSoil/modular_terrain/Cliff_Prop_Rock_1.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 80,
+        "y": 16,
+        "z": -240
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 7,
+        "y": 7,
+        "z": 7
+      },
+      "collision": false
+    },
+    {
+      "name": "Canyon wall outcrop 3",
+      "mesh": "assets/FertileSoil/modular_terrain/Cliff_Prop_Rock_1.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 240,
+        "y": 16,
+        "z": -240
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 7,
+        "y": 7,
+        "z": 7
+      },
+      "collision": false
+    },
+    {
+      "name": "Canyon wall outcrop 3",
+      "mesh": "assets/FertileSoil/modular_terrain/Cliff_Prop_Rock_1.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 400,
+        "y": 16,
+        "z": -240
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 7,
+        "y": 7,
+        "z": 7
+      },
+      "collision": false
+    },
+    {
+      "name": "Canyon wall outcrop 4",
+      "mesh": "assets/FertileSoil/modular_terrain/Cliff_Prop_Rock_2.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 80,
+        "y": 28,
+        "z": -336
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 7,
+        "y": 7,
+        "z": 7
+      },
+      "collision": false
+    },
+    {
+      "name": "Canyon wall outcrop 4",
+      "mesh": "assets/FertileSoil/modular_terrain/Cliff_Prop_Rock_2.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 240,
+        "y": 28,
+        "z": -336
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 7,
+        "y": 7,
+        "z": 7
+      },
+      "collision": false
+    },
+    {
+      "name": "Canyon wall outcrop 4",
+      "mesh": "assets/FertileSoil/modular_terrain/Cliff_Prop_Rock_2.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 400,
+        "y": 28,
+        "z": -336
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 7,
+        "y": 7,
+        "z": 7
+      },
+      "collision": false
+    },
+    {
+      "name": "Canyon wall outcrop 5",
+      "mesh": "assets/FertileSoil/modular_terrain/Cliff_Prop_Rock_1.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 80,
+        "y": 40,
+        "z": -432
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 7,
+        "y": 7,
+        "z": 7
+      },
+      "collision": false
+    },
+    {
+      "name": "Canyon wall outcrop 5",
+      "mesh": "assets/FertileSoil/modular_terrain/Cliff_Prop_Rock_1.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 240,
+        "y": 40,
+        "z": -432
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 7,
+        "y": 7,
+        "z": 7
+      },
+      "collision": false
+    },
+    {
+      "name": "Canyon wall outcrop 5",
+      "mesh": "assets/FertileSoil/modular_terrain/Cliff_Prop_Rock_1.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 400,
+        "y": 40,
+        "z": -432
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 7,
+        "y": 7,
+        "z": 7
+      },
+      "collision": false
+    },
+    {
+      "name": "Canyon wall outcrop 6",
+      "mesh": "assets/FertileSoil/modular_terrain/Cliff_Prop_Rock_2.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 80,
+        "y": 52,
+        "z": -528
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 7,
+        "y": 7,
+        "z": 7
+      },
+      "collision": false
+    },
+    {
+      "name": "Canyon wall outcrop 6",
+      "mesh": "assets/FertileSoil/modular_terrain/Cliff_Prop_Rock_2.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 240,
+        "y": 52,
+        "z": -528
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 7,
+        "y": 7,
+        "z": 7
+      },
+      "collision": false
+    },
+    {
+      "name": "Canyon wall outcrop 6",
+      "mesh": "assets/FertileSoil/modular_terrain/Cliff_Prop_Rock_2.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 400,
+        "y": 52,
+        "z": -528
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 7,
+        "y": 7,
+        "z": 7
+      },
+      "collision": false
+    },
+    {
+      "name": "Connected bedrock beneath terrace 1",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": 240,
+        "y": -90,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 560,
+        "y": 78,
+        "z": 96
+      },
+      "collision": false
+    },
+    {
+      "name": "Connected bedrock beneath terrace 2",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": 240,
+        "y": -90,
+        "z": -96
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 560,
+        "y": 90,
+        "z": 96
+      },
+      "collision": false
+    },
+    {
+      "name": "Connected bedrock beneath terrace 3",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": 240,
+        "y": -90,
+        "z": -192
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 560,
+        "y": 102,
+        "z": 96
+      },
+      "collision": false
+    },
+    {
+      "name": "Connected bedrock beneath terrace 4",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": 240,
+        "y": -90,
+        "z": -288
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 560,
+        "y": 114,
+        "z": 96
+      },
+      "collision": false
+    },
+    {
+      "name": "Connected bedrock beneath terrace 5",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": 240,
+        "y": -90,
+        "z": -384
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 560,
+        "y": 126,
+        "z": 96
+      },
+      "collision": false
+    },
+    {
+      "name": "Connected bedrock beneath terrace 6",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": 240,
+        "y": -90,
+        "z": -480
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 560,
+        "y": 138,
+        "z": 96
+      },
+      "collision": false
+    },
+    {
+      "name": "Flight Field continuous bedrock",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": 240,
+        "y": -90,
+        "z": -790
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 560,
+        "y": 149.9,
+        "z": 524
+      },
+      "collision": false
+    },
+    {
+      "name": "Flight Field overlook bedrock connector",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": 240,
+        "y": -90,
+        "z": -528
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 560,
+        "y": 149.9,
+        "z": 96
+      },
+      "collision": false
+    },
+    {
+      "name": "Box canyon valley floor bedrock",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": 240,
+        "y": -94,
+        "z": -400
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1200,
+        "y": 4,
+        "z": 1464
+      },
+      "collision": false
+    },
+    {
+      "name": "Box canyon valley floor far below the course",
+      "mesh": "assets/FertileSoil/modular_terrain/Hilly_Terrain_Grass_Floor.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 240,
+        "y": -90.10000000000001,
+        "z": -400
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1200,
+        "y": 1,
+        "z": 1464
+      },
+      "collision": false
+    },
+    {
+      "name": "Flight Field meadow beyond the overlook",
+      "mesh": "assets/FertileSoil/modular_terrain/Hilly_Terrain_Grass_Floor.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 240,
+        "y": 59.9,
+        "z": -826
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 560,
+        "y": 1,
+        "z": 452
+      },
+      "collision": false
+    },
+    {
+      "name": "Flight Field meadow beside stone overlook",
+      "mesh": "assets/FertileSoil/modular_terrain/Hilly_Terrain_Grass_Floor.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 160,
+        "y": 59.9,
+        "z": -564
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 400,
+        "y": 1,
+        "z": 72
+      },
+      "collision": false
+    },
+    {
+      "name": "West canyon closed ridge 1",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": -180,
+        "y": -90,
+        "z": -62
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 168,
+        "z": 220
+      },
+      "collision": false
+    },
+    {
+      "name": "West canyon inward rock face 1",
+      "mesh": "assets/FertileSoil/modular_terrain/Cliff_Terrain_Side_Base.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": -100,
+        "y": -90,
+        "z": -62
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 160,
+        "y": 168,
+        "z": 220
+      },
+      "collision": false
+    },
+    {
+      "name": "East canyon closed ridge 1",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": 660,
+        "y": -90,
+        "z": -62
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 168,
+        "z": 220
+      },
+      "collision": false
+    },
+    {
+      "name": "East canyon inward rock face 1",
+      "mesh": "assets/FertileSoil/modular_terrain/Cliff_Terrain_Side_Base.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 580,
+        "y": -90,
+        "z": -62
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.141592653589793,
+        "z": 0
+      },
+      "scale": {
+        "x": 160,
+        "y": 168,
+        "z": 220
+      },
+      "collision": false
+    },
+    {
+      "name": "West canyon closed ridge 2",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": -180,
+        "y": -90,
+        "z": -282
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 174,
+        "z": 220
+      },
+      "collision": false
+    },
+    {
+      "name": "West canyon inward rock face 2",
+      "mesh": "assets/FertileSoil/modular_terrain/Cliff_Terrain_Side_Base.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": -100,
+        "y": -90,
+        "z": -282
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 160,
+        "y": 174,
+        "z": 220
+      },
+      "collision": false
+    },
+    {
+      "name": "East canyon closed ridge 2",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": 660,
+        "y": -90,
+        "z": -282
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 174,
+        "z": 220
+      },
+      "collision": false
+    },
+    {
+      "name": "East canyon inward rock face 2",
+      "mesh": "assets/FertileSoil/modular_terrain/Cliff_Terrain_Side_Base.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 580,
+        "y": -90,
+        "z": -282
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.141592653589793,
+        "z": 0
+      },
+      "scale": {
+        "x": 160,
+        "y": 174,
+        "z": 220
+      },
+      "collision": false
+    },
+    {
+      "name": "West canyon closed ridge 3",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": -180,
+        "y": -90,
+        "z": -502
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 181,
+        "z": 220
+      },
+      "collision": false
+    },
+    {
+      "name": "West canyon inward rock face 3",
+      "mesh": "assets/FertileSoil/modular_terrain/Cliff_Terrain_Side_Base.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": -100,
+        "y": -90,
+        "z": -502
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 160,
+        "y": 181,
+        "z": 220
+      },
+      "collision": false
+    },
+    {
+      "name": "East canyon closed ridge 3",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": 660,
+        "y": -90,
+        "z": -502
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 181,
+        "z": 220
+      },
+      "collision": false
+    },
+    {
+      "name": "East canyon inward rock face 3",
+      "mesh": "assets/FertileSoil/modular_terrain/Cliff_Terrain_Side_Base.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 580,
+        "y": -90,
+        "z": -502
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.141592653589793,
+        "z": 0
+      },
+      "scale": {
+        "x": 160,
+        "y": 181,
+        "z": 220
+      },
+      "collision": false
+    },
+    {
+      "name": "West canyon closed ridge 4",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": -180,
+        "y": -90,
+        "z": -722
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 190,
+        "z": 220
+      },
+      "collision": false
+    },
+    {
+      "name": "West canyon inward rock face 4",
+      "mesh": "assets/FertileSoil/modular_terrain/Cliff_Terrain_Side_Base.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": -100,
+        "y": -90,
+        "z": -722
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 160,
+        "y": 190,
+        "z": 220
+      },
+      "collision": false
+    },
+    {
+      "name": "East canyon closed ridge 4",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": 660,
+        "y": -90,
+        "z": -722
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 190,
+        "z": 220
+      },
+      "collision": false
+    },
+    {
+      "name": "East canyon inward rock face 4",
+      "mesh": "assets/FertileSoil/modular_terrain/Cliff_Terrain_Side_Base.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 580,
+        "y": -90,
+        "z": -722
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.141592653589793,
+        "z": 0
+      },
+      "scale": {
+        "x": 160,
+        "y": 190,
+        "z": 220
+      },
+      "collision": false
+    },
+    {
+      "name": "West canyon closed ridge 5",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": -180,
+        "y": -90,
+        "z": -942
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 202,
+        "z": 220
+      },
+      "collision": false
+    },
+    {
+      "name": "West canyon inward rock face 5",
+      "mesh": "assets/FertileSoil/modular_terrain/Cliff_Terrain_Side_Base.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": -100,
+        "y": -90,
+        "z": -942
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 160,
+        "y": 202,
+        "z": 220
+      },
+      "collision": false
+    },
+    {
+      "name": "East canyon closed ridge 5",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": 660,
+        "y": -90,
+        "z": -942
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 80,
+        "y": 202,
+        "z": 220
+      },
+      "collision": false
+    },
+    {
+      "name": "East canyon inward rock face 5",
+      "mesh": "assets/FertileSoil/modular_terrain/Cliff_Terrain_Side_Base.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 580,
+        "y": -90,
+        "z": -942
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.141592653589793,
+        "z": 0
+      },
+      "scale": {
+        "x": 160,
+        "y": 202,
+        "z": 220
+      },
+      "collision": false
+    },
+    {
+      "name": "Flight Field closed far canyon rim",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": 240,
+        "y": -90,
+        "z": -1092
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 920,
+        "y": 198,
+        "z": 80
+      },
+      "collision": false
+    },
+    {
+      "name": "Flight Field inward far canyon rock face",
+      "mesh": "assets/FertileSoil/modular_terrain/Cliff_Terrain_Side_Base.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 240,
+        "y": -90,
+        "z": -1012
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.5707963267948966,
+        "z": 0
+      },
+      "scale": {
+        "x": 160,
+        "y": 198,
+        "z": 920
+      },
+      "collision": false
+    },
+    {
+      "name": "Rotating-timber practice motif timber support",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Post_Large.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": 116.5,
+        "y": 3.0280959,
+        "z": -2.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 5,
+        "y": 9,
+        "z": 5
+      },
+      "collision": false
+    },
+    {
+      "name": "Rotating-timber practice motif timber support",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Post_Large.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": 128.5,
+        "y": 3.0280959,
+        "z": -2.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 5,
+        "y": 9,
+        "z": 5
+      },
+      "collision": false
+    },
+    {
+      "name": "Rotating-timber practice motif overhead timber",
+      "mesh": "assets/FertileSoil/modular_terrain/Hilly_Prop_Bridge_Log_Middle.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 120,
+        "y": 8.15775573,
+        "z": -0.000009809999999998986
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 14,
+        "y": 3,
+        "z": 3
+      },
+      "collision": false
+    },
+    {
+      "name": "Pillar slalom lane edge",
+      "mesh": "assets/FertileSoil/dungeon_collection/Floor_Square.obj",
+      "material": "assets/basgiath-gauntlet/lane.mtl",
+      "position": {
+        "x": 252,
+        "y": 0.045,
+        "z": -6.6
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 140,
+        "y": 1,
+        "z": 0.48
+      },
+      "collision": false
+    },
+    {
+      "name": "Pillar slalom lane edge",
+      "mesh": "assets/FertileSoil/dungeon_collection/Floor_Square.obj",
+      "material": "assets/basgiath-gauntlet/lane.mtl",
+      "position": {
+        "x": 252,
+        "y": 0.045,
+        "z": 6.6
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 140,
+        "y": 1,
+        "z": 0.48
+      },
+      "collision": false
+    },
+    {
+      "name": "Pillar slalom obstacle",
+      "mesh": "assets/FertileSoil/modular_terrain/Hilly_Prop_Ruins_Pillar_2.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 208,
+        "y": -1.05,
+        "z": 1.15
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 5.5,
+        "y": 7,
+        "z": 5.5
+      }
+    },
+    {
+      "name": "Pillar slalom pass marker",
+      "mesh": "assets/FertileSoil/dungeon_collection/Floor_Square.obj",
+      "material": "assets/basgiath-gauntlet/chevron.mtl",
+      "position": {
+        "x": 208,
+        "y": 0.045,
+        "z": -3.85
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.5707963267948966,
+        "z": 0
+      },
+      "scale": {
+        "x": 3.5,
+        "y": 1,
+        "z": 3.5
+      },
+      "collision": false
+    },
+    {
+      "name": "Pillar slalom obstacle",
+      "mesh": "assets/FertileSoil/modular_terrain/Hilly_Prop_Ruins_Pillar_3.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 252,
+        "y": -1.2,
+        "z": -1.15
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 5.5,
+        "y": 8,
+        "z": 5.5
+      }
+    },
+    {
+      "name": "Pillar slalom pass marker",
+      "mesh": "assets/FertileSoil/dungeon_collection/Floor_Square.obj",
+      "material": "assets/basgiath-gauntlet/chevron.mtl",
+      "position": {
+        "x": 252,
+        "y": 0.045,
+        "z": 3.85
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.5707963267948966,
+        "z": 0
+      },
+      "scale": {
+        "x": 3.5,
+        "y": 1,
+        "z": 3.5
+      },
+      "collision": false
+    },
+    {
+      "name": "Pillar slalom obstacle",
+      "mesh": "assets/FertileSoil/modular_terrain/Hilly_Prop_Ruins_Pillar_2.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 296,
+        "y": -1.3499999999999999,
+        "z": 1.15
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 5.5,
+        "y": 9,
+        "z": 5.5
+      }
+    },
+    {
+      "name": "Pillar slalom pass marker",
+      "mesh": "assets/FertileSoil/dungeon_collection/Floor_Square.obj",
+      "material": "assets/basgiath-gauntlet/chevron.mtl",
+      "position": {
+        "x": 296,
+        "y": 0.045,
+        "z": -3.85
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.5707963267948966,
+        "z": 0
+      },
+      "scale": {
+        "x": 3.5,
+        "y": 1,
+        "z": 3.5
+      },
+      "collision": false
+    },
+    {
+      "name": "Static practice waterwheel",
+      "mesh": "assets/FertileSoil/modular_village/Waterwheel_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": 328.35,
+        "y": 19,
+        "z": -95.999999835
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1.4,
+        "y": 3,
+        "z": 3
+      },
+      "collision": false
+    },
+    {
+      "name": "Waterwheel timber bearing",
+      "mesh": "assets/FertileSoil/modular_village/Waterwheel_Flume_Support_Pillar.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": 326.85,
+        "y": 12,
+        "z": -96
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 3,
+        "y": 7.1,
+        "z": 3
+      },
+      "collision": false
+    },
+    {
+      "name": "Waterwheel timber bearing",
+      "mesh": "assets/FertileSoil/modular_village/Waterwheel_Flume_Support_Pillar.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": 329.15,
+        "y": 12,
+        "z": -96
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 3,
+        "y": 7.1,
+        "z": 3
+      },
+      "collision": false
+    },
+    {
+      "name": "Practice waterwheel axle",
+      "mesh": "assets/FertileSoil/modular_terrain/Hilly_Prop_Bridge_Log_Middle.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 328,
+        "y": 18.606952674,
+        "z": -96.000001635
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 2.75,
+        "y": 1.4,
+        "z": 0.5
+      },
+      "collision": false
+    },
+    {
+      "name": "Suspended stone spheres practice motif timber support",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Post_Large.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": 140.5,
+        "y": 29.3832816,
+        "z": -194.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 5,
+        "y": 16,
+        "z": 5
+      },
+      "collision": false
+    },
+    {
+      "name": "Suspended stone spheres practice motif timber support",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Post_Large.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": 168.5,
+        "y": 29.3832816,
+        "z": -194.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 5,
+        "y": 16,
+        "z": 5
+      },
+      "collision": false
+    },
+    {
+      "name": "Suspended stone spheres practice motif overhead timber",
+      "mesh": "assets/FertileSoil/modular_terrain/Hilly_Prop_Bridge_Log_Middle.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 152,
+        "y": 39.15775573,
+        "z": -192.00000981
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 30,
+        "y": 3,
+        "z": 3
+      },
+      "collision": false
+    },
+    {
+      "name": "Suspended rounded cliff boulder",
+      "mesh": "assets/FertileSoil/modular_terrain/Hilly_Prop_Rock_4.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 142,
+        "y": 29.35147188,
+        "z": -192
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 4,
+        "y": 4,
+        "z": 4
+      },
+      "collision": false
+    },
+    {
+      "name": "Static timber boulder hanger",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Post_Small.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": 143,
+        "y": 33.621069475,
+        "z": -193
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 2,
+        "y": 5,
+        "z": 2
+      },
+      "collision": false
+    },
+    {
+      "name": "Suspended rounded cliff boulder",
+      "mesh": "assets/FertileSoil/modular_terrain/Hilly_Prop_Rock_4.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 152,
+        "y": 30.35147188,
+        "z": -192
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 4,
+        "y": 4,
+        "z": 4
+      },
+      "collision": false
+    },
+    {
+      "name": "Static timber boulder hanger",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Post_Small.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": 153,
+        "y": 33.621069475,
+        "z": -193
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 2,
+        "y": 5,
+        "z": 2
+      },
+      "collision": false
+    },
+    {
+      "name": "Suspended rounded cliff boulder",
+      "mesh": "assets/FertileSoil/modular_terrain/Hilly_Prop_Rock_4.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 162,
+        "y": 29.35147188,
+        "z": -192
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 4,
+        "y": 4,
+        "z": 4
+      },
+      "collision": false
+    },
+    {
+      "name": "Static timber boulder hanger",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Post_Small.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": 163,
+        "y": 33.621069475,
+        "z": -193
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 2,
+        "y": 5,
+        "z": 2
+      },
+      "collision": false
+    },
+    {
+      "name": "Hanging-rod practice motif timber support",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Post_Large.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": 306.5,
+        "y": 29.0468265,
+        "z": -194.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 5,
+        "y": 15,
+        "z": 5
+      },
+      "collision": false
+    },
+    {
+      "name": "Hanging-rod practice motif timber support",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Post_Large.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": 322.5,
+        "y": 29.0468265,
+        "z": -194.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 5,
+        "y": 15,
+        "z": 5
+      },
+      "collision": false
+    },
+    {
+      "name": "Hanging-rod practice motif overhead timber",
+      "mesh": "assets/FertileSoil/modular_terrain/Hilly_Prop_Bridge_Log_Middle.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 312,
+        "y": 38.15775573,
+        "z": -192.00000981
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 18,
+        "y": 3,
+        "z": 3
+      },
+      "collision": false
+    },
+    {
+      "name": "Fixed hanging timber rod",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Post_Large.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": 307.5,
+        "y": 31.5280959,
+        "z": -193.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 3,
+        "y": 9,
+        "z": 3
+      },
+      "collision": false
+    },
+    {
+      "name": "Fixed hanging timber rod",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Post_Large.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": 313.5,
+        "y": 30.5280959,
+        "z": -193.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 3,
+        "y": 9,
+        "z": 3
+      },
+      "collision": false
+    },
+    {
+      "name": "Fixed hanging timber rod",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Post_Large.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": 319.5,
+        "y": 29.5280959,
+        "z": -193.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 3,
+        "y": 9,
+        "z": 3
+      },
+      "collision": false
+    },
+    {
+      "name": "Shaking-pillar static practice motif",
+      "mesh": "assets/FertileSoil/modular_terrain/Hilly_Prop_Ruins_Pillar_3.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 368,
+        "y": 34.5,
+        "z": -288
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": -0.08
+      },
+      "scale": {
+        "x": 6,
+        "y": 10,
+        "z": 6
+      },
+      "collision": false
+    },
+    {
+      "name": "Shaking-pillar static practice motif",
+      "mesh": "assets/FertileSoil/modular_terrain/Hilly_Prop_Ruins_Pillar_4.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 328,
+        "y": 34.35,
+        "z": -288
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.16,
+        "z": 0.08
+      },
+      "scale": {
+        "x": 6,
+        "y": 11,
+        "z": 6
+      },
+      "collision": false
+    },
+    {
+      "name": "Shaking-pillar static practice motif",
+      "mesh": "assets/FertileSoil/modular_terrain/Hilly_Prop_Ruins_Pillar_5.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 288,
+        "y": 35.83984764,
+        "z": -288
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.32,
+        "z": -0.08
+      },
+      "scale": {
+        "x": 6,
+        "y": 12,
+        "z": 6
+      },
+      "collision": false
+    },
+    {
+      "name": "Crushing-log practice motif timber support",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Post_Large.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": 210.5,
+        "y": 39.364551,
+        "z": -290.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 5,
+        "y": 10,
+        "z": 5
+      },
+      "collision": false
+    },
+    {
+      "name": "Crushing-log practice motif timber support",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Post_Large.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": 226.5,
+        "y": 39.364551,
+        "z": -290.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 5,
+        "y": 10,
+        "z": 5
+      },
+      "collision": false
+    },
+    {
+      "name": "Crushing-log practice motif overhead timber",
+      "mesh": "assets/FertileSoil/modular_terrain/Hilly_Prop_Bridge_Log_Middle.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 216,
+        "y": 45.15775573,
+        "z": -288.00000981
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 18,
+        "y": 3,
+        "z": 3
+      },
+      "collision": false
+    },
+    {
+      "name": "Static crossing timber log",
+      "mesh": "assets/FertileSoil/modular_terrain/Hilly_Prop_Bridge_Log_Middle.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 216,
+        "y": 41.87700764,
+        "z": -288.00001308000003
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 18,
+        "y": 4,
+        "z": 4
+      },
+      "collision": false
+    },
+    {
+      "name": "Chimney-climb stone step",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": 152,
+        "y": 36,
+        "z": -288
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 16,
+        "y": 2.5,
+        "z": 16
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Chimney-climb stone step",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": 138,
+        "y": 38.5,
+        "z": -288
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 16,
+        "y": 2.5,
+        "z": 16
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Chimney-climb stone step",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": 124,
+        "y": 41,
+        "z": -288
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 16,
+        "y": 2.5,
+        "z": 16
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Chimney-climb stone step",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": 110,
+        "y": 43.5,
+        "z": -288
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 16,
+        "y": 2.5,
+        "z": 16
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Chimney-climb stone step",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_block_normal.mtl",
+      "position": {
+        "x": 96,
+        "y": 46,
+        "z": -288
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 16,
+        "y": 2.5,
+        "z": 16
+      },
+      "footstepSurface": "stone"
+    },
+    {
+      "name": "Chimney-climb stone crown",
+      "mesh": "assets/FertileSoil/modular_terrain/Hilly_Prop_Ruins_Pillar_5.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 88,
+        "y": 46.91992382,
+        "z": -238
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 7,
+        "y": 6,
+        "z": 7
+      },
+      "collision": false
+    },
+    {
+      "name": "Near-vertical final ramp motif; gentle outer bypass remains open",
+      "mesh": "assets/FertileSoil/dungeon_collection_2/struct_large_straight_ramp.obj",
+      "material": "assets/FertileSoil/dungeon_collection_2/struct_large_straight_ramp.mtl",
+      "position": {
+        "x": 220,
+        "y": 47.37,
+        "z": -384
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 1.25
+      },
+      "scale": {
+        "x": 16,
+        "y": 2,
+        "z": 8
+      },
+      "collision": false
+    },
+    {
+      "name": "Flight Field finish arch timber support",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Post_Large.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": 466.5,
+        "y": 65.3832816,
+        "z": -550.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 5,
+        "y": 16,
+        "z": 5
+      },
+      "collision": false
+    },
+    {
+      "name": "Flight Field finish arch timber support",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Post_Large.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": 482.5,
+        "y": 65.3832816,
+        "z": -550.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 5,
+        "y": 16,
+        "z": 5
+      },
+      "collision": false
+    },
+    {
+      "name": "Flight Field finish arch overhead timber",
+      "mesh": "assets/FertileSoil/modular_terrain/Hilly_Prop_Bridge_Log_Middle.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 472,
+        "y": 75.15775573,
+        "z": -548.0000098099999
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 18,
+        "y": 3,
+        "z": 3
+      },
+      "collision": false
+    },
+    {
+      "name": "Flight Field overlook guardrail",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Railing_Straight.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": 371.6,
+        "y": 61.07229124,
+        "z": -602
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 15.2,
+        "y": 8,
+        "z": 12
+      }
+    },
+    {
+      "name": "Flight Field overlook guardrail",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Railing_Straight.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": 386.8,
+        "y": 61.07229124,
+        "z": -602
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 15.2,
+        "y": 8,
+        "z": 12
+      }
+    },
+    {
+      "name": "Flight Field overlook guardrail",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Railing_Straight.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": 402,
+        "y": 61.07229124,
+        "z": -602
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 15.2,
+        "y": 8,
+        "z": 12
+      }
+    },
+    {
+      "name": "Flight Field overlook guardrail",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Railing_Straight.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": 417.2,
+        "y": 61.07229124,
+        "z": -602
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 15.2,
+        "y": 8,
+        "z": 12
+      }
+    },
+    {
+      "name": "Flight Field overlook guardrail",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Railing_Straight.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": 432.4,
+        "y": 61.07229124,
+        "z": -602
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 15.2,
+        "y": 8,
+        "z": 12
+      }
+    },
+    {
+      "name": "Flight Field overlook guardrail",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Railing_Straight.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": 447.6,
+        "y": 61.07229124,
+        "z": -602
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 15.2,
+        "y": 8,
+        "z": 12
+      }
+    },
+    {
+      "name": "Flight Field overlook guardrail",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Railing_Straight.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": 462.8,
+        "y": 61.07229124,
+        "z": -602
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 15.2,
+        "y": 8,
+        "z": 12
+      }
+    },
+    {
+      "name": "Flight Field overlook guardrail",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Railing_Straight.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": 478,
+        "y": 61.07229124,
+        "z": -602
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 15.2,
+        "y": 8,
+        "z": 12
+      }
+    },
+    {
+      "name": "Flight Field overlook guardrail",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Railing_Straight.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": 493.2,
+        "y": 61.07229124,
+        "z": -602
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 15.2,
+        "y": 8,
+        "z": 12
+      }
+    },
+    {
+      "name": "Flight Field overlook guardrail",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Railing_Straight.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": 508.4,
+        "y": 61.07229124,
+        "z": -602
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 15.2,
+        "y": 8,
+        "z": 12
+      }
+    },
+    {
+      "name": "Flight Field overlook guardrail",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Railing_Straight.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": 358,
+        "y": 61.07229124,
+        "z": -588
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.5707963267948966,
+        "z": 0
+      },
+      "scale": {
+        "x": 16,
+        "y": 8,
+        "z": 12
+      }
+    },
+    {
+      "name": "Flight Field overlook guardrail",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Railing_Straight.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": 358,
+        "y": 61.07229124,
+        "z": -572
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.5707963267948966,
+        "z": 0
+      },
+      "scale": {
+        "x": 16,
+        "y": 8,
+        "z": 12
+      }
+    },
+    {
+      "name": "Flight Field overlook guardrail",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Railing_Straight.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": 358,
+        "y": 61.07229124,
+        "z": -556
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.5707963267948966,
+        "z": 0
+      },
+      "scale": {
+        "x": 16,
+        "y": 8,
+        "z": 12
+      }
+    },
+    {
+      "name": "Flight Field overlook guardrail",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Railing_Straight.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": 358,
+        "y": 61.07229124,
+        "z": -540
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.5707963267948966,
+        "z": 0
+      },
+      "scale": {
+        "x": 16,
+        "y": 8,
+        "z": 12
+      }
+    },
+    {
+      "name": "Flight Field overlook guardrail",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Railing_Straight.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": 510,
+        "y": 61.07229124,
+        "z": -588
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.5707963267948966,
+        "z": 0
+      },
+      "scale": {
+        "x": 16,
+        "y": 8,
+        "z": 12
+      }
+    },
+    {
+      "name": "Flight Field overlook guardrail",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Railing_Straight.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": 510,
+        "y": 61.07229124,
+        "z": -572
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.5707963267948966,
+        "z": 0
+      },
+      "scale": {
+        "x": 16,
+        "y": 8,
+        "z": 12
+      }
+    },
+    {
+      "name": "Flight Field overlook guardrail",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Railing_Straight.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": 510,
+        "y": 61.07229124,
+        "z": -556
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.5707963267948966,
+        "z": 0
+      },
+      "scale": {
+        "x": 16,
+        "y": 8,
+        "z": 12
+      }
+    },
+    {
+      "name": "Flight Field overlook guardrail",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Railing_Straight.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": 510,
+        "y": 61.07229124,
+        "z": -540
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.5707963267948966,
+        "z": 0
+      },
+      "scale": {
+        "x": 16,
+        "y": 8,
+        "z": 12
+      }
+    },
+    {
+      "name": "Riders course kit hut plank floor",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Floor_Straight_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": 56,
+        "y": 0.1,
+        "z": -28
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 12,
+        "y": 1,
+        "z": 10
+      },
+      "footstepSurface": "wood"
+    },
+    {
+      "name": "Riders course kit hut low timber roof",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Floor_Straight_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": 56,
+        "y": 12.1,
+        "z": -28
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 14,
+        "y": 1,
+        "z": 12
+      },
+      "collision": false
+    },
+    {
+      "name": "Riders course kit hut canvas back wall",
+      "mesh": "assets/FertileSoil/modular_village/Stone_Wall_1.obj",
+      "material": "assets/basgiath-gauntlet/hut-canvas.mtl",
+      "position": {
+        "x": 56,
+        "y": 0,
+        "z": -33.521875
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.5707963267948966,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 12,
+        "z": 12
+      },
+      "collision": true
+    },
+    {
+      "name": "Riders course kit hut canvas west wall",
+      "mesh": "assets/FertileSoil/modular_village/Stone_Wall_1.obj",
+      "material": "assets/basgiath-gauntlet/hut-canvas.mtl",
+      "position": {
+        "x": 50.521875,
+        "y": 0,
+        "z": -28
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 12,
+        "z": 10
+      },
+      "collision": true
+    },
+    {
+      "name": "Riders course kit hut canvas east wall",
+      "mesh": "assets/FertileSoil/modular_village/Stone_Wall_1.obj",
+      "material": "assets/basgiath-gauntlet/hut-canvas.mtl",
+      "position": {
+        "x": 62.521875,
+        "y": 0,
+        "z": -28
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 12,
+        "z": 10
+      },
+      "collision": true
+    },
+    {
+      "name": "Riders course kit hut canvas front left wing",
+      "mesh": "assets/FertileSoil/modular_village/Stone_Wall_1.obj",
+      "material": "assets/basgiath-gauntlet/hut-canvas.mtl",
+      "position": {
+        "x": 51.5,
+        "y": 0,
+        "z": -23.521875
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.5707963267948966,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 12,
+        "z": 3
+      },
+      "collision": true
+    },
+    {
+      "name": "Riders course kit hut canvas front right wing",
+      "mesh": "assets/FertileSoil/modular_village/Stone_Wall_1.obj",
+      "material": "assets/basgiath-gauntlet/hut-canvas.mtl",
+      "position": {
+        "x": 60.5,
+        "y": 0,
+        "z": -23.521875
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.5707963267948966,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 12,
+        "z": 3
+      },
+      "collision": true
+    },
+    {
+      "name": "Riders course kit hut timber corner post",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Post_Large.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": 52,
+        "y": 4.037461199999999,
+        "z": -34
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 3,
+        "y": 12,
+        "z": 3
+      },
+      "collision": false
+    },
+    {
+      "name": "Riders course kit hut timber corner post",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Post_Large.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": 52,
+        "y": 4.037461199999999,
+        "z": -25
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 3,
+        "y": 12,
+        "z": 3
+      },
+      "collision": false
+    },
+    {
+      "name": "Riders course kit hut timber corner post",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Post_Large.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": 63,
+        "y": 4.037461199999999,
+        "z": -34
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 3,
+        "y": 12,
+        "z": 3
+      },
+      "collision": false
+    },
+    {
+      "name": "Riders course kit hut timber corner post",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Post_Large.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": 63,
+        "y": 4.037461199999999,
+        "z": -25
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 3,
+        "y": 12,
+        "z": 3
+      },
+      "collision": false
+    },
+    {
+      "name": "Riders course kit hut heavy roof beam",
+      "mesh": "assets/FertileSoil/modular_terrain/Hilly_Prop_Bridge_Log_Middle.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 56,
+        "y": 8.23102292,
+        "z": -32.50000981
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 12,
+        "y": 12,
+        "z": 3
+      },
+      "collision": false
+    },
+    {
+      "name": "Riders course kit hut heavy roof beam",
+      "mesh": "assets/FertileSoil/modular_terrain/Hilly_Prop_Bridge_Log_Middle.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 56,
+        "y": 8.23102292,
+        "z": -23.50000981
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 12,
+        "y": 12,
+        "z": 3
+      },
+      "collision": false
+    },
+    {
+      "name": "Riders course kit hut heavy roof beam",
+      "mesh": "assets/FertileSoil/modular_terrain/Hilly_Prop_Bridge_Log_Middle.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 50.49999019,
+        "y": 8.23102292,
+        "z": -28
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.5707963267948966,
+        "z": 0
+      },
+      "scale": {
+        "x": 12,
+        "y": 12,
+        "z": 3
+      },
+      "collision": false
+    },
+    {
+      "name": "Riders course kit hut heavy roof beam",
+      "mesh": "assets/FertileSoil/modular_terrain/Hilly_Prop_Bridge_Log_Middle.obj",
+      "material": "assets/FertileSoil/modular_terrain/Materials_Modular_Terrain.mtl",
+      "position": {
+        "x": 61.49999019,
+        "y": 8.23102292,
+        "z": -28
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.5707963267948966,
+        "z": 0
+      },
+      "scale": {
+        "x": 12,
+        "y": 12,
+        "z": 3
+      },
+      "collision": false
+    },
+    {
+      "name": "Riders course kit hut interactive timber door",
+      "mesh": "assets/FertileSoil/modular_village/Wall_Prop_Door_Simple.obj",
+      "material": "assets/basgiath-gauntlet/weathered-oak.mtl",
+      "position": {
+        "x": 56.15,
+        "y": 0,
+        "z": -26.11160256
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.5707963267948966,
+        "z": 0
+      },
+      "scale": {
+        "x": 8,
+        "y": 8,
+        "z": 8
+      },
+      "collision": true,
+      "door": {
+        "interactable": true,
+        "initiallyOpen": false,
+        "openAngle": 1.5707963267948966,
+        "sound": "door",
+        "hinge": {
+          "x": 0.35,
+          "y": 0,
+          "z": 0.35
+        }
+      }
+    },
+    {
+      "name": "Riders course kit hut painted kit-check sign",
+      "mesh": "assets/FertileSoil/modular_village/Wall_Prop_Sign_1.obj",
+      "material": "assets/basgiath-gauntlet/kit-sign.mtl",
+      "position": {
+        "x": 56,
+        "y": 12.306511388,
+        "z": -23.652514976
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.5707963267948966,
+        "z": 0
+      },
+      "scale": {
+        "x": 2.4,
+        "y": 2.4,
+        "z": 2.4
+      },
+      "collision": false
+    },
+    {
+      "name": "Muster pennant timber staff",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Post_Small.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": 53,
+        "y": 13.84528337,
+        "z": -26
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "collision": false
+    },
+    {
+      "name": "Muster pennant",
+      "mesh": "assets/FertileSoil/modular_temple/Prop_Flag_2.obj",
+      "material": "assets/basgiath-gauntlet/rider-sash.mtl",
+      "position": {
+        "x": 50,
+        "y": 12.5,
+        "z": -25.39
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "collision": false
+    },
+    {
+      "name": "Muster pennant timber staff",
+      "mesh": "assets/FertileSoil/modular_village/Wood_Post_Small.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": 65,
+        "y": 13.84528337,
+        "z": -26
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "collision": false
+    },
+    {
+      "name": "Muster pennant",
+      "mesh": "assets/FertileSoil/modular_temple/Prop_Flag_2.obj",
+      "material": "assets/basgiath-gauntlet/rider-sash.mtl",
+      "position": {
+        "x": 62,
+        "y": 12.5,
+        "z": -25.39
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "collision": false
+    },
+    {
+      "name": "Riders course kit supply crate",
+      "mesh": "assets/FertileSoil/modular_village/Prop_Crate_1.obj",
+      "material": "assets/FertileSoil/modular_village/Materials_Modular_Village.mtl",
+      "position": {
+        "x": 64,
+        "y": 0,
+        "z": -28
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 2.5,
+        "y": 2.5,
+        "z": 2.5
+      }
+    },
+    {
+      "name": "Kit hut waiting-line stripe",
+      "mesh": "assets/FertileSoil/dungeon_collection/Floor_Square.obj",
+      "material": "assets/basgiath-gauntlet/lane.mtl",
+      "position": {
+        "x": 56,
+        "y": 0.045,
+        "z": -19.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 8,
+        "y": 1,
+        "z": 0.65
+      },
+      "collision": false
+    },
+    {
+      "name": "Terrace route chevron",
+      "mesh": "assets/FertileSoil/dungeon_collection/Floor_Square.obj",
+      "material": "assets/basgiath-gauntlet/chevron.mtl",
+      "position": {
+        "x": 116,
+        "y": 0.045,
+        "z": 34
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.5707963267948966,
+        "z": 0
+      },
+      "scale": {
+        "x": 6,
+        "y": 1,
+        "z": 6
+      },
+      "collision": false
+    },
+    {
+      "name": "Terrace route chevron",
+      "mesh": "assets/FertileSoil/dungeon_collection/Floor_Square.obj",
+      "material": "assets/basgiath-gauntlet/chevron.mtl",
+      "position": {
+        "x": 240,
+        "y": 0.045,
+        "z": 34
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.5707963267948966,
+        "z": 0
+      },
+      "scale": {
+        "x": 6,
+        "y": 1,
+        "z": 6
+      },
+      "collision": false
+    },
+    {
+      "name": "Terrace route chevron",
+      "mesh": "assets/FertileSoil/dungeon_collection/Floor_Square.obj",
+      "material": "assets/basgiath-gauntlet/chevron.mtl",
+      "position": {
+        "x": 360,
+        "y": 0.045,
+        "z": 34
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.5707963267948966,
+        "z": 0
+      },
+      "scale": {
+        "x": 6,
+        "y": 1,
+        "z": 6
+      },
+      "collision": false
+    },
+    {
+      "name": "Switchback turn chevron",
+      "mesh": "assets/FertileSoil/dungeon_collection/Floor_Square.obj",
+      "material": "assets/basgiath-gauntlet/chevron.mtl",
+      "position": {
+        "x": 472,
+        "y": 0.045,
+        "z": 20
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 6,
+        "y": 1,
+        "z": 6
+      },
+      "collision": false
+    },
+    {
+      "name": "Terrace route chevron",
+      "mesh": "assets/FertileSoil/dungeon_collection/Floor_Square.obj",
+      "material": "assets/basgiath-gauntlet/chevron.mtl",
+      "position": {
+        "x": 116,
+        "y": 12.045,
+        "z": -62
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.5707963267948966,
+        "z": 0
+      },
+      "scale": {
+        "x": 6,
+        "y": 1,
+        "z": 6
+      },
+      "collision": false
+    },
+    {
+      "name": "Terrace route chevron",
+      "mesh": "assets/FertileSoil/dungeon_collection/Floor_Square.obj",
+      "material": "assets/basgiath-gauntlet/chevron.mtl",
+      "position": {
+        "x": 240,
+        "y": 12.045,
+        "z": -62
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.5707963267948966,
+        "z": 0
+      },
+      "scale": {
+        "x": 6,
+        "y": 1,
+        "z": 6
+      },
+      "collision": false
+    },
+    {
+      "name": "Terrace route chevron",
+      "mesh": "assets/FertileSoil/dungeon_collection/Floor_Square.obj",
+      "material": "assets/basgiath-gauntlet/chevron.mtl",
+      "position": {
+        "x": 360,
+        "y": 12.045,
+        "z": -62
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.5707963267948966,
+        "z": 0
+      },
+      "scale": {
+        "x": 6,
+        "y": 1,
+        "z": 6
+      },
+      "collision": false
+    },
+    {
+      "name": "Switchback turn chevron",
+      "mesh": "assets/FertileSoil/dungeon_collection/Floor_Square.obj",
+      "material": "assets/basgiath-gauntlet/chevron.mtl",
+      "position": {
+        "x": 4,
+        "y": 12.045,
+        "z": -76
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 6,
+        "y": 1,
+        "z": 6
+      },
+      "collision": false
+    },
+    {
+      "name": "Terrace route chevron",
+      "mesh": "assets/FertileSoil/dungeon_collection/Floor_Square.obj",
+      "material": "assets/basgiath-gauntlet/chevron.mtl",
+      "position": {
+        "x": 116,
+        "y": 24.045,
+        "z": -158
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.5707963267948966,
+        "z": 0
+      },
+      "scale": {
+        "x": 6,
+        "y": 1,
+        "z": 6
+      },
+      "collision": false
+    },
+    {
+      "name": "Terrace route chevron",
+      "mesh": "assets/FertileSoil/dungeon_collection/Floor_Square.obj",
+      "material": "assets/basgiath-gauntlet/chevron.mtl",
+      "position": {
+        "x": 240,
+        "y": 24.045,
+        "z": -158
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.5707963267948966,
+        "z": 0
+      },
+      "scale": {
+        "x": 6,
+        "y": 1,
+        "z": 6
+      },
+      "collision": false
+    },
+    {
+      "name": "Terrace route chevron",
+      "mesh": "assets/FertileSoil/dungeon_collection/Floor_Square.obj",
+      "material": "assets/basgiath-gauntlet/chevron.mtl",
+      "position": {
+        "x": 360,
+        "y": 24.045,
+        "z": -158
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.5707963267948966,
+        "z": 0
+      },
+      "scale": {
+        "x": 6,
+        "y": 1,
+        "z": 6
+      },
+      "collision": false
+    },
+    {
+      "name": "Switchback turn chevron",
+      "mesh": "assets/FertileSoil/dungeon_collection/Floor_Square.obj",
+      "material": "assets/basgiath-gauntlet/chevron.mtl",
+      "position": {
+        "x": 472,
+        "y": 24.045,
+        "z": -172
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 6,
+        "y": 1,
+        "z": 6
+      },
+      "collision": false
+    },
+    {
+      "name": "Terrace route chevron",
+      "mesh": "assets/FertileSoil/dungeon_collection/Floor_Square.obj",
+      "material": "assets/basgiath-gauntlet/chevron.mtl",
+      "position": {
+        "x": 116,
+        "y": 36.045,
+        "z": -254
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.5707963267948966,
+        "z": 0
+      },
+      "scale": {
+        "x": 6,
+        "y": 1,
+        "z": 6
+      },
+      "collision": false
+    },
+    {
+      "name": "Terrace route chevron",
+      "mesh": "assets/FertileSoil/dungeon_collection/Floor_Square.obj",
+      "material": "assets/basgiath-gauntlet/chevron.mtl",
+      "position": {
+        "x": 240,
+        "y": 36.045,
+        "z": -254
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.5707963267948966,
+        "z": 0
+      },
+      "scale": {
+        "x": 6,
+        "y": 1,
+        "z": 6
+      },
+      "collision": false
+    },
+    {
+      "name": "Terrace route chevron",
+      "mesh": "assets/FertileSoil/dungeon_collection/Floor_Square.obj",
+      "material": "assets/basgiath-gauntlet/chevron.mtl",
+      "position": {
+        "x": 360,
+        "y": 36.045,
+        "z": -254
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.5707963267948966,
+        "z": 0
+      },
+      "scale": {
+        "x": 6,
+        "y": 1,
+        "z": 6
+      },
+      "collision": false
+    },
+    {
+      "name": "Switchback turn chevron",
+      "mesh": "assets/FertileSoil/dungeon_collection/Floor_Square.obj",
+      "material": "assets/basgiath-gauntlet/chevron.mtl",
+      "position": {
+        "x": 4,
+        "y": 36.045,
+        "z": -268
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 6,
+        "y": 1,
+        "z": 6
+      },
+      "collision": false
+    },
+    {
+      "name": "Terrace route chevron",
+      "mesh": "assets/FertileSoil/dungeon_collection/Floor_Square.obj",
+      "material": "assets/basgiath-gauntlet/chevron.mtl",
+      "position": {
+        "x": 116,
+        "y": 48.045,
+        "z": -350
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.5707963267948966,
+        "z": 0
+      },
+      "scale": {
+        "x": 6,
+        "y": 1,
+        "z": 6
+      },
+      "collision": false
+    },
+    {
+      "name": "Terrace route chevron",
+      "mesh": "assets/FertileSoil/dungeon_collection/Floor_Square.obj",
+      "material": "assets/basgiath-gauntlet/chevron.mtl",
+      "position": {
+        "x": 240,
+        "y": 48.045,
+        "z": -350
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.5707963267948966,
+        "z": 0
+      },
+      "scale": {
+        "x": 6,
+        "y": 1,
+        "z": 6
+      },
+      "collision": false
+    },
+    {
+      "name": "Terrace route chevron",
+      "mesh": "assets/FertileSoil/dungeon_collection/Floor_Square.obj",
+      "material": "assets/basgiath-gauntlet/chevron.mtl",
+      "position": {
+        "x": 360,
+        "y": 48.045,
+        "z": -350
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.5707963267948966,
+        "z": 0
+      },
+      "scale": {
+        "x": 6,
+        "y": 1,
+        "z": 6
+      },
+      "collision": false
+    },
+    {
+      "name": "Switchback turn chevron",
+      "mesh": "assets/FertileSoil/dungeon_collection/Floor_Square.obj",
+      "material": "assets/basgiath-gauntlet/chevron.mtl",
+      "position": {
+        "x": 472,
+        "y": 48.045,
+        "z": -364
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 6,
+        "y": 1,
+        "z": 6
+      },
+      "collision": false
+    },
+    {
+      "name": "Flight Field finish chevron",
+      "mesh": "assets/FertileSoil/dungeon_collection/Floor_Square.obj",
+      "material": "assets/basgiath-gauntlet/chevron.mtl",
+      "position": {
+        "x": 472,
+        "y": 60.045,
+        "z": -520
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 6,
+        "y": 1,
+        "z": 6
+      },
+      "collision": false
+    },
+    {
+      "name": "Flight Field finish chevron",
+      "mesh": "assets/FertileSoil/dungeon_collection/Floor_Square.obj",
+      "material": "assets/basgiath-gauntlet/chevron.mtl",
+      "position": {
+        "x": 472,
+        "y": 60.045,
+        "z": -564
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 6,
+        "y": 1,
+        "z": 6
+      },
+      "collision": false
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-import { Group, Ray } from 'three';
+import { Group, Ray, Vector3 } from 'three';
 
 export function normalizeDoor(value) {
     if (value === undefined) return null;
@@ -7,10 +7,12 @@ export function normalizeDoor(value) {
         interactable: value.interactable === undefined ? false : value.interactable,
         initiallyOpen: value.initiallyOpen === undefined ? false : value.initiallyOpen,
         openAngle: value.openAngle === undefined ? Math.PI / 2 : value.openAngle,
+        sound: value.sound === undefined ? 'door' : value.sound,
         hinge: { x: 0, y: 0, z: 0, ...value.hinge }
     };
     if (typeof door.interactable !== 'boolean' || typeof door.initiallyOpen !== 'boolean' ||
         !Number.isFinite(door.openAngle) || Math.abs(door.openAngle) < 0.01 || Math.abs(door.openAngle) > Math.PI ||
+        !['door', 'gate', 'portcullis'].includes(door.sound) ||
         (value.hinge !== undefined && (!value.hinge || typeof value.hinge !== 'object' || Array.isArray(value.hinge))) ||
         !['x', 'y', 'z'].every(axis => Number.isFinite(door.hinge[axis]))) {
         throw new Error('Invalid door settings.');
@@ -77,10 +79,11 @@ export class Door {
 }
 
 export class DoorInteractions {
-    constructor(world, prompt, range = 12) {
+    constructor(world, prompt, range = 12, onSound = () => {}) {
         this.world = world;
         this.prompt = prompt;
         this.range = range;
+        this.onSound = onSound;
         this.doors = new Map();
         this.moving = new Set();
         this.ray = new Ray();
@@ -96,6 +99,7 @@ export class DoorInteractions {
         const door = this.doors.get(object);
         if (!door?.open()) return false;
         this.moving.add(door);
+        this.playSound(door, 'open');
         return true;
     }
 
@@ -103,7 +107,14 @@ export class DoorInteractions {
         const door = this.doors.get(object);
         if (!door?.close()) return false;
         this.moving.add(door);
+        this.playSound(door, 'close');
         return true;
+    }
+
+    playSound(door, action) {
+        if (typeof this.onSound !== 'function') return;
+        const position = door.object.getWorldPosition(new Vector3());
+        this.onSound(door.settings.sound, action, position);
     }
 
     findTarget(camera) {

@@ -193,8 +193,8 @@ canvas { width: 100%; height: 100% }
     margin: 16px 0;
 }
 #options output { float: right; }
-#open-options { display: block; margin: 8px auto 20px; }
-#open-options, #close-options {
+#open-options, #explore-basgiath { display: block; margin: 8px auto 20px; }
+#open-options, #close-options, #explore-basgiath {
     padding: 8px 18px;
     border: 1px solid #a9bdcf;
     border-radius: 8px;
@@ -204,7 +204,8 @@ canvas { width: 100%; height: 100% }
     cursor: pointer;
 }
 #options input { accent-color: #9dc7ed; }
-#open-options:focus-visible, #close-options:focus-visible, #options input:focus-visible {
+#open-options:focus-visible, #close-options:focus-visible, #explore-basgiath:focus-visible,
+#options input:focus-visible {
     outline: 2px solid #fff;
     outline-offset: 4px;
 }
@@ -280,11 +281,11 @@ canvas { width: 100%; height: 100% }
     height: 18px;
     accent-color: #9dc7ed;
 }
-#retry-loading {
+#retry-loading, #return-to-forest {
     display: block;
     margin: 20px auto 0;
 }
-#retry-loading[hidden] {
+#retry-loading[hidden], #return-to-forest[hidden] {
     display: none;
 }
 #play-button {
@@ -305,7 +306,7 @@ canvas { width: 100%; height: 100% }
 #play-button:hover {
     background: rgba(180, 210, 229, 0.08);
 }
-#play-button:focus-visible, #retry-loading:focus-visible {
+#play-button:focus-visible, #retry-loading:focus-visible, #return-to-forest:focus-visible {
     outline: 2px solid #fff;
     outline-offset: 4px;
 }

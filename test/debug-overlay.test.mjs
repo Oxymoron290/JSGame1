@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DebugOverlay } from '../public/debug-overlay.js';
 import { GameAudio } from '../public/audio.js';
+import { sceneDisplayTitle } from '../public/basgiath-scenes.js';
 
 function element() {
     return {
@@ -107,4 +108,12 @@ test('a music metric follows playlist changes and unavailable playback', () => {
     audio.music.listeners.error();
     overlay.update(750);
     assert.equal(root.children[1].children[1].textContent, 'Not playing');
+});
+
+test('scene names use the registered title or a readable filename for unregistered scenes', () => {
+    assert.equal(sceneDisplayTitle(null), 'No scene loaded');
+    assert.equal(sceneDisplayTitle('entities/basgiath_scribe.json'), 'Scribe Quadrant');
+    assert.equal(sceneDisplayTitle('entities/basgiath_gauntlet.json'), 'The Gauntlet');
+    assert.equal(sceneDisplayTitle('entities/countryside_forest.json'), 'Forest');
+    assert.equal(sceneDisplayTitle('entities/FertileSoil/modular_gallery.json'), 'Modular gallery');
 });

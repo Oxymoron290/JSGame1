@@ -1,0 +1,4 @@
+newmtl Muster_Slate_Sash
+Kd 1 1 1
+Ks 0.04 0.04 0.04
+map_Kd -s 1 2 1 rider-sash.svg

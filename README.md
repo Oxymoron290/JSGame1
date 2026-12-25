@@ -86,7 +86,7 @@ To use a saved scene in the game, place it under
 
 Only one `loadObjFromJSON` call should be active: each call replaces the entire
 level. Its second argument is a named arrival, not a position/rotation/scale offset.
-The current startup scene is `entities/FertileSoil/modular_gallery.json`, which
+The gallery scene is `entities/FertileSoil/modular_gallery.json`, which
 combines four modular asset collections: village at X=550, Z=0; temple at
 X=0, Z=550; terrain at the origin; and desert at X=550, Z=550. Run
 `npm run generate:modular-gallery` after editing the individual
@@ -110,7 +110,7 @@ if present, also becomes the gallery's default start.
 
 ### Forest countryside
 
-The game starts in `public/entities/countryside_forest.json`, outside the near
+The forest scene starts in `public/entities/countryside_forest.json`, outside the near
 cave facing an approximately 8,000-unit winding trail. Twelve connected clearings
 alternate between dense cedar/oak/pine forest and the stream bank. The stream
 loosely follows the trail; across it, native rock cliffs and large mountain
@@ -150,6 +150,59 @@ objects may declare `motion: { type: "flow", speed: -0.07 }` or
 `collision: false` excludes visual water and the moving wheel from static
 collision. Motion objects are not frozen into static batches; the editor
 preserves these fields through loading, saving, and copy/paste.
+
+### Basgiath War College
+
+The current startup scene is the Scribe Quadrant. Choose **Explore Basgiath**
+from the start/pause controls to enter the college exterior. Five connected
+scenes use the existing modular assets:
+
+- **Exterior:** the main fortress, river gorge, narrow parapet, and Riders Citadel.
+- **Interior:** the Dragon Rotunda, gathering hall, academic rooms, and dormitories.
+- **Scribe Quadrant:** underground archives, reading spaces, shelving, and workrooms.
+- **Threshing fields:** marked trails through a wooded dragon valley with a tarn, rocky perch, and scorched clearing, separate from the Flight Field.
+- **Gauntlet:** a marked cliffside practice route with an optional pillar slalom and a railed Flight Field overlook.
+
+The primary layout references are `map.webp`, `map2.webp`, and `map3.webp` from
+`D:\dev\Basgiath`. These maps are schematic and differ in orientation; the first
+map supplies the shared geographic reference. Exact room layouts, scene
+connections, and obstacle dimensions are playable interpretations, not surveyed
+or officially canonical plans.
+
+Run `npm run generate:basgiath` to rebuild all five
+`public/entities/basgiath_*.json` scenes deterministically. The Scribe Quadrant,
+Threshing Fields, and Gauntlet use four times their authored width and length
+(16 times the ground area). The college exterior and interior use their authored
+dimensions so the buildings, courtyards, and furnishings keep their proportions.
+Elevations and player movement are unchanged so stairs, ramps, and obstacles
+remain traversable. Gates between the
+college areas use named arrivals, and the exterior includes a return to the
+forest. Individual scene JSON files can also be opened in the scene editor.
+Each area has at least one usable door. Aim at a leaf and press **E** to
+open or close it. The forest sawmill also has a working door.
+
+Basgiath uses longer-range fog so the gorge and surrounding ridges remain
+visible. The enclosed college rooms and Archives use fixed indoor lighting,
+independent of the outdoor day/night cycle, and have quieter sound beds. The
+exterior and Threshing Fields blend outdoor day and night ambience, with river
+and stream sounds near water. The Gauntlet has a low rocky ambience.
+
+The Gauntlet's switchbacks retain
+the expanded footprint, while its obstacle assemblies keep their authored
+proportions. The other obstacle stations are static; there is no timer or
+rope physics.
+Choose **Explore Basgiath** again to return to the safe parapet approach after
+falling into the gorge.
+
+Supplementary setting references:
+[college map](https://thebookfeed.com/map-basgiath/),
+[parapet](https://thebookfeed.com/fourth-wing-guide/the-parapet/),
+[Riders Quadrant](https://www.empyreanriders.com/articles/riders-quadrant/),
+[Archives](https://thebookfeed.com/fourth-wing-guide/the-archives/),
+[Threshing](https://www.empyreanriders.com/articles/threshing/), and
+[Gauntlet](https://thebookfeed.com/fourth-wing-guide/the-gauntlet/).
+Descriptions and scene arrangements are original adaptations rather than
+reproductions of passages from the novels.
 
 ### Desert countryside
 
@@ -453,7 +506,8 @@ press **E**. The prompt shows **Open door** or **Close door**; each press runs
 one distinct action and holding E does not repeat it. Doors swing around their
 hinges, update their collision geometry, and pause if the player obstructs
 their swing. Press E again to reverse an obstructed door or move clear.
-Interaction cannot reach through walls or other objects.
+Interaction cannot reach through walls or other objects. Door sounds are
+positional and use the sound-effects volume.
 
 Select a door in the editor to change **Available for interaction (E)** or
 **Starts open in the game**. These settings support undo/redo, copy/paste,
@@ -465,6 +519,7 @@ Scene objects opt into door behavior with a `door` descriptor, for example:
 "door": {
   "interactable": true,
   "initiallyOpen": false,
+  "sound": "door",
   "hinge": { "x": 0.35, "y": 0, "z": 0.35 },
   "openAngle": 1.5707963267948966
 }
@@ -473,7 +528,10 @@ Scene objects opt into door behavior with a `door` descriptor, for example:
 The hinge is in the model's local, unscaled coordinates; `openAngle` is relative
 to the closed pose in radians (negative angles reverse the swing, up to 180
 degrees either way). Missing fields default to a non-interactive, closed door,
-a hinge at the model origin, and a 90-degree swing. The example hinge matches
+a hinge at the model origin, and a 90-degree swing. The default `door` sound
+alternates between wooden effects for each direction; `gate` selects a heavier
+open/close pair, and `portcullis` uses a metal lift sound and heavy gate close.
+The example hinge matches
 the FertileSoil village doors. `Door.open()` and `Door.close()` (or the matching
 `DoorInteractions.openDoor(object)` / `closeDoor(object)` actions) are separate,
 idempotent operations, not a toggle.

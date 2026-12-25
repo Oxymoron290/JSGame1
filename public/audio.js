@@ -1,3 +1,5 @@
+import { BASGIATH_SCENES, FOREST_PATH } from './basgiath-scenes.js';
+
 const tracks = [
     ['Moonspire', '1. Moonspire.mp3'],
     ['Winds of Valor', '2. Winds of Valor.mp3'],
@@ -14,6 +16,19 @@ const tracks = [
 const url = path => path.split('/').map(encodeURIComponent).join('/');
 const clamp = value => Math.max(0, Math.min(1, value));
 const storageKey = 'jsgame1.audio';
+const forestDay = 'Forest Day/Forest Day', forestNight = 'Forest Night/Forest Night';
+const countryside = { day: forestDay, night: forestNight, gain: 1 };
+const sceneAmbience = new Map([
+    [FOREST_PATH, countryside],
+    ['entities/countryside_desert.json', countryside],
+    [BASGIATH_SCENES.exterior.path, { day: forestDay, night: forestNight, gain: 0.42,
+        water: 'Waterfalls Rivers and Streams/River Loop', waterGain: 0.55 }],
+    [BASGIATH_SCENES.interior.path, { day: 'Interior Day/Inside Day', gain: 0.46 }],
+    [BASGIATH_SCENES.scribe.path, { day: 'Interior Night/Inside Night', gain: 0.27 }],
+    [BASGIATH_SCENES.threshing.path, { day: forestDay, night: forestNight, gain: 0.68,
+        water: 'Waterfalls Rivers and Streams/River Stream Loop', waterGain: 0.42 }],
+    [BASGIATH_SCENES.gauntlet.path, { day: 'Cave/Cave', gain: 0.36 }]
+]);
 
 function startingTrack(storage, random) {
     const key = storageKey + '.lastTrack';
@@ -27,6 +42,14 @@ function startingTrack(storage, random) {
 }
 
 function soundUrl(surface, action, extension, random) {
+    if (['door', 'gate', 'portcullis'].includes(surface) && ['open', 'close'].includes(action)) {
+        const directory = 'assets/SFX/Doors Gates and Chests/';
+        let clip;
+        if (surface === 'portcullis' && action === 'open') clip = 'Portcullis Gate';
+        else if (surface === 'gate' || surface === 'portcullis') clip = 'Gate ' + (action === 'open' ? 'Open' : 'Close');
+        else clip = 'Door ' + (action === 'open' ? 'Open ' : 'Close ') + (Math.floor(random() * 2) + 1);
+        return url(directory + clip + '.' + extension);
+    }
     const names = { dirt: 'Dirt', stone: 'Stone', water: 'Water', wood: 'Wood' };
     const name = names[surface] || names.dirt;
     const clip = action === 'walk' || action === 'run'
@@ -70,10 +93,11 @@ export class GameAudio {
         this.day = createAudio();
         this.night = createAudio();
         this.sfxExtension = this.day.canPlayType && !this.day.canPlayType('audio/ogg; codecs="vorbis"') ? 'wav' : 'ogg';
-        this.day.src = url('assets/SFX/Forest Day/Forest Day.' + this.sfxExtension);
-        this.night.src = url('assets/SFX/Forest Night/Forest Night.' + this.sfxExtension);
+        this.day.src = this.ambienceUrl(forestDay);
+        this.night.src = this.ambienceUrl(forestNight);
         this.day.loop = this.night.loop = true;
         this.sea = null;
+        this.waterSource = null;
         this.waterFactor = 0;
         this.waterAttempt = 0;
         this.waterPlaybackFailed = false;
@@ -84,6 +108,7 @@ export class GameAudio {
         this.musicAttempt = 0;
         this.musicListeners = new Set();
         this.ambience = false;
+        this.ambientProfile = null;
         this.nightFactor = 0;
         this.effects = [];
         this.positionalEffects = [];
@@ -119,7 +144,7 @@ export class GameAudio {
         if (this.sea?.paused) this.startWaterAmbience();
         if (this.started) {
             if (!this.musicConfirmed || this.music.paused) this.startMusic();
-            if (this.ambience && (this.day.paused || this.night.paused)) this.startAmbience();
+            if (this.ambience) this.startAmbience();
             return;
         }
         this.started = true;
@@ -196,31 +221,38 @@ export class GameAudio {
     applyVolumes() {
         this.music.volume = this.musicVolume;
         this.music.muted = this.musicMuted;
-        this.day.volume = this.sfxVolume * (1 - this.nightFactor);
-        this.night.volume = this.sfxVolume * this.nightFactor;
-        if (this.sea) this.sea.volume = this.sfxVolume * this.waterFactor;
+        const ambientVolume = this.sfxVolume * (this.ambientProfile?.gain ?? 0);
+        const night = this.ambientProfile?.night ? this.nightFactor : 0;
+        this.day.volume = ambientVolume * (1 - night);
+        this.night.volume = ambientVolume * night;
+        if (this.sea) this.sea.volume = this.sfxVolume * this.waterFactor * (this.ambientProfile?.waterGain ?? 1);
         for (const effect of this.effects) effect.volume = this.sfxVolume;
         for (const effect of this.positionalEffects) this.updatePositionalVolume(effect);
     }
 
     setScene(path) {
-        if (path !== this.scenePath) {
-            this.stopWaterAmbience();
-            this.scenePath = path;
+        if (path === this.scenePath) return;
+        this.stopWaterAmbience();
+        this.scenePath = path;
+        const profile = sceneAmbience.get(path) ?? null;
+        if (profile === this.ambientProfile) return;
+        for (const [channel, element] of [['day', this.day], ['night', this.night]]) {
+            element.pause();
+            if (profile?.[channel]) element.src = this.ambienceUrl(profile[channel]);
         }
-        const enabled = ['entities/countryside_desert.json', 'entities/countryside_forest.json'].includes(path);
-        if (enabled === this.ambience) return;
-        this.ambience = enabled;
-        if (enabled && this.started) this.startAmbience();
-        if (!enabled) {
-            this.day.pause();
-            this.night.pause();
-        }
+        this.ambientProfile = profile;
+        this.ambience = profile !== null;
+        this.applyVolumes();
+        if (this.ambience && this.started) this.startAmbience();
+    }
+
+    ambienceUrl(stem) {
+        return url(`assets/SFX/${stem}.${this.sfxExtension}`);
     }
 
     startAmbience() {
-        this.play(this.day);
-        this.play(this.night);
+        if (this.day.paused) this.play(this.day);
+        if (this.ambientProfile?.night && this.night.paused) this.play(this.night);
     }
 
     setNightFactor(value) {
@@ -240,11 +272,15 @@ export class GameAudio {
         }
         if (!this.sea && this.waterFactor > 0.001) {
             this.sea = this.createAudio();
-            this.sea.src = url('assets/SFX/Sea/Sea.' + this.sfxExtension);
             this.sea.loop = true;
         }
         if (!this.sea) return;
-        this.sea.volume = this.sfxVolume * this.waterFactor;
+        const source = this.ambientProfile?.water ?? 'Sea/Sea';
+        if (source !== this.waterSource) {
+            this.sea.src = this.ambienceUrl(source);
+            this.waterSource = source;
+        }
+        this.sea.volume = this.sfxVolume * this.waterFactor * (this.ambientProfile?.waterGain ?? 1);
         if (this.started && this.sea.paused) this.startWaterAmbience();
     }
 
@@ -340,13 +376,23 @@ export class GameAudio {
             this.positionalEffects.push(effect);
         }
         if (!effect) return;
+        if (surface === 'door') {
+            const key = surface + ':' + action;
+            const previous = this.lastDoorSound?.get(key);
+            let variant = Math.min(1, Math.max(0, Math.floor(random() * 2)));
+            if (variant === previous) variant = 1 - variant;
+            this.lastDoorSound ||= new Map();
+            this.lastDoorSound.set(key, variant);
+            effect.sound.src = soundUrl(surface, action, this.sfxExtension, () => variant / 2);
+        } else {
+            effect.sound.src = soundUrl(surface, action, this.sfxExtension, random);
+        }
         effect.position = { x: position.x, y: position.y, z: position.z };
         if (effect.panner) {
             if (effect.panner.positionX) setVector(effect.panner, 'position', position);
             else effect.panner.setPosition(position.x, position.y, position.z);
         }
         this.updatePositionalVolume(effect);
-        effect.sound.src = soundUrl(surface, action, this.sfxExtension, random);
         this.play(effect.sound);
     }
 

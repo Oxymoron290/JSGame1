@@ -1,0 +1,5 @@
+newmtl Water
+Kd 1 1 1
+Ks 0.22 0.28 0.28
+Ns 24
+map_Kd -s 6 6 1 ripples.svg

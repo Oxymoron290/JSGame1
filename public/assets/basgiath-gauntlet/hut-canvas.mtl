@@ -1,0 +1,4 @@
+newmtl Course_Canvas
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+map_Kd -s 2 3 1 hut-canvas.svg

@@ -12,6 +12,8 @@ import { SceneAnimation } from './scene-animation.js';
 import { NPCSystem } from './npc-system.js';
 import { SceneResources } from './scene-resources.js';
 import { SceneTransitions, resolveArrival, placePlayer, frozenHour, resumeEpoch } from './scene-transitions.js';
+import { BASGIATH_ENTRY, FOREST_PATH, sceneDisplayTitle, sceneTravelTitle } from './basgiath-scenes.js';
+import { applySceneVisibility } from './scene-visibility.js';
 import { ModelLabels } from './model-labels.js';
 import { audio } from './audio-bootstrap.js';
 import { PlayerSounds, footstepSurface, normalizeFootstepSurface } from './footsteps.js';
@@ -43,7 +45,8 @@ var game = function(){
     var collisionWorld = new CollisionWorld();
     var waterProximity = new WaterProximity();
     var playerCollider = new PlayerCollider(collisionWorld, playerHeight);
-    var doors = new DoorInteractions(collisionWorld, document.getElementById('interaction-prompt'));
+    var doors = new DoorInteractions(collisionWorld, document.getElementById('interaction-prompt'), 12,
+        function (sound, action, position) { audio.effectAt(sound, action, position); });
 
     var moveForward = false;
     var moveBackward = false;
@@ -84,6 +87,12 @@ var game = function(){
             if (!ready) return;
             audio.start();
             controls.lock();
+        });
+        document.getElementById('explore-basgiath').addEventListener('click', function () {
+            if (!ready) return;
+            audio.start();
+            loadObjFromJSON(BASGIATH_ENTRY.scene, BASGIATH_ENTRY.arrival,
+                frozenHour(skybox && skybox.timeOfDay, performance.now() / 1000, skyStartedAt));
         });
         document.addEventListener('pointerdown', function (event) {
             if (!ready || !playState.resumed || event.target !== renderer.domElement) return;
@@ -285,14 +294,16 @@ var game = function(){
         //loadObjFromJSON('entities/FertileSoil/modular_temple.json');
         //loadObjFromJSON('entities/FertileSoil/modular_terrain.json');
         //loadObjFromJSON('entities/scene.json');
-        loadObjFromJSON('entities/countryside_forest.json');
+        //loadObjFromJSON('entities/countryside_forest.json');
         //loadObjFromJSON('entities/town.json');
+        loadObjFromJSON('entities/basgiath_scribe.json');
     }
 
     function init(){
         camera = new THREE.PerspectiveCamera( 75, window.innerWidth / window.innerHeight, 0.1, renderDistance );
         camera.position.y = playerHeight;
         playerCollider.setPosition(camera.position);
+        debugOverlay.addMetric('Scene', function () { return sceneDisplayTitle(activePath); });
         debugOverlay.addMetric('X', function () { return camera.position.x.toFixed(2); });
         debugOverlay.addMetric('Y (eye height)', function () { return camera.position.y.toFixed(2); });
         debugOverlay.addMetric('Z', function () { return camera.position.z.toFixed(2); });
@@ -322,6 +333,9 @@ var game = function(){
                 loadObjFromJSON(pendingLoad.path, pendingLoad.arrival, pendingLoad.hour);
             }
         });
+        document.getElementById('return-to-forest').addEventListener('click', function () {
+            if (pendingLoad && !loadingLevel) loadObjFromJSON(FOREST_PATH, 'start', pendingLoad.hour);
+        });
         initScene();
     }
 
@@ -335,6 +349,7 @@ var game = function(){
         requestAnimationFrame( animate );
         if ( !ready ) {
             compass.update(camera.quaternion, false);
+            debugOverlay.update(performance.now());
             return;
         }
         var time = performance.now();
@@ -408,7 +423,7 @@ var game = function(){
     function updateSky(time) {
         var skyFrame = SceneSkyboxes.tick(skyResource, skybox, camera, time, skyStartedAt);
         if (skyFrame && skybox.timeOfDay.mode === 'cycle') {
-            var daylight = SceneLighting.applyCycle(sceneLights, sceneLighting, skyFrame.elevation, skyFrame.azimuth);
+            var daylight = SceneLighting.applyFrame(sceneLights, sceneLighting, skyFrame.elevation, skyFrame.azimuth);
             scene.fog.color.copy(nightFog).lerp(dayFog, daylight);
         }
         var nightFactor = SceneSkyboxes.nightFactor(skybox, skyFrame);
@@ -437,11 +452,13 @@ var game = function(){
         resources.dispose(scene);
         resources = new SceneResources();
         staticVisibility = animatedBarrel = transitions = null;
+        activePath = null;
         compass.setWaypoints([]);
         scene = sceneLights = streetLights = null;
         collisionWorld = new CollisionWorld();
         playerCollider = new PlayerCollider(collisionWorld, playerHeight);
-        doors = new DoorInteractions(collisionWorld, document.getElementById('interaction-prompt'));
+        doors = new DoorInteractions(collisionWorld, document.getElementById('interaction-prompt'), 12,
+            function (sound, action, position) { audio.effectAt(sound, action, position); });
         if (renderer.renderLists) renderer.renderLists.dispose();
     }
 
@@ -467,6 +484,7 @@ var game = function(){
         var message = document.getElementById('loading-message');
         var progress = document.getElementById('loading-progress');
         var retry = document.getElementById('retry-loading');
+        var returnToForest = document.getElementById('return-to-forest');
         var manager = new THREE.LoadingManager();
         var objCache = new Map();
         var staticAssets = [];
@@ -475,8 +493,7 @@ var game = function(){
         loading.hidden = false;
         loading.setAttribute('aria-busy', 'true');
         document.getElementById('loading-title').textContent = activePath ? 'Traveling to ' +
-            (path === 'entities/town.json' ? 'town' : path === 'entities/countryside_forest.json' ?
-                'the forest' : 'the desert') : 'Loading scene';
+            sceneTravelTitle(path) : 'Loading scene';
         document.getElementById('blocker').style.display = '';
         instructions.hidden = true;
         document.getElementById('options').hidden = true;
@@ -485,6 +502,7 @@ var game = function(){
         document.getElementById('capture-hint').hidden = true;
         document.getElementById('interaction-prompt').hidden = true;
         retry.hidden = true;
+        returnToForest.hidden = true;
         progress.hidden = false;
 
         try {
@@ -499,6 +517,7 @@ var game = function(){
                 },
                 normalize: function (raw) {
                     var result = SceneSkyboxes.normalize(raw);
+                    applySceneVisibility(scene, camera, result.fog, renderDistance);
                     showModelLabels = result.modelLabels === true;
                     return result;
                 },
@@ -525,7 +544,8 @@ var game = function(){
                 loadObject: async function (entity) {
                     var object = await loadObj(entity, null, manager, objCache);
                     if (showModelLabels) labeledObjects.push({ object: object, mesh: entity.mesh });
-                    if (/\.obj$/i.test(entity.mesh) && entity.motion === undefined && entity.name !== 'Prop_Barrel_1' &&
+                    if (/\.obj$/i.test(entity.mesh) && entity.motion === undefined && entity.animation === undefined &&
+                        entity.name !== 'Prop_Barrel_1' &&
                         !object.userData.door?.interactable) staticAssets.push(object);
                 },
                 onProgress: function (state) {
@@ -614,6 +634,9 @@ var game = function(){
             progress.hidden = true;
             loading.setAttribute('aria-busy', 'false');
             retry.hidden = false;
+            returnToForest.hidden = path === FOREST_PATH;
+            if (controls.isLocked) controls.unlock();
+            retry.focus();
         } finally {
             loadingLevel = false;
         }

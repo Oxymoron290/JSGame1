@@ -1,0 +1,8 @@
+newmtl black
+Kd 0.46 0.18 0.15
+
+newmtl paper_yellow
+Kd 0.76 0.66 0.47
+
+newmtl Dark_Grey
+Kd 0.37 0.17 0.16

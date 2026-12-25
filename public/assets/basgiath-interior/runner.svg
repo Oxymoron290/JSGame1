@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="512" viewBox="0 0 128 512">
+  <defs>
+    <pattern id="weave" width="8" height="8" patternUnits="userSpaceOnUse">
+      <path d="M0 1h8M1 0v8" stroke="#a06a66" stroke-opacity=".15" stroke-width="1"/>
+    </pattern>
+    <pattern id="marks" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M32 6 46 32 32 58 18 32z M32 17v30 M25 32h14" fill="none" stroke="#bd9b72" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <rect width="128" height="512" fill="#572e36"/>
+  <rect width="128" height="512" fill="url(#weave)"/>
+  <path d="M7 0v512 M13 0v512 M115 0v512 M121 0v512" stroke="#b48b69" stroke-width="2"/>
+  <rect x="32" width="64" height="512" fill="url(#marks)"/>
+</svg>

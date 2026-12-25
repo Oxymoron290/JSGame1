@@ -192,8 +192,17 @@ export class CollisionWorld {
 
     raycast(ray, maxDistance) {
         const segment = new Capsule(ray.origin, ray.at(maxDistance, new Vector3()), 0);
+        return this.raycastCandidates(ray, maxDistance, this.candidates(segment));
+    }
+
+    raycastDown(origin) {
+        const ray = new Ray(origin, new Vector3(0, -1, 0));
+        return this.raycastCandidates(ray, Infinity, this.candidates(new Capsule(origin, origin, 0)));
+    }
+
+    raycastCandidates(ray, maxDistance, candidates) {
         let closest = null;
-        for (const entry of this.candidates(segment)) {
+        for (const entry of candidates) {
             if (!ray.intersectsBox(entry.box)) continue;
             const hit = entry.rayIntersect(ray);
             if (hit && hit.distance <= maxDistance && (!closest || hit.distance < closest.distance)) closest = hit;
@@ -382,9 +391,8 @@ export class PlayerCollider {
             }
             const foot = this.capsule.start.y - this.radius;
             // Retain the default floor only where no authored below-zero terrain exists.
-            const lowerGround = foot < 0 && this.world.raycast(new Ray(
-                new Vector3(this.capsule.start.x, SKIN, this.capsule.start.z), new Vector3(0, -1, 0)),
-            Math.max(this.height * 8, -foot + this.stepHeight));
+            const lowerGround = foot < 0 && this.world.raycastDown(
+                new Vector3(this.capsule.start.x, SKIN, this.capsule.start.z));
             if (foot < 0 && (!lowerGround || lowerGround.position.y >= -SKIN)) {
                 this.capsule.translate(new Vector3(0, -foot, 0));
                 if (dy <= 0) this.grounded = true;

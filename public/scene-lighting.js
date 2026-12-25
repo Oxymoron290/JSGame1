@@ -37,6 +37,10 @@ import * as THREE from 'three';
             if (!Number.isFinite(value[key]) || value[key] < 0) throw new Error('Invalid lighting ' + key + '.');
             result[key] = value[key];
         });
+        if (value.mode !== undefined) {
+            if (!['fixed', 'cycle'].includes(value.mode)) throw new Error('Invalid lighting mode.');
+            result.mode = value.mode;
+        }
         return result;
     }
 
@@ -82,5 +86,12 @@ import * as THREE from 'three';
         return blend;
     }
 
-    globalThis.SceneLighting = { preset: preset, normalize: normalize, create: create, apply: apply, applyCycle: applyCycle, positionSun: positionSun };
+    function applyFrame(lights, settings, elevation, azimuth) {
+        if (settings.mode !== 'fixed') return applyCycle(lights, settings, elevation, azimuth);
+        apply(lights, settings);
+        return globalThis.SceneSkyboxes.daylight(elevation);
+    }
+
+    globalThis.SceneLighting = { preset: preset, normalize: normalize, create: create, apply: apply,
+        applyCycle: applyCycle, applyFrame: applyFrame, positionSun: positionSun };
 }());
