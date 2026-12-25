@@ -3,11 +3,31 @@ import { Box3, BufferGeometry, CylinderGeometry, Float32BufferAttribute, Group,
     Mesh, MeshPhongMaterial, PlaneGeometry, CircleGeometry, Vector3 } from 'three';
 import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
 import { OBJExporter } from 'three/addons/exporters/OBJExporter.js';
+import { closeCaveArchSide, closeCaveBase, closeCaveLedge } from './desert-cave-mouth.mjs';
 
 const target = new URL('../public/assets/generated/countryside-desert/', import.meta.url);
 const source = new URL('../public/assets/kenney/nature-kit/OBJ%20format/', import.meta.url);
 export function prepareDesertAssets(chunks) {
     mkdirSync(target, { recursive: true });
+    writeFileSync(new URL('cave-mouth-ledge.obj', target), closeCaveLedge(readFileSync(new URL(
+        '../public/assets/FertileSoil/modular_desert/Cliff_Terrain_Side_Top_Sandstone.obj', import.meta.url), 'utf8')));
+    const entranceBase = readFileSync(new URL('../public/assets/FertileSoil/modular_desert/' +
+        'Cave_Cliff_Terrain_Entrance_Round_Base_Sandstone.obj', import.meta.url), 'utf8');
+    const inwardBase = entranceBase.split(/\r?\n/).map(line => {
+        if (line.startsWith('f ')) return 'f ' + line.slice(2).trim().split(/\s+/).reverse().join(' ');
+        if (line.startsWith('vn ')) return 'vn ' + line.slice(3).trim().split(/\s+/).map(value => -Number(value)).join(' ');
+        if (line.startsWith('mtllib ')) return 'mtllib ../../FertileSoil/modular_desert/Materials_Modular_Desert.mtl';
+        return line;
+    }).join('\n');
+    writeFileSync(new URL('cave-entrance-round-base.obj', target),
+        '# Native cave entrance base with corrected winding; source positions and UVs are unchanged.\n' + inwardBase);
+    writeFileSync(new URL('cave-mouth-round-side.obj', target), closeCaveBase(inwardBase, true));
+    writeFileSync(new URL('cave-mouth-flat-side.obj', target), closeCaveBase(readFileSync(new URL(
+        '../public/assets/FertileSoil/modular_desert/Cave_Cliff_Terrain_Entrance_Flat_Base_Sandstone.obj',
+        import.meta.url), 'utf8'), false));
+    writeFileSync(new URL('cave-mouth-arch-side.obj', target), closeCaveArchSide(readFileSync(new URL(
+        '../public/assets/FertileSoil/modular_desert/Cave_Cliff_Terrain_Entrance_Round_Top_Sandstone.obj',
+        import.meta.url), 'utf8')));
     const exporter = new OBJExporter();
     const materials = {
         sand: [0.76, 0.65, 0.48], trail: [0.84, 0.75, 0.58], sandstone: [0.72, 0.50, 0.34],

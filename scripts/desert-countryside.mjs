@@ -1,5 +1,7 @@
 import { CatmullRomCurve3, Vector3 } from 'three';
 import { desertCityGateway } from './desert-city-gateway.mjs';
+import { desertTerrain } from './desert-terrain.mjs';
+import { tagWalkableSurfaces } from './surface-tags.mjs';
 
 export const desertAssets = 'assets/generated/countryside-desert/';
 export const routeLength = 8000;
@@ -108,35 +110,20 @@ export function desertLayout() {
     let scenery = 0;
     function scatter(kind, variant, x, z, radius, height, buried = 0) {
         if (!corridorClear(x, z, radius)) return;
-        if (!['rock', 'hill'].includes(kind) && footprints.some(p =>
-            ['rock', 'hill'].includes(p.kind) && Math.hypot(x - p.x, z - p.z) < radius + p.radius + 0.5)) return;
-        const rotations = ['rock', 'hill'].includes(kind) ? 6 : 4;
+        if (footprints.some(p => p.solid && Math.hypot(x - p.x, z - p.z) < radius + p.radius + 0.5)) return;
         const item = add(`Desert ${kind} ${++scenery}`, variant, x, 0.2 - buried, z,
-            radius, height, radius, Math.floor(random() * rotations) * Math.PI * 2 / rotations);
+            radius, height, radius, Math.floor(random() * 4) * Math.PI / 2);
         footprints.push({ name: item.name, x: item.position.x, z: item.position.z, radius, kind });
     }
-    for (let index = 0; index < route.length; index += 2) {
-        const p = route[index];
-        for (const side of [-1, 1]) {
-            const openValley = Math.floor(p.s / 480) % 4 === 1;
-            if (index % 4 === 0 && random() < (openValley ? 0.25 : 0.9)) {
-                const radius = choose([10, 14, 18]);
-                const offset = p.width / 2 + radius + 4 + random() * 10;
-                scatter('rock', 'sandstone-' + choose([1, 2, 3, 4, 5]),
-                    p.x + p.nx * offset * side, p.z + p.nz * offset * side, radius, choose([20, 28, 36]), 1);
-            }
-            if (index % 8 === 0) {
-                const offset = choose([100, 145, 190]), radius = choose([34, 46, 60]);
-                scatter('hill', 'hill-' + choose([1, 2, 3]), p.x + p.nx * offset * side,
-                    p.z + p.nz * offset * side, radius, choose([35, 50, 70]), 8);
-            }
-        }
-    }
+    const gateway = desertCityGateway(route);
+    const terrain = desertTerrain(route, corridorClear, gateway, groundBounds);
+    objects.push(...terrain.objects);
+    footprints.push(...terrain.footprints);
     for (let index = 0; index < route.length; index += 2) {
         const p = route[index];
         for (const side of [-1, 1]) {
             const cluster = p.width / 2 + 8 + random() * 115;
-            for (let plant = 0; plant < 7; plant++) {
+            for (let plant = 0; plant < 12; plant++) {
                 const offset = Math.max(p.width / 2 + 6, cluster + (random() - 0.5) * 28);
                 const along = (random() - 0.5) * 25;
                 const x = p.x + p.nx * offset * side - p.nz * along;
@@ -172,12 +159,13 @@ export function desertLayout() {
             bank: { clip: 'Glide', angle: 0.20944, duration: 0.9 }
         }
     });
-    const gateway = desertCityGateway(route);
     Object.assign(scene, gateway.travel);
+    scene.arrivals.fromCave = terrain.arrival;
     // Preserve seeded foliage elsewhere when reserving the new entrance.
     const removed = new Set(footprints.filter(p => !gateway.clear(p.x, p.z, p.radius)).map(p => p.name));
     for (let i = footprints.length - 1; i >= 0; i--) if (removed.has(footprints[i].name)) footprints.splice(i, 1);
     for (let i = objects.length - 1; i >= 0; i--) if (removed.has(objects[i].name)) objects.splice(i, 1);
     objects.push(...gateway.objects);
-    return { scene, route, chunks, clearings, footprints, groundBounds, corridorClear, gateway };
+    tagWalkableSurfaces(objects);
+    return { scene, route, chunks, clearings, footprints, groundBounds, corridorClear, gateway, terrain };
 }

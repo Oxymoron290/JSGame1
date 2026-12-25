@@ -28,6 +28,17 @@ canvas { width: 100%; height: 100% }
     padding: 8px 12px;
     background: rgba(0, 0, 0, 0.8);
 }
+#capture-hint {
+    position: fixed;
+    z-index: 3;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 8px 12px;
+    background: rgba(0, 0, 0, 0.8);
+    color: #fff;
+    pointer-events: none;
+}
 #debug-overlay {
     position: fixed;
     z-index: 3;
@@ -45,6 +56,63 @@ canvas { width: 100%; height: 100% }
     display: flex;
     justify-content: space-between;
     gap: 24px;
+}
+#compass {
+    position: fixed;
+    z-index: 3;
+    top: 12px;
+    left: 50%;
+    width: min(700px, calc(100% - 32px));
+    transform: translateX(-50%);
+    color: #fff;
+    background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.55) 20%, rgba(0, 0, 0, 0.55) 80%, transparent);
+    font: 12px monospace;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 1px 3px #000;
+    pointer-events: none;
+}
+.compass-window {
+    position: relative;
+    height: 40px;
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.compass-tape {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+}
+.compass-mark {
+    position: absolute;
+    top: 0;
+}
+.compass-mark::before {
+    content: '';
+    display: block;
+    width: 1px;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.65);
+}
+.compass-mark.numbered::before { height: 10px; }
+.compass-mark.cardinal::before { height: 13px; background: #fff; }
+.compass-label {
+    position: absolute;
+    top: 16px;
+    left: 0;
+    transform: translateX(-50%);
+}
+.compass-mark.cardinal .compass-label { font-weight: bold; color: #f4d9a0; }
+#compass::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: calc(50% - 4px);
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 6px solid #f4d9a0;
+}
+@media (max-width: 800px) {
+    #debug-overlay { top: 80px; }
 }
 #game-status:not(:empty) {
     position: absolute;
@@ -74,13 +142,28 @@ canvas { width: 100%; height: 100% }
     right: 20px;
     color: #ffffff;
 }
-#loading, #instructions {
+#music-toggle {
+    position: absolute;
+    top: 16px;
+    left: 20px;
+    display: flex;
+    padding: 6px;
+    border: 1px solid rgba(180, 210, 229, 0.4);
+    border-radius: 8px;
+    background: rgba(12, 19, 28, 0.8);
+    color: #fff;
+    cursor: pointer;
+}
+#music-toggle:hover { background: rgba(60, 75, 90, 0.9); }
+#music-toggle:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+#music-toggle [hidden] { display: none; }
+#loading, #instructions, #options {
     flex: none;
     margin: auto;
     max-width: 720px;
     padding: 24px;
 }
-#instructions {
+#instructions, #options {
     box-sizing: border-box;
     width: min(720px, 100%);
     padding: 28px;
@@ -88,6 +171,27 @@ canvas { width: 100%; height: 100% }
     border-radius: 24px;
     background: linear-gradient(145deg, rgba(23, 33, 45, 0.96), rgba(12, 19, 28, 0.96));
     box-shadow: 0 24px 80px rgba(0, 0, 0, 0.4);
+}
+#options label, #options input {
+    display: block;
+    width: 100%;
+    margin: 16px 0;
+}
+#options output { float: right; }
+#open-options { display: block; margin: 8px auto 20px; }
+#open-options, #close-options {
+    padding: 8px 18px;
+    border: 1px solid #a9bdcf;
+    border-radius: 8px;
+    background: transparent;
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+}
+#options input { accent-color: #9dc7ed; }
+#open-options:focus-visible, #close-options:focus-visible, #options input:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 4px;
 }
 .controls-heading {
     margin: 12px 0 24px;
@@ -194,7 +298,7 @@ canvas { width: 100%; height: 100% }
     #blocker {
         padding: 68px 12px 24px;
     }
-    #instructions {
+    #instructions, #options {
         padding: 20px;
     }
     #play-button {

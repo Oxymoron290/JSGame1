@@ -130,6 +130,25 @@ test('actual adventurer walk changes bones, stays grounded at human scale, and p
     b.dispose();
 });
 
+test('NPC footsteps follow traveled distance and remain silent while turning or disposed', () => {
+    const shortRoute = new PatrolRoute({ points: [
+        { x: 0, y: 0.65, z: 0 }, { x: 0, y: 0.65, z: -12 }
+    ] });
+    const actor = new NPCActor(gltf.scene, definition, shortRoute);
+    const steps = [];
+    const emit = position => steps.push(position.clone());
+    for (let i = 0; i < 12; i++) actor.update(0.1, emit);
+    assert.equal(steps.length, 1);
+    actor.update(0.14, emit);
+    assert.equal(steps.length, 2);
+    assert.ok(actor.patrol.turning);
+    for (let i = 0; i < 5; i++) actor.update(0.1, emit);
+    assert.equal(steps.length, 2);
+    actor.dispose();
+    actor.update(1, emit);
+    assert.equal(steps.length, 2);
+});
+
 test('manifest loads shared models/routes once, stages attachment, and excludes unmapped scenes', async () => {
     const f = fixture([definition, { ...definition, id: 'second-traveler' }]);
     const system = await NPCSystem.load('entities/countryside_desert.json', f);
@@ -140,7 +159,9 @@ test('manifest loads shared models/routes once, stages attachment, and excludes 
     const scene = new Scene();
     system.attach(scene);
     assert.equal(scene.children.length, 2);
-    system.update(1);
+    let footsteps = 0;
+    system.update(1, () => { footsteps++; });
+    assert.equal(footsteps, 2, 'each moving NPC emits its own footstep');
     assert.ok(system.actors.every(actor => actor.patrol.distance > 0));
     system.dispose();
     system.dispose();

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DebugOverlay } from '../public/debug-overlay.js';
+import { GameAudio } from '../public/audio.js';
 
 function element() {
     return {
@@ -79,4 +80,31 @@ test('samples actual elapsed frame time, updates added metrics, and resets after
     assert.equal(root.children[0].children[1].textContent, '...');
     for (let frame = 1; frame <= 15; frame++) overlay.update(20000 + frame * 1000 / 30);
     assert.equal(root.children[0].children[1].textContent, '30');
+});
+
+test('a music metric follows playlist changes and unavailable playback', () => {
+    function sound() {
+        return {
+            listeners: {}, paused: true,
+            addEventListener(name, callback) { this.listeners[name] = callback; },
+            play() { this.paused = false; return Promise.resolve(); },
+            pause() { this.paused = true; }
+        };
+    }
+    const audio = new GameAudio({ createAudio: sound, storage: null });
+    const root = element();
+    const overlay = new DebugOverlay(root);
+    overlay.addMetric('Music', () => audio.playingTitle || 'Not playing');
+    overlay.handleKey(key());
+    overlay.update(0);
+    assert.equal(root.children[1].children[1].textContent, 'Not playing');
+    audio.start();
+    overlay.update(250);
+    assert.equal(root.children[1].children[1].textContent, 'Moonspire');
+    audio.music.listeners.ended();
+    overlay.update(500);
+    assert.equal(root.children[1].children[1].textContent, 'Winds of Valor');
+    audio.music.listeners.error();
+    overlay.update(750);
+    assert.equal(root.children[1].children[1].textContent, 'Not playing');
 });

@@ -6,13 +6,29 @@
         <title>My first three.js app</title>
         <link rel="stylesheet" type="text/css" href="style.css">
         <link rel="icon" href="data:,">
+        <script type="importmap">
+            {"imports":{"three":"/three/build/three.module.js","three/webgpu":"/three/build/three.webgpu.js","three/tsl":"/three/build/three.tsl.js","three/addons/":"/three/addons/"}}
+        </script>
+        <script type="module" src="audio-bootstrap.js"></script>
 	</head>
 	<body>
         <div id="game-status" role="status" aria-live="polite"></div>
         <aside id="debug-overlay" aria-label="Game diagnostics" hidden></aside>
+        <aside id="compass" aria-label="Compass heading" hidden></aside>
         <div id="crosshair" aria-hidden="true" hidden>+</div>
         <div id="interaction-prompt" role="status" aria-live="polite" hidden></div>
+        <div id="capture-hint" role="status" hidden>Click the game to capture the mouse</div>
         <div id="blocker">
+            <button id="music-toggle" type="button" aria-label="Mute music" aria-pressed="false" title="Mute music">
+                <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+                    <path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"></path>
+                    <g id="music-icon-on" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <path d="M15 9a4 4 0 0 1 0 6"></path>
+                        <path d="M18 6a8 8 0 0 1 0 12"></path>
+                    </g>
+                    <image id="music-icon-muted" hidden href="assets/inputs/Flairs/Default/flair_disabled_cross_outline.png" width="24" height="24"></image>
+                </svg>
+            </button>
             <section id="loading" aria-busy="true">
                 <h1 id="loading-title">Loading scene</h1>
                 <p id="loading-message" role="status" aria-live="polite">Fetching scene data...</p>
@@ -24,6 +40,7 @@
                     <img src="assets/inputs/Keyboard%20%26%20Mouse/Vector/mouse_left.svg" width="40" height="40" alt="">
                     <span>Click to play</span>
                 </button>
+                <button id="open-options" type="button">Options</button>
                 <p class="controls-heading">Keyboard &amp; mouse</p>
                 <ul class="controls-grid">
                     <li class="control-hint">
@@ -67,12 +84,17 @@
                     </li>
                 </ul>
             </section>
+            <section id="options" aria-label="Audio options" hidden>
+                <h1>Options</h1>
+                <label for="music-volume">Music volume <output id="music-volume-value"></output></label>
+                <input id="music-volume" type="range" min="0" max="100" step="1">
+                <label for="sfx-volume">Sound effects volume <output id="sfx-volume-value"></output></label>
+                <input id="sfx-volume" type="range" min="0" max="100" step="1">
+                <button id="close-options" type="button">Back</button>
+            </section>
             <a id="editor-link" href="editor.html">Open scene editor</a>
         </div>
 
-        <script type="importmap">
-            {"imports":{"three":"/three/build/three.module.js","three/webgpu":"/three/build/three.webgpu.js","three/tsl":"/three/build/three.tsl.js","three/addons/":"/three/addons/"}}
-        </script>
         <script type="module" src="game.js"></script>
 	</body>
 </html>

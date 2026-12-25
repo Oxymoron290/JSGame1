@@ -1,4 +1,5 @@
 import { Euler, Quaternion, Vector3 } from 'three';
+import { tagWalkableSurfaces } from './surface-tags.mjs';
 
 const generated = 'assets/generated/town-fortifications/';
 const village = 'assets/FertileSoil/modular_village/';
@@ -197,5 +198,6 @@ export function townFortifications() {
     block('gate moat bed', 798, -12, 0, 68, 1, 140);
     for (const x of [762, 834]) block('gate moat abutment ' + x, x, -12, 0, 4, 12, 140);
     for (const z of [-70, 70]) block('gate moat retaining wall ' + z, 798, -12, z, 68, 12, 4);
+    tagWalkableSurfaces(objects);
     return { objects, towers, walls, reservations, gateObjects };
 }

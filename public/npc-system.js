@@ -131,6 +131,7 @@ export class NPCActor {
             throw new Error('NPC spawn must match the first point of its patrol route.');
         }
         this.patrol = new RoutePatrol(route, this.settings.ai.speed, this.settings.ai.turnDuration);
+        this.footstepDistance = 0;
         this.root = new Group();
         this.root.name = this.settings.name;
         this.root.userData.npcId = this.settings.id;
@@ -179,12 +180,18 @@ export class NPCActor {
         }
     }
 
-    update(delta) {
+    update(delta, onFootstep) {
         if (this.disposed) return;
+        const previous = this.patrol.position.clone();
         this.patrol.update(delta);
         this.root.position.copy(this.patrol.position);
         this.root.rotation.y = this.patrol.heading;
         this.mixer.update(delta * this.settings.animation.playbackRate);
+        this.footstepDistance += Math.hypot(this.patrol.position.x - previous.x, this.patrol.position.z - previous.z);
+        if (this.footstepDistance >= 6) {
+            this.footstepDistance %= 6;
+            if (onFootstep) onFootstep(this.root.position);
+        }
     }
 
     dispose() {
@@ -261,7 +268,7 @@ export class NPCSystem {
     }
 
     attach(scene) { for (const actor of this.actors) scene.add(actor.root); }
-    update(delta) { for (const actor of this.actors) actor.update(delta); }
+    update(delta, onFootstep) { for (const actor of this.actors) actor.update(delta, onFootstep); }
 
     dispose() {
         for (const actor of this.actors) actor.dispose();

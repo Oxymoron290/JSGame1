@@ -8,6 +8,7 @@ import { SceneAnimation, normalizeAnimation } from './scene-animation.js';
 import { loadGameScene as loadEditorScene } from './scene-loading.js';
 import { normalizeSceneTravel } from './scene-transitions.js';
 import { ModelLabels } from './model-labels.js';
+import { normalizeFootstepSurface } from './footsteps.js';
 import './asset-loader.js';
 import './skyboxes.js';
 import './scene-lighting.js';
@@ -618,6 +619,8 @@ import './scene-lighting.js';
         var target = multiple ? transformPivot : selected;
         var position = multiple ? transformPivot.position : $('transform-pivot').value === 'center' ? boundingCenter() : selected.position;
         $('name').disabled = multiple;
+        $('footstep-surface').disabled = multiple;
+        $('footstep-surface').value = multiple ? '' : (selected.userData.footstepSurface || '');
         $('name').value = multiple ? selection.length + ' objects' : selected.name;
         $('selected-mesh').textContent = multiple ? 'Transforms apply to the entire selection. Group rotation and scale are relative to the selection.' : 'Model: ' + selected.userData.mesh;
         $('selected-material').textContent = multiple ? 'Origin pivot: last selected model. Center pivot: combined bounding box. Scale factors affect model scales and spacing.' : selected.userData.material ? 'Material: ' + selected.userData.material : 'Material: embedded or none';
@@ -683,6 +686,23 @@ import './scene-lighting.js';
     });
     $('name').addEventListener('change', flushNameEdit);
     $('name').addEventListener('blur', flushNameEdit);
+    $('footstep-surface').addEventListener('change', function () {
+        if (busy || selection.length !== 1) return;
+        var object = selected;
+        var before = object.userData.footstepSurface;
+        var after = normalizeFootstepSurface(this.value || undefined);
+        function apply(value) {
+            if (value === undefined) delete object.userData.footstepSurface;
+            else object.userData.footstepSurface = value;
+            selectObjects([object]);
+        }
+        apply(after);
+        recordHistory({
+            label: 'footstep surface', refs: [object],
+            undo: function () { apply(before); },
+            redo: function () { apply(after); }
+        });
+    });
     ['interactable', 'initiallyOpen'].forEach(function (property) {
         var input = $(property === 'interactable' ? 'door-interactable' : 'door-initially-open');
         input.addEventListener('change', function () {
@@ -744,6 +764,7 @@ import './scene-lighting.js';
         root.name = data.name;
         root.userData.mesh = data.mesh;
         root.userData.material = result.material;
+        if (data.footstepSurface !== undefined) root.userData.footstepSurface = normalizeFootstepSurface(data.footstepSurface);
         if (data.animation !== undefined) root.userData.animation = normalizeAnimation(data.animation);
         if (data.door !== undefined) root.userData.door = normalizeDoor(data.door);
         else if (/\/Wall_Prop_Door_(Simple|Ornate)\.obj$/i.test(data.mesh)) {
@@ -867,6 +888,7 @@ import './scene-lighting.js';
             rotation: vector(object.rotation),
             mesh: object.userData.mesh,
             material: object.userData.material,
+            footstepSurface: normalizeFootstepSurface(object.userData.footstepSurface),
             door: object.userData.door ? normalizeDoor(object.userData.door) : undefined,
             animation: normalizeAnimation(object.userData.animation)
         };
@@ -911,6 +933,7 @@ import './scene-lighting.js';
                     position: { x: data.position.x + offset, y: data.position.y, z: data.position.z + offset },
                     rotation: data.rotation,
                     scale: data.scale,
+                    footstepSurface: data.footstepSurface,
                     door: data.door,
                     animation: data.animation
                 }));
@@ -959,6 +982,7 @@ import './scene-lighting.js';
         });
         normalizeDoor(item.door);
         normalizeAnimation(item.animation);
+        normalizeFootstepSurface(item.footstepSurface);
     }
 
     $('open').addEventListener('click', function () { if (!busy) $('open-file').click(); });

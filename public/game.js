@@ -3,6 +3,7 @@ import { PointerLockControls } from 'three/addons/controls/PointerLockControls.j
 import { CollisionWorld, PlayerCollider } from './player-collision.js';
 import { loadGameScene } from './scene-loading.js';
 import { DebugOverlay } from './debug-overlay.js';
+import { CompassBar, headingDegrees, formatHeading } from './compass.js';
 import { batchStaticAssets, StaticBatchVisibility } from './static-batches.js';
 import { DoorInteractions } from './doors.js';
 import { StreetLampLights } from './street-lights.js';
@@ -11,6 +12,9 @@ import { NPCSystem } from './npc-system.js';
 import { SceneResources } from './scene-resources.js';
 import { SceneTransitions, resolveArrival, placePlayer, frozenHour, resumeEpoch } from './scene-transitions.js';
 import { ModelLabels } from './model-labels.js';
+import { audio } from './audio-bootstrap.js';
+import { PlayerSounds, footstepSurface, normalizeFootstepSurface } from './footsteps.js';
+import { PlayState } from './play-state.js';
 import './asset-loader.js';
 import './skyboxes.js';
 import './scene-lighting.js';
@@ -27,6 +31,9 @@ var game = function(){
     var staticVisibility = null, animatedBarrel = null;
     var modelLabels = null;
     var debugOverlay = new DebugOverlay(document.getElementById('debug-overlay'));
+    var compass = new CompassBar(document.getElementById('compass'));
+    var playerSounds = new PlayerSounds(function (surface, action) { audio.effect(surface, action); });
+    var playState = new PlayState(), lastUnlockAt = -Infinity;
     var dayFog = new THREE.Color(0xafc4f2), nightFog = new THREE.Color(0x2e3b68);
 
     var playerHeight = 10;
@@ -57,31 +64,105 @@ var game = function(){
         var blocker = document.getElementById( 'blocker' );
         var instructions = document.getElementById( 'instructions' );
 
-        blocker.addEventListener( 'click', function ( event ) {
-            if ( ready && !event.target.closest('a') ) controls.lock();
-        }, false );
+        var options = document.getElementById('options');
+        var captureHint = document.getElementById('capture-hint');
+        var fallbackLook = new THREE.Euler(0, 0, 0, 'YXZ');
+        function showPlayScreen() {
+            playState.pause();
+            resetMovement();
+            playerSounds.reset();
+            blocker.style.display = '';
+            instructions.style.display = ready ? '' : 'none';
+            captureHint.hidden = true;
+            document.getElementById('crosshair').hidden = true;
+            document.getElementById('interaction-prompt').hidden = true;
+        }
+        document.getElementById('play-button').addEventListener('click', function () {
+            if (!ready) return;
+            audio.start();
+            controls.lock();
+        });
+        document.addEventListener('pointerdown', function (event) {
+            if (!ready || !playState.resumed || event.target !== renderer.domElement) return;
+            audio.start();
+            controls.lock();
+        });
+        document.addEventListener('mousemove', function (event) {
+            if (!ready || !playState.resumed || event.target !== renderer.domElement) return;
+            fallbackLook.setFromQuaternion(camera.quaternion);
+            fallbackLook.y -= event.movementX * 0.002 * controls.pointerSpeed;
+            fallbackLook.x -= event.movementY * 0.002 * controls.pointerSpeed;
+            fallbackLook.x = THREE.MathUtils.clamp(fallbackLook.x,
+                Math.PI / 2 - controls.maxPolarAngle, Math.PI / 2 - controls.minPolarAngle);
+            camera.quaternion.setFromEuler(fallbackLook);
+        });
+        document.getElementById('open-options').addEventListener('click', function () {
+            instructions.hidden = true;
+            options.hidden = false;
+            document.getElementById('music-volume').focus();
+        });
+        document.getElementById('close-options').addEventListener('click', function () {
+            options.hidden = true;
+            instructions.hidden = false;
+            document.getElementById('open-options').focus();
+        });
+        ['music', 'sfx'].forEach(function (channel) {
+            var input = document.getElementById(channel + '-volume');
+            var output = document.getElementById(channel + '-volume-value');
+            input.value = Math.round(audio[channel + 'Volume'] * 100);
+            output.value = input.value + '%';
+            input.addEventListener('input', function () {
+                audio.setVolume(channel, Number(input.value) / 100);
+                output.value = input.value + '%';
+            });
+        });
 
         controls.addEventListener( 'lock', function () {
+            playState.lock();
             prevTime = performance.now();
             if (skyStartedAt === undefined) skyStartedAt = prevTime / 1000;
             instructions.style.display = 'none';
             blocker.style.display = 'none';
+            captureHint.hidden = true;
             document.getElementById('crosshair').hidden = false;
         } );
 
         controls.addEventListener( 'unlock', function () {
-            speedBoost = false;
-            blocker.style.display = '';
-            instructions.style.display = ready ? '' : 'none';
-            document.getElementById('crosshair').hidden = true;
-            document.getElementById('interaction-prompt').hidden = true;
+            playState.unlock();
+            lastUnlockAt = performance.now();
+            showPlayScreen();
         } );
         
         scene.add( camera );
 
         var onKeyDown = function ( event ) {
             debugOverlay.handleKey(event);
-            if ( !controls.isLocked || !ready ) return;
+            if (event.code === 'Escape' && !event.repeat && !event.ctrlKey && !event.altKey && !event.metaKey && ready) {
+                if (playState.locked) return;
+                if (playState.resumed) {
+                    event.preventDefault();
+                    showPlayScreen();
+                    return;
+                }
+                if (!instructions.hidden && instructions.style.display !== 'none' &&
+                    performance.now() - lastUnlockAt >= 150 && playState.resume()) {
+                    event.preventDefault();
+                    audio.start();
+                    prevTime = performance.now();
+                    instructions.style.display = 'none';
+                    blocker.style.display = 'none';
+                    captureHint.hidden = false;
+                    document.getElementById('crosshair').hidden = false;
+                    if (navigator.userActivation?.isActive) {
+                        try {
+                            var request = document.body.requestPointerLock();
+                            if (request?.catch) request.catch(function () {});
+                        } catch {}
+                    }
+                    return;
+                }
+            }
+            if ( !playState.playing || !ready ) return;
             doors.handleKey(event, camera, ready);
             speedBoost = event.shiftKey;
             switch ( event.keyCode ) {
@@ -102,7 +183,12 @@ var game = function(){
                     moveRight = true;
                     break;
                 case 32: // space
-                    if ( canJump === true ) velocity.y += 175;
+                    if ( canJump === true ) {
+                        velocity.y += 175;
+                        var jumpFeet = camera.position.clone();
+                        jumpFeet.y -= playerHeight;
+                        playerSounds.jump(footstepSurface(collisionWorld, jumpFeet));
+                    }
                     canJump = false;
                     break;
             }
@@ -132,6 +218,7 @@ var game = function(){
         document.addEventListener( 'keyup', onKeyUp, false );
         window.addEventListener( 'blur', function () {
             speedBoost = false;
+            if (playState.resumed) showPlayScreen();
         } );
     }
 
@@ -190,12 +277,12 @@ var game = function(){
         //loadObjFromJSON('entities/eracoon/scene1.json');
         //loadObjFromJSON('entities/eracoon/landscape_asset_v2a.json');
         //loadObjFromJSON('entities/eracoon/LandscapeAsset_v1.json');
-        loadObjFromJSON('entities/FertileSoil/modular_gallery.json');
+        //loadObjFromJSON('entities/FertileSoil/modular_gallery.json');
         //loadObjFromJSON('entities/FertileSoil/modular_village.json');
         //loadObjFromJSON('entities/FertileSoil/modular_temple.json');
         //loadObjFromJSON('entities/FertileSoil/modular_terrain.json');
         //loadObjFromJSON('entities/scene.json');
-        //loadObjFromJSON('entities/countryside_desert.json');
+        loadObjFromJSON('entities/countryside_desert.json');
         //loadObjFromJSON('entities/town.json');
     }
 
@@ -206,8 +293,10 @@ var game = function(){
         debugOverlay.addMetric('X', function () { return camera.position.x.toFixed(2); });
         debugOverlay.addMetric('Y (eye height)', function () { return camera.position.y.toFixed(2); });
         debugOverlay.addMetric('Z', function () { return camera.position.z.toFixed(2); });
+        debugOverlay.addMetric('Facing', function () { return formatHeading(headingDegrees(camera.quaternion)); });
         debugOverlay.addMetric('Draw calls', function () { return renderer.info.render.calls.toLocaleString(); });
         debugOverlay.addMetric('Triangles', function () { return renderer.info.render.triangles.toLocaleString(); });
+        debugOverlay.addMetric('Music', function () { return audio.playingTitle || 'Not playing'; });
 
         scene = new THREE.Scene();
         streetLights = new StreetLampLights(scene);
@@ -241,14 +330,16 @@ var game = function(){
     
     function animate() {
         requestAnimationFrame( animate );
-        if ( !ready ) return;
+        if ( !ready ) {
+            compass.update(camera.quaternion, false);
+            return;
+        }
         var time = performance.now();
         var animationDelta = Math.min((time - animationTime) / 1000, 0.1);
         animationTime = time;
         animations.forEach(function (animation) { animation.update(animationDelta); });
-        if (npcs) npcs.update(animationDelta);
         var delta = Math.min(( time - prevTime ) / 1000, 0.05);
-        if ( controls.isLocked === true ) {
+        if ( playState.playing ) {
             velocity.x -= velocity.x * 10.0 * delta;
             velocity.z -= velocity.z * 10.0 * delta;
             velocity.y -= 9.8 * 100.0 * delta; // 100.0 = mass
@@ -262,22 +353,40 @@ var game = function(){
             right.normalize();
             var forward = new THREE.Vector3().crossVectors(camera.up, right).normalize();
             var horizontal = right.multiplyScalar(velocity.x * delta).addScaledVector(forward, -velocity.z * delta);
+            var previousPosition = camera.position.clone();
             var contact = playerCollider.move(horizontal, velocity.y * delta, velocity.y <= 0);
             playerCollider.getPosition(camera.position);
+            var stepFeet = camera.position.clone();
+            stepFeet.y -= playerHeight;
+            playerSounds.update({
+                grounded: contact.grounded,
+                delta: delta,
+                distance: Math.hypot(camera.position.x - previousPosition.x, camera.position.z - previousPosition.z),
+                sprint: speedBoost && (moveForward || moveBackward),
+                surface: function () { return footstepSurface(collisionWorld, stepFeet); }
+            });
             canJump = contact.grounded;
             if ((contact.grounded && velocity.y < 0) || (contact.hitCeiling && velocity.y > 0)) velocity.y = 0;
             prevTime = time;
         }
 
+        var listenerForward = new THREE.Vector3();
+        camera.getWorldDirection(listenerForward);
+        var listenerUp = new THREE.Vector3(0, 1, 0).applyQuaternion(camera.quaternion);
+        audio.updateListener(camera.position, listenerForward, listenerUp);
+        if (npcs) npcs.update(animationDelta, function (position) {
+            if (audio.canHear(position)) audio.effectAt(footstepSurface(collisionWorld, position), 'walk', position);
+        });
+
         var feet = camera.position.clone();
         feet.y -= playerHeight;
-        var destination = transitions && transitions.update(feet, controls.isLocked);
+        var destination = transitions && transitions.update(feet, playState.playing);
         if (destination) {
             loadObjFromJSON(destination.scene, destination.arrival,
                 frozenHour(skybox && skybox.timeOfDay, time / 1000, skyStartedAt));
             return;
         }
-        doors.update(delta, camera, controls.isLocked, playerCollider.capsule);
+        doors.update(delta, camera, playState.playing, playerCollider.capsule);
         if(animatedBarrel){
             animatedBarrel.rotation.y += 0.01;
             collisionWorld.update(animatedBarrel);
@@ -286,6 +395,7 @@ var game = function(){
         if (modelLabels) modelLabels.update();
         if (staticVisibility) staticVisibility.update(camera);
         renderer.render( scene, camera );
+        compass.update(camera.quaternion, playState.playing);
         debugOverlay.update(performance.now());
     }
 
@@ -295,7 +405,9 @@ var game = function(){
             var daylight = SceneLighting.applyCycle(sceneLights, sceneLighting, skyFrame.elevation, skyFrame.azimuth);
             scene.fog.color.copy(nightFog).lerp(dayFog, daylight);
         }
-        streetLights.update(camera, SceneSkyboxes.nightFactor(skybox, skyFrame));
+        var nightFactor = SceneSkyboxes.nightFactor(skybox, skyFrame);
+        streetLights.update(camera, nightFactor);
+        audio.setNightFactor(nightFactor);
     }
 
     function resetMovement() {
@@ -304,6 +416,7 @@ var game = function(){
     }
 
     function unloadLevel() {
+        audio.stopPositional();
         if (modelLabels) modelLabels.dispose();
         modelLabels = null;
         if (npcs) npcs.dispose();
@@ -339,6 +452,8 @@ var game = function(){
         ready = false;
         pendingLoad = { path: path, arrival: arrival, hour: hour };
         resetMovement();
+        playerSounds.reset();
+        audio.setScene(null);
         var loading = document.getElementById('loading');
         var message = document.getElementById('loading-message');
         var progress = document.getElementById('loading-progress');
@@ -354,8 +469,10 @@ var game = function(){
             (path === 'entities/town.json' ? 'town' : 'the countryside') : 'Loading scene';
         document.getElementById('blocker').style.display = '';
         instructions.hidden = true;
+        document.getElementById('options').hidden = true;
         instructions.style.display = 'none';
         document.getElementById('crosshair').hidden = true;
+        document.getElementById('capture-hint').hidden = true;
         document.getElementById('interaction-prompt').hidden = true;
         retry.hidden = true;
         progress.hidden = false;
@@ -469,13 +586,15 @@ var game = function(){
             prevTime = animationTime;
             resetMovement();
             activePath = path;
+            audio.setScene(path);
             ready = true;
             loading.hidden = true;
             loading.setAttribute('aria-busy', 'false');
             instructions.hidden = false;
-            instructions.style.display = controls.isLocked ? 'none' : '';
-            document.getElementById('blocker').style.display = controls.isLocked ? 'none' : '';
-            document.getElementById('crosshair').hidden = !controls.isLocked;
+            instructions.style.display = playState.playing ? 'none' : '';
+            document.getElementById('blocker').style.display = playState.playing ? 'none' : '';
+            document.getElementById('crosshair').hidden = !playState.playing;
+            document.getElementById('capture-hint').hidden = !playState.resumed;
         } catch (error) {
             unloadLevel();
             console.error('Failed to load scene ' + path, error);
@@ -518,6 +637,7 @@ var game = function(){
             obj = animation.root;
         }
         obj.name = entity.name;
+        if (entity.footstepSurface !== undefined) obj.userData.footstepSurface = normalizeFootstepSurface(entity.footstepSurface);
         obj.position.set(entity.position.x + offset.position.x, entity.position.y + offset.position.y, entity.position.z + offset.position.z);
         obj.scale.set(entity.scale.x + offset.scale.x, entity.scale.y + offset.scale.y, entity.scale.z + offset.scale.z);
         obj.rotation.set(entity.rotation.x + offset.rotation.x, entity.rotation.y + offset.rotation.y, entity.rotation.z + offset.rotation.z);

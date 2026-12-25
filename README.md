@@ -15,12 +15,17 @@ geometry, textures, and the sky. Play becomes available after loading finishes;
 if a resource fails, use **Retry loading** to try again.
 
 Press **F3** on the game page to toggle diagnostics: world-space X/Y/Z camera
-coordinates (Y is the eye position), FPS averaged over half a second, draw calls,
+coordinates (Y is the eye position), facing direction in degrees, FPS averaged over half a second, draw calls,
 and submitted triangles.
 The overlay starts hidden and works while playing or paused. Unmodified F3
 suppresses the browser's Find action on this page; OS or browser-reserved
 shortcuts may still take precedence. Additional diagnostics can be registered
 with `DebugOverlay.addMetric(label, read)`.
+
+A top-center compass scrolls with your facing direction while playing, with
+5-degree tick marks, 15-degree labels, and cardinal/intercardinal directions.
+The fixed center pointer shows your heading: north is -Z (0 degrees), east +X
+(90), south +Z (180), and west -X (270). Looking up or down does not change it.
 
 Search for a model, select it, and drag the **Drag into scene** button onto the
 ground grid. Drag the preview to orbit it and use the mouse wheel to zoom.
@@ -102,23 +107,74 @@ if present, also becomes the gallery's default start.
 
 The countryside scene is `public/entities/countryside_desert.json`: approximately
 8,000 world units of winding desert trail, 18-28 units wide, through sandy
-valleys, scrub, dry grass, sandstone boulders, and rocky hills. There are no
+valleys, scrub, dry grass, layered escarpments, cliffs, and mountain ranges. There are no
 saguaros. The trail starts at the player spawn and ends at an open city entrance,
 with turning space before its drawbridge for the patrolling NPC.
-Rocks and hills guide travel without completely enclosing the landscape.
+The former trail-edge boulder rows are replaced with the modular desert pack's
+sandy foothills, sandstone shelves, tall cliff sections, and distant peaks.
+Wider valleys alternate with sandstone and terracotta canyon stretches.
+Terrain guides travel while keeping the route and clearing approaches open.
 Twelve flat side clearings, 48-70 units across, have open connecting
 spurs for future campsites, traveling merchants, or bandit encounters.
 The first contains a decorative raven hovering at eye level; the others remain
 empty. They contain no encounter logic or furnishings.
 
+Continuous sandstone terrain encloses the playable countryside before the ground
+ends. The sides and far border retain 224-unit cliffs; behind spawn, overlapping
+original `Mountain_1` through `Mountain_4` models replace the repeated upper cliff
+tiers. Varied, overlapping mountain foothills hide their solid native wall
+foundation without a continuous line of projecting ledges.
+The border uses real terrain, not invisible barriers or position clamping.
+Other climbable scenery stays at least 56 units inside it; the trail, clearings,
+and town entrance stay open.
+
+Behind the original spawn, the arched cave entrance sits 56 units back into that
+spawn-side cliff foundation. Layered mountain masses overlap the tiled facade
+beside and above the entrance, with their upper bases buried in supporting peaks.
+The mountain overhead covers the cave arch without obstructing its passage.
+Native downward-facing floor tiles close its otherwise open base. The cave
+ledges retain their original outward orientation, with precisely fitted back,
+side, and bottom caps so the mouth is solid from both directions. Its extended
+approach connects to the spawn clearing, and recessed timber supports lead into a
+walkable vaulted interior ending at a rounded back wall before the ground ends.
+The named `fromCave` arrival sits outside the mouth and faces
+back down the trail and is ready for a future scene connection; no cave gate or
+destination is active yet. The initial player spawn and NPC patrol are unchanged.
+
 Run `npm run generate:countryside-desert` to regenerate just the desert scene
 and its derived assets deterministically. This overwrites
 `public/entities/countryside_desert.json` and the generated models/materials
-under `public/assets/generated/countryside-desert`, not the town. Its 4,819
-placements reuse 91 models, including the raven, city entrance, and short curved trail chunks; shrubs,
-grass, rocks, hills, and ground share models. Desert materials and plants
-derive from the bundled CC0 Kenney Nature Kit, with procedural terrain and
-deadwood. Original vendor assets are unchanged.
+under `public/assets/generated/countryside-desert`, not the town. Its 14,500
+placements reuse 123 models, including the raven, city entrance, and short curved trail chunks; shrubs,
+grass, terrain formations, and ground share models. Shrubs and grasses derive
+from the bundled CC0 Kenney Nature Kit; terrain and the complete cave reuse
+`public/assets/FertileSoil/modular_desert`. The trail and deadwood are generated.
+Terrain is assembled on each formation's shared grid at one uniform scale:
+matching sides meet rounded corners and plateau floors, while flush-crest
+transition tiles connect gentle and sharp slopes. Native pivots and measured
+edge profiles determine the joins, rather than independently fitted bounds.
+The enclosing cliffs use compatible 14-, 28-, and 56-unit native wall panels,
+with shared 14-unit corners and rock bands. The rear mountains retain their
+original proportions, and the upper side-wall returns end inside the corner peaks.
+The cave uses matching entrance, crown, floor, wall, vault, and return-corner
+pieces. No generated terrain backings or cave lining are used, and original
+pack assets are unchanged. The entrance base uses a winding-corrected copy of
+the native OBJ: only face order and normals are reversed, preserving its vertices,
+UVs, and mating profiles so the floor remains visible while walking out.
+The four mouth ledges use a closed copy of the original native model: its exterior
+faces and vertices are unchanged, while matching caps fill the missing surfaces.
+The rounded and flat lower mouth pieces also have fitted rear, side, and bottom
+caps, closing the gaps beside the doorway when viewed from inside the cave.
+Their original exterior faces, floor winding, UVs, and mating profiles are retained.
+The arch-side pieces are also closed up to the roof, filling the transition gaps
+above those lower sides and beside the rounded opening.
+There is no global double-sided rendering change or oversized underside patch.
+Seam tests cover the full length of mating edges,
+including rotated/scaled formations, every border corner, and the source
+entrance's small boolean-cut export tolerance. Tests also check mountain coverage
+over the cave arch and support beneath the stacked peaks. Player-collision
+tests push against every border tile seam and corner, try the mountain approaches,
+walk the cave and trail, and preserve the existing town crossing.
 The desert uses the existing 240-second day/night cycle with stars and moon,
 starting at sunrise on first play. Open the JSON in the editor to inspect
 or edit it. Named `Desert clearing 01` through `Desert clearing 12` ground and
@@ -175,8 +231,10 @@ desert entrance, facing back down the trail, not the original desert spawn.
 Travel is automatic and directional: nearby walls, ramparts, and NPC movement
 do not activate it. Arrival points are outside return triggers, so standing
 still cannot immediately send you back. A loading overlay covers unloading the
-old level and preparing the destination. Release/repress movement after arrival;
-if pointer lock was lost, click to resume. Retry attempts the intended
+old level and preparing the destination. Release/repress movement after arrival.
+After the first mouse capture, Escape opens the play screen and can resume the
+game. If the browser will not recapture the mouse on Escape, mouse look is
+limited by the screen edges until you click the game. Retry attempts the intended
 destination rather than restarting the desert journey.
 
 The current day/night phase is preserved and frozen while loading. Only the
@@ -303,6 +361,24 @@ other panorama skies and None keep them off. The fixed light pool avoids hundred
 of dynamic lights; street lamps do not cast shadows. Nearby lighting fades in,
 and outgoing lamps fade out before their light slots are reassigned, avoiding
 abrupt changes while walking. Distant lantern panels retain their nighttime glow.
+
+The game plays the numbered full music tracks in order and restarts the playlist
+after the last track. Music begins loading immediately and starts as soon as the
+browser allows; if autoplay is blocked, the first interaction starts it. Use the
+speaker button on the loading/play screen to mute or unmute music. Open **Options**
+on the play/Escape screen to adjust music
+and sound effects independently; settings are saved in browser storage. Forest
+ambience in the desert countryside blends between day and night with the sky.
+Music and ambience continue while the controls screen is open. F3 displays the
+current music track in the debug overlay.
+
+Player footsteps, jumps, and landings use the surface of the ground beneath the
+player. Walking NPCs also make surface-specific footsteps, spatialized and
+attenuated relative to the player's position and controlled by the SFX volume.
+Scene objects may have an optional `footstepSurface` property with the
+value `dirt`, `stone`, `wood`, or `water`; untagged ground defaults to dirt.
+Select an object in the editor and use **Footstep surface** to edit or clear its
+tag. The countryside and town generators tag their known walkable surfaces.
 
 The town uses the procedural **Sky** atmosphere with drifting clouds, stars, and a moon,
 starting at sunrise when you first click to play. Loading and waiting at the
