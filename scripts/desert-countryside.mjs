@@ -161,6 +161,11 @@ export function desertLayout() {
     });
     Object.assign(scene, gateway.travel);
     scene.arrivals.fromCave = terrain.arrival;
+    scene.gates.push({
+        id: 'enter-forest-cave', center: { x: 0, y: 0.62, z: terrain.cave.entranceZ + 56 },
+        normal: { x: 0, y: 0, z: 1 }, halfWidth: 12, minY: 0.2, maxY: 18,
+        destination: { scene: 'entities/countryside_forest.json', arrival: 'fromDesert' }
+    });
     // Preserve seeded foliage elsewhere when reserving the new entrance.
     const removed = new Set(footprints.filter(p => !gateway.clear(p.x, p.z, p.radius)).map(p => p.name));
     for (let i = footprints.length - 1; i >= 0; i--) if (removed.has(footprints[i].name)) footprints.splice(i, 1);

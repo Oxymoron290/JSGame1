@@ -15,6 +15,17 @@ const url = path => path.split('/').map(encodeURIComponent).join('/');
 const clamp = value => Math.max(0, Math.min(1, value));
 const storageKey = 'jsgame1.audio';
 
+function startingTrack(storage, random) {
+    const key = storageKey + '.lastTrack';
+    let previous;
+    try { previous = JSON.parse(storage?.getItem(key) || 'null'); } catch { /* Storage is optional. */ }
+    const excludePrevious = Number.isInteger(previous) && previous >= 0 && previous < tracks.length;
+    let index = Math.floor(random() * (tracks.length - (excludePrevious ? 1 : 0)));
+    if (excludePrevious && index >= previous) index++;
+    try { storage?.setItem(key, String(index)); } catch { /* Storage is optional. */ }
+    return index;
+}
+
 function soundUrl(surface, action, extension, random) {
     const names = { dirt: 'Dirt', stone: 'Stone', water: 'Water', wood: 'Wood' };
     const name = names[surface] || names.dirt;
@@ -31,7 +42,7 @@ function setVector(target, prefix, value) {
 }
 
 export class GameAudio {
-    constructor({ createAudio = () => new Audio(), createContext, storage } = {}) {
+    constructor({ createAudio = () => new Audio(), createContext, storage, random = Math.random } = {}) {
         this.createAudio = createAudio;
         this.createContext = createContext || (() => {
             const Context = globalThis.AudioContext || globalThis.webkitAudioContext;
@@ -53,8 +64,8 @@ export class GameAudio {
         } catch { /* Storage is optional. */ }
         this.music = createAudio();
         this.music.preload = 'auto';
-        this.index = 0;
-        this.music.src = url('assets/Music/Tracks/' + tracks[0][1]);
+        this.index = startingTrack(this.storage, random);
+        this.music.src = url('assets/Music/Tracks/' + tracks[this.index][1]);
         this.music.muted = this.musicMuted;
         this.day = createAudio();
         this.night = createAudio();
@@ -62,6 +73,11 @@ export class GameAudio {
         this.day.src = url('assets/SFX/Forest Day/Forest Day.' + this.sfxExtension);
         this.night.src = url('assets/SFX/Forest Night/Forest Night.' + this.sfxExtension);
         this.day.loop = this.night.loop = true;
+        this.sea = null;
+        this.waterFactor = 0;
+        this.waterAttempt = 0;
+        this.waterPlaybackFailed = false;
+        this.scenePath = null;
         this.started = false;
         this.playingTitle = null;
         this.musicConfirmed = false;
@@ -99,6 +115,8 @@ export class GameAudio {
         if (this.context?.state === 'suspended') {
             try { this.context.resume()?.catch(() => {}); } catch { /* Playback can be retried on the next gesture. */ }
         }
+        this.waterPlaybackFailed = false;
+        if (this.sea?.paused) this.startWaterAmbience();
         if (this.started) {
             if (!this.musicConfirmed || this.music.paused) this.startMusic();
             if (this.ambience && (this.day.paused || this.night.paused)) this.startAmbience();
@@ -180,12 +198,17 @@ export class GameAudio {
         this.music.muted = this.musicMuted;
         this.day.volume = this.sfxVolume * (1 - this.nightFactor);
         this.night.volume = this.sfxVolume * this.nightFactor;
+        if (this.sea) this.sea.volume = this.sfxVolume * this.waterFactor;
         for (const effect of this.effects) effect.volume = this.sfxVolume;
         for (const effect of this.positionalEffects) this.updatePositionalVolume(effect);
     }
 
     setScene(path) {
-        const enabled = path === 'entities/countryside_desert.json';
+        if (path !== this.scenePath) {
+            this.stopWaterAmbience();
+            this.scenePath = path;
+        }
+        const enabled = ['entities/countryside_desert.json', 'entities/countryside_forest.json'].includes(path);
         if (enabled === this.ambience) return;
         this.ambience = enabled;
         if (enabled && this.started) this.startAmbience();
@@ -203,6 +226,44 @@ export class GameAudio {
     setNightFactor(value) {
         this.nightFactor = clamp(Number.isFinite(value) ? value : 0);
         this.applyVolumes();
+    }
+
+    updateWaterAmbience(distance, delta) {
+        const amount = Number.isFinite(distance) ? clamp((130 - distance) / 110) : 0;
+        const target = amount * amount * (3 - 2 * amount), previous = this.waterFactor;
+        const elapsed = Number.isFinite(delta) ? Math.max(0, delta) : 0;
+        this.waterFactor += (target - this.waterFactor) * (1 - Math.exp(-2.5 * elapsed));
+        if (target === 0 && this.waterFactor < 0.001) this.waterFactor = 0;
+        if (this.waterFactor === 0) {
+            if (previous > 0) this.stopWaterAmbience();
+            return;
+        }
+        if (!this.sea && this.waterFactor > 0.001) {
+            this.sea = this.createAudio();
+            this.sea.src = url('assets/SFX/Sea/Sea.' + this.sfxExtension);
+            this.sea.loop = true;
+        }
+        if (!this.sea) return;
+        this.sea.volume = this.sfxVolume * this.waterFactor;
+        if (this.started && this.sea.paused) this.startWaterAmbience();
+    }
+
+    startWaterAmbience() {
+        if (!this.sea || this.waterFactor === 0 || this.waterPlaybackFailed) return;
+        const attempt = ++this.waterAttempt;
+        this.play(this.sea, () => {
+            if (attempt === this.waterAttempt) this.waterPlaybackFailed = true;
+        });
+    }
+
+    stopWaterAmbience() {
+        this.waterAttempt++;
+        this.waterPlaybackFailed = false;
+        this.waterFactor = 0;
+        if (this.sea) {
+            this.sea.volume = 0;
+            this.sea.pause();
+        }
     }
 
     effect(surface, action, random = Math.random) {

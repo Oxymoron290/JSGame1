@@ -91,7 +91,7 @@ test('a music metric follows playlist changes and unavailable playback', () => {
             pause() { this.paused = true; }
         };
     }
-    const audio = new GameAudio({ createAudio: sound, storage: null });
+    const audio = new GameAudio({ createAudio: sound, storage: null, random: () => 0 });
     const root = element();
     const overlay = new DebugOverlay(root);
     overlay.addMetric('Music', () => audio.playingTitle || 'Not playing');

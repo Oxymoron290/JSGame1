@@ -290652,6 +290652,26 @@
         "scene": "entities/town.json",
         "arrival": "fromDesert"
       }
+    },
+    {
+      "id": "enter-forest-cave",
+      "center": {
+        "x": 0,
+        "y": 0.62,
+        "z": 294
+      },
+      "normal": {
+        "x": 0,
+        "y": 0,
+        "z": 1
+      },
+      "halfWidth": 12,
+      "minY": 0.2,
+      "maxY": 18,
+      "destination": {
+        "scene": "entities/countryside_forest.json",
+        "arrival": "fromDesert"
+      }
     }
   ]
 }

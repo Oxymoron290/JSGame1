@@ -1,0 +1,17 @@
+newmtl trail
+Ka 0 0 0
+Kd 0.42 0.32 0.19
+Ks 0 0 0
+Ns 0
+
+newmtl water
+Ka 0 0 0
+Kd 0.16 0.43 0.48
+Ks 0.3 0.3 0.3
+Ns 32
+
+newmtl grass
+Ka 0 0 0
+Kd 0.1333 0.5451 0.1333
+Ks 1 1 1
+Ns 0

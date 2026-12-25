@@ -11,7 +11,8 @@ import { townFortifications, townGateTravel } from '../scripts/town-fortificatio
 
 const read = name => JSON.parse(readFileSync(new URL('../public/' + name, import.meta.url), 'utf8'));
 const desertPath = 'entities/countryside_desert.json', townPath = 'entities/town.json';
-const data = Object.fromEntries([desertPath, townPath].map(path => [path, normalizeSceneTravel(read(path))]));
+const data = Object.fromEntries([desertPath, townPath, 'entities/countryside_forest.json']
+    .map(path => [path, normalizeSceneTravel(read(path))]));
 const layout = desertLayout(), templates = new Map();
 function world(items, region) {
     const result = new CollisionWorld();
@@ -42,7 +43,10 @@ function walk(collider, target) {
 }
 
 test('desert gateway preserves the original town assembly and clears local scenery without changing the NPC route', () => {
-    assert.deepEqual(layout.gateway.travel, data[desertPath]);
+    assert.deepEqual(layout.gateway.travel.gates[0], data[desertPath].gates[0]);
+    for (const [name, arrival] of Object.entries(layout.gateway.travel.arrivals)) {
+        assert.deepEqual(arrival, data[desertPath].arrivals[name]);
+    }
     assert.deepEqual(normalizeSceneTravel(layout.scene), data[desertPath]);
     assert.deepEqual(townGateTravel(), data[townPath]);
     for (const scene of Object.values(data)) {

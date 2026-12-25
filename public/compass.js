@@ -15,6 +15,16 @@ export function formatHeading(degrees) {
     return rounded.toFixed(1) + '\u00b0 ' + directions[Math.round(rounded / 45) % 8];
 }
 
+export function compassWaypoints(scene) {
+    const points = (scene.gates || []).map(gate => ({ label: gate.id.replace(/-/g, ' '), position: gate.center }));
+    for (const [id, arrival] of Object.entries(scene.arrivals || {})) {
+        if (points.some(point => Math.hypot(point.position.x - arrival.position.x,
+            point.position.z - arrival.position.z) < 5)) continue;
+        points.push({ label: id.replace(/([a-z])([A-Z])/g, '$1 $2'), position: arrival.position });
+    }
+    return points;
+}
+
 export class CompassBar {
     constructor(element) {
         this.element = element;
@@ -38,15 +48,42 @@ export class CompassBar {
             this.tape.append(mark);
         }
         window.append(this.tape);
+        this.window = window;
+        this.markers = [];
         element.append(window);
     }
 
-    update(quaternion, visible = true) {
+    setWaypoints(points) {
+        for (const marker of this.markers) marker.icon.remove();
+        this.markers = points.map(point => {
+            const icon = this.element.ownerDocument.createElement('img');
+            icon.className = 'compass-exit';
+            icon.src = 'assets/icons/PNG/White/2x/exit.png';
+            icon.alt = point.label;
+            icon.title = point.label;
+            this.window.append(icon);
+            return { ...point, icon };
+        });
+    }
+
+    update(quaternion, visible = true, position) {
         this.element.hidden = !visible;
         if (!visible) return;
         const heading = headingDegrees(quaternion);
         this.tape.style.transform = `translateX(${-heading * 2}px)`;
         const text = formatHeading(heading);
         this.element.setAttribute('aria-label', 'Compass heading: ' + text);
+        for (const marker of this.markers) {
+            marker.icon.hidden = !position;
+            if (!position) continue;
+            const dx = marker.position.x - position.x, dz = marker.position.z - position.z;
+            if (Math.hypot(dx, dz) < 2) {
+                marker.icon.hidden = true;
+                continue;
+            }
+            const bearing = normalize(Math.atan2(dx, -dz) * 180 / Math.PI);
+            const offset = ((bearing - heading + 540) % 360) - 180;
+            marker.icon.style.transform = `translateX(calc(-50% + ${offset * 2}px))`;
+        }
     }
 }

@@ -1,4 +1,4 @@
-import { Box3, Matrix4, Triangle, Vector3 } from 'three';
+import { Box3, Matrix4, Ray, Triangle, Vector3 } from 'three';
 import { Capsule } from 'three/addons/math/Capsule.js';
 import { Octree } from 'three/addons/math/Octree.js';
 
@@ -381,7 +381,11 @@ export class PlayerCollider {
                 }
             }
             const foot = this.capsule.start.y - this.radius;
-            if (foot < 0) {
+            // Retain the default floor only where no authored below-zero terrain exists.
+            const lowerGround = foot < 0 && this.world.raycast(new Ray(
+                new Vector3(this.capsule.start.x, SKIN, this.capsule.start.z), new Vector3(0, -1, 0)),
+            Math.max(this.height * 8, -foot + this.stepHeight));
+            if (foot < 0 && (!lowerGround || lowerGround.position.y >= -SKIN)) {
                 this.capsule.translate(new Vector3(0, -foot, 0));
                 if (dy <= 0) this.grounded = true;
             } else if (!verticalHit || verticalHit.normal.y <= 0.5) {

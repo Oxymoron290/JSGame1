@@ -20,14 +20,8 @@
         <div id="capture-hint" role="status" hidden>Click the game to capture the mouse</div>
         <div id="blocker">
             <button id="music-toggle" type="button" aria-label="Mute music" aria-pressed="false" title="Mute music">
-                <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
-                    <path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"></path>
-                    <g id="music-icon-on" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                        <path d="M15 9a4 4 0 0 1 0 6"></path>
-                        <path d="M18 6a8 8 0 0 1 0 12"></path>
-                    </g>
-                    <image id="music-icon-muted" hidden href="assets/inputs/Flairs/Default/flair_disabled_cross_outline.png" width="24" height="24"></image>
-                </svg>
+                <img id="music-icon-on" src="assets/icons/PNG/White/2x/musicOn.png" width="28" height="28" alt="">
+                <img id="music-icon-muted" src="assets/icons/PNG/White/2x/musicOff.png" width="28" height="28" alt="" hidden>
             </button>
             <section id="loading" aria-busy="true">
                 <h1 id="loading-title">Loading scene</h1>

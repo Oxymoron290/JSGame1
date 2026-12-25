@@ -44,6 +44,19 @@ test('steps onto obstacles no taller than one third of the player height', () =>
     assert.equal(collider.grounded, true);
 });
 
+test('authored below-zero ground replaces the implicit floor without removing the empty-world safety floor', () => {
+    const world = new CollisionWorld();
+    box(world, 0, -8.5, 0, 30, 1, 30);
+    const collider = player(world);
+    for (let i = 0; i < 100; i++) collider.move(new Vector3(), -0.2);
+    assert.ok(Math.abs(position(collider).y - 2) < 0.01, JSON.stringify(position(collider)));
+    assert.equal(collider.grounded, true);
+    const empty = player(new CollisionWorld());
+    for (let i = 0; i < 100; i++) empty.move(new Vector3(), -0.2);
+    assert.equal(position(empty).y, 10);
+    assert.equal(empty.grounded, true);
+});
+
 test('walks over a small pebble narrower than the player capsule', () => {
     const world = new CollisionWorld();
     box(world, 5, 0.1, 0, 0.2, 0.2, 0.2);

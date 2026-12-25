@@ -3,7 +3,8 @@ import { PointerLockControls } from 'three/addons/controls/PointerLockControls.j
 import { CollisionWorld, PlayerCollider } from './player-collision.js';
 import { loadGameScene } from './scene-loading.js';
 import { DebugOverlay } from './debug-overlay.js';
-import { CompassBar, headingDegrees, formatHeading } from './compass.js';
+import { CompassBar, compassWaypoints, headingDegrees, formatHeading } from './compass.js';
+import { SceneMotion, normalizeCollision } from './scene-motion.js';
 import { batchStaticAssets, StaticBatchVisibility } from './static-batches.js';
 import { DoorInteractions } from './doors.js';
 import { StreetLampLights } from './street-lights.js';
@@ -15,6 +16,7 @@ import { ModelLabels } from './model-labels.js';
 import { audio } from './audio-bootstrap.js';
 import { PlayerSounds, footstepSurface, normalizeFootstepSurface } from './footsteps.js';
 import { PlayState } from './play-state.js';
+import { WaterProximity } from './water-proximity.js';
 import './asset-loader.js';
 import './skyboxes.js';
 import './scene-lighting.js';
@@ -39,6 +41,7 @@ var game = function(){
     var playerHeight = 10;
     var renderDistance = 320;
     var collisionWorld = new CollisionWorld();
+    var waterProximity = new WaterProximity();
     var playerCollider = new PlayerCollider(collisionWorld, playerHeight);
     var doors = new DoorInteractions(collisionWorld, document.getElementById('interaction-prompt'));
 
@@ -282,7 +285,7 @@ var game = function(){
         //loadObjFromJSON('entities/FertileSoil/modular_temple.json');
         //loadObjFromJSON('entities/FertileSoil/modular_terrain.json');
         //loadObjFromJSON('entities/scene.json');
-        loadObjFromJSON('entities/countryside_desert.json');
+        loadObjFromJSON('entities/countryside_forest.json');
         //loadObjFromJSON('entities/town.json');
     }
 
@@ -337,7 +340,9 @@ var game = function(){
         var time = performance.now();
         var animationDelta = Math.min((time - animationTime) / 1000, 0.1);
         animationTime = time;
-        animations.forEach(function (animation) { animation.update(animationDelta); });
+        animations.forEach(function (animation) {
+            if (!(animation instanceof SceneMotion) || playState.playing) animation.update(animationDelta);
+        });
         var delta = Math.min(( time - prevTime ) / 1000, 0.05);
         if ( playState.playing ) {
             velocity.x -= velocity.x * 10.0 * delta;
@@ -374,6 +379,7 @@ var game = function(){
         camera.getWorldDirection(listenerForward);
         var listenerUp = new THREE.Vector3(0, 1, 0).applyQuaternion(camera.quaternion);
         audio.updateListener(camera.position, listenerForward, listenerUp);
+        audio.updateWaterAmbience(waterProximity.distanceTo(camera.position, 130), animationDelta);
         if (npcs) npcs.update(animationDelta, function (position) {
             if (audio.canHear(position)) audio.effectAt(footstepSurface(collisionWorld, position), 'walk', position);
         });
@@ -395,7 +401,7 @@ var game = function(){
         if (modelLabels) modelLabels.update();
         if (staticVisibility) staticVisibility.update(camera);
         renderer.render( scene, camera );
-        compass.update(camera.quaternion, playState.playing);
+        compass.update(camera.quaternion, playState.playing, camera.position);
         debugOverlay.update(performance.now());
     }
 
@@ -417,6 +423,8 @@ var game = function(){
 
     function unloadLevel() {
         audio.stopPositional();
+        audio.stopWaterAmbience();
+        waterProximity.clear();
         if (modelLabels) modelLabels.dispose();
         modelLabels = null;
         if (npcs) npcs.dispose();
@@ -429,6 +437,7 @@ var game = function(){
         resources.dispose(scene);
         resources = new SceneResources();
         staticVisibility = animatedBarrel = transitions = null;
+        compass.setWaypoints([]);
         scene = sceneLights = streetLights = null;
         collisionWorld = new CollisionWorld();
         playerCollider = new PlayerCollider(collisionWorld, playerHeight);
@@ -466,7 +475,8 @@ var game = function(){
         loading.hidden = false;
         loading.setAttribute('aria-busy', 'true');
         document.getElementById('loading-title').textContent = activePath ? 'Traveling to ' +
-            (path === 'entities/town.json' ? 'town' : 'the countryside') : 'Loading scene';
+            (path === 'entities/town.json' ? 'town' : path === 'entities/countryside_forest.json' ?
+                'the forest' : 'the desert') : 'Loading scene';
         document.getElementById('blocker').style.display = '';
         instructions.hidden = true;
         document.getElementById('options').hidden = true;
@@ -515,7 +525,7 @@ var game = function(){
                 loadObject: async function (entity) {
                     var object = await loadObj(entity, null, manager, objCache);
                     if (showModelLabels) labeledObjects.push({ object: object, mesh: entity.mesh });
-                    if (/\.obj$/i.test(entity.mesh) && entity.name !== 'Prop_Barrel_1' &&
+                    if (/\.obj$/i.test(entity.mesh) && entity.motion === undefined && entity.name !== 'Prop_Barrel_1' &&
                         !object.userData.door?.interactable) staticAssets.push(object);
                 },
                 onProgress: function (state) {
@@ -574,6 +584,7 @@ var game = function(){
             var feet = camera.position.clone();
             feet.y -= playerHeight;
             transitions = new SceneTransitions(level.gates || [], feet, playerCollider.radius);
+            compass.setWaypoints(compassWaypoints(level));
             message.textContent = 'Preparing the first frame...';
             await new Promise(function (resolve) { requestAnimationFrame(resolve); });
             skyStartedAt = resumeEpoch(skybox && skybox.timeOfDay, hour, performance.now() / 1000);
@@ -636,14 +647,17 @@ var game = function(){
             animations.push(animation);
             obj = animation.root;
         }
+        if (entity.motion !== undefined) animations.push(new SceneMotion(obj, entity.motion));
         obj.name = entity.name;
         if (entity.footstepSurface !== undefined) obj.userData.footstepSurface = normalizeFootstepSurface(entity.footstepSurface);
         obj.position.set(entity.position.x + offset.position.x, entity.position.y + offset.position.y, entity.position.z + offset.position.z);
         obj.scale.set(entity.scale.x + offset.scale.x, entity.scale.y + offset.scale.y, entity.scale.z + offset.scale.z);
         obj.rotation.set(entity.rotation.x + offset.rotation.x, entity.rotation.y + offset.rotation.y, entity.rotation.z + offset.rotation.z);
         var door = entity.door !== undefined ? doors.add(obj, entity.door) : null;
-        if (entity.animation === undefined) collisionWorld.add(obj, door?.settings.interactable ? door.pivot : null);
+        if (entity.animation === undefined && normalizeCollision(entity.collision) !== false &&
+            entity.motion?.type !== 'spin') collisionWorld.add(obj, door?.settings.interactable ? door.pivot : null);
         scene.add(obj);
+        waterProximity.add(obj);
         streetLights.register(obj, entity.mesh);
         return obj;
     }

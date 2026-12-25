@@ -26,6 +26,9 @@ A top-center compass scrolls with your facing direction while playing, with
 5-degree tick marks, 15-degree labels, and cardinal/intercardinal directions.
 The fixed center pointer shows your heading: north is -Z (0 degrees), east +X
 (90), south +Z (180), and west -X (270). Looking up or down does not change it.
+Exit icons below the ticks point toward the current scene's gates and named
+spawn/arrival points, updating as you walk. They use the bundled white exit icon
+and refresh when changing scenes.
 
 Search for a model, select it, and drag the **Drag into scene** button onto the
 ground grid. Drag the preview to orbit it and use the mouse wheel to zoom.
@@ -105,7 +108,52 @@ placements and prefixes their IDs/names with the collection name (for example,
 `village: entrance`). Gate destinations are unchanged. Terrain's `start` arrival,
 if present, also becomes the gallery's default start.
 
-The countryside scene is `public/entities/countryside_desert.json`: approximately
+### Forest countryside
+
+The game starts in `public/entities/countryside_forest.json`, outside the near
+cave facing an approximately 8,000-unit winding trail. Twelve connected clearings
+alternate between dense cedar/oak/pine forest and the stream bank. The stream
+loosely follows the trail; across it, native rock cliffs and large mountain
+masses enclose the valley. Three waterfalls feed tributaries into the stream,
+and rocky rapids break up its flow. Scattered smaller trees shade the riverside,
+much more sparsely than the dense forest opposite. A timber-framed sawmill
+connects to the turning waterwheel beside the sixth clearing, with supported
+flumes, stacked timber, crates, a fenced yard, and a covered stable with hay
+and a cart. A property-shaped dirt clearing connects the yard to the trail.
+The shorter stable canopy has fitted corner posts; the wheel stands clear of
+the facade on an extended drive axle. The yard gate, mill doorway, and stable
+entrance remain walkable.
+
+The stream sits 4-10 world units below the trail in a continuous, gently sloping
+channel, with rolling ground beneath the forest. Water has moving surface ripples.
+Sea ambience fades in as you approach water and fades out as you leave, using the
+SFX volume setting independently of music.
+Accessible banks descend to a shallow supporting bed rather than solid water
+planes; there is no swimming mechanic. The mill stands on a stone-supported bank
+platform, with its wheel and waterfall tributaries meeting the lower water.
+Native terrain encloses the world, and the walking route and clearing approaches remain open.
+Both endpoint caves are recessed into mountain walls with repaired native mouth
+surfaces visible from either direction.
+
+Walk into the far cave to travel to the desert's cave. Walking deeper into the
+desert cave returns to the forest's far cave approach, facing down the forest
+trail. Safe named arrivals prevent immediate bounce-back. The near forest cave
+has a `futureCave` arrival but no active destination, reserved for a future
+connection. Travel preserves the existing loading/retry and daylight behavior.
+
+Run `npm run generate:countryside-forest` to deterministically regenerate the
+forest scene and its derived ground, banks, trail, stream, and cave closures.
+Modular terrain/village source assets and materials remain unchanged; the mill
+axle length and stable canopy height are fitted to the installation. Scene
+objects may declare `motion: { type: "flow", speed: -0.07 }` or
+`motion: { type: "spin", axis: "x", speed: -0.35 }` (radians per second).
+`collision: false` excludes visual water and the moving wheel from static
+collision. Motion objects are not frozen into static batches; the editor
+preserves these fields through loading, saving, and copy/paste.
+
+### Desert countryside
+
+The desert countryside scene is `public/entities/countryside_desert.json`: approximately
 8,000 world units of winding desert trail, 18-28 units wide, through sandy
 valleys, scrub, dry grass, layered escarpments, cliffs, and mountain ranges. There are no
 saguaros. The trail starts at the player spawn and ends at an open city entrance,
@@ -138,8 +186,8 @@ side, and bottom caps so the mouth is solid from both directions. Its extended
 approach connects to the spawn clearing, and recessed timber supports lead into a
 walkable vaulted interior ending at a rounded back wall before the ground ends.
 The named `fromCave` arrival sits outside the mouth and faces
-back down the trail and is ready for a future scene connection; no cave gate or
-destination is active yet. The initial player spawn and NPC patrol are unchanged.
+back down the trail. A gate deeper inside connects to the far forest cave.
+The desert's own initial player spawn and NPC patrol are unchanged.
 
 Run `npm run generate:countryside-desert` to regenerate just the desert scene
 and its derived assets deterministically. This overwrites
@@ -368,7 +416,7 @@ browser allows; if autoplay is blocked, the first interaction starts it. Use the
 speaker button on the loading/play screen to mute or unmute music. Open **Options**
 on the play/Escape screen to adjust music
 and sound effects independently; settings are saved in browser storage. Forest
-ambience in the desert countryside blends between day and night with the sky.
+ambience in both countryside scenes blends between day and night with the sky.
 Music and ambience continue while the controls screen is open. F3 displays the
 current music track in the debug overlay.
 

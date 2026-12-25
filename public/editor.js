@@ -9,6 +9,7 @@ import { loadGameScene as loadEditorScene } from './scene-loading.js';
 import { normalizeSceneTravel } from './scene-transitions.js';
 import { ModelLabels } from './model-labels.js';
 import { normalizeFootstepSurface } from './footsteps.js';
+import { SceneMotion, normalizeMotion, normalizeCollision } from './scene-motion.js';
 import './asset-loader.js';
 import './skyboxes.js';
 import './scene-lighting.js';
@@ -766,6 +767,8 @@ import './scene-lighting.js';
         root.userData.material = result.material;
         if (data.footstepSurface !== undefined) root.userData.footstepSurface = normalizeFootstepSurface(data.footstepSurface);
         if (data.animation !== undefined) root.userData.animation = normalizeAnimation(data.animation);
+        if (data.motion !== undefined) root.userData.motion = normalizeMotion(data.motion);
+        if (data.collision !== undefined) root.userData.collision = normalizeCollision(data.collision);
         if (data.door !== undefined) root.userData.door = normalizeDoor(data.door);
         else if (/\/Wall_Prop_Door_(Simple|Ornate)\.obj$/i.test(data.mesh)) {
             root.userData.door = normalizeDoor({ hinge: { x: 0.35, y: 0, z: 0.35 } });
@@ -779,7 +782,10 @@ import './scene-lighting.js';
             catch (error) { disposeEditorObject(result.object); throw error; }
             root.add(animation.root);
             animations.set(root, animation);
-        } else root.add(result.object);
+        } else {
+            root.add(result.object);
+            if (data.motion !== undefined) animations.set(root, new SceneMotion(result.object, data.motion, { cloneMaterials: false }));
+        }
         streetLights.register(root, data.mesh);
         return root;
     }
@@ -890,7 +896,9 @@ import './scene-lighting.js';
             material: object.userData.material,
             footstepSurface: normalizeFootstepSurface(object.userData.footstepSurface),
             door: object.userData.door ? normalizeDoor(object.userData.door) : undefined,
-            animation: normalizeAnimation(object.userData.animation)
+            animation: normalizeAnimation(object.userData.animation),
+            motion: normalizeMotion(object.userData.motion),
+            collision: normalizeCollision(object.userData.collision)
         };
     }
 
@@ -935,7 +943,9 @@ import './scene-lighting.js';
                     scale: data.scale,
                     footstepSurface: data.footstepSurface,
                     door: data.door,
-                    animation: data.animation
+                    animation: data.animation,
+                    motion: data.motion,
+                    collision: data.collision
                 }));
             }
             pasted.forEach(addToScene);
@@ -982,6 +992,8 @@ import './scene-lighting.js';
         });
         normalizeDoor(item.door);
         normalizeAnimation(item.animation);
+        normalizeMotion(item.motion);
+        normalizeCollision(item.collision);
         normalizeFootstepSurface(item.footstepSurface);
     }
 

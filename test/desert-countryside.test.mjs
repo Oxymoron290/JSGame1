@@ -119,7 +119,7 @@ test('scenery geometry fits its reserved footprint and leaves every route and cl
     }
 });
 
-test('the spawn cliff has a real, supported cave passage and a safe future arrival without an active cave gate', () => {
+test('the spawn cliff has a real, supported cave passage and a safe forest arrival', () => {
     const cave = layout.terrain.cave;
     for (const x of [-24, 24]) {
         const origin = new Vector3(0, 10.65, cave.faceZ - 61);
@@ -144,7 +144,10 @@ test('the spawn cliff has a real, supported cave passage and a safe future arriv
         'the unfinished cave ends at a real back wall');
     const controller = new SceneTransitions(layout.scene.gates, new Vector3(0, 0.62, 0), f.player.radius);
     assert.equal(controller.update(new Vector3(0, 0.62, 120)), null);
-    assert.equal(layout.scene.gates.length, 1, 'keep only the existing town gate active');
+    assert.equal(layout.scene.gates.length, 2, 'keep town travel and add forest cave travel');
+    const forest = layout.scene.gates.find(gate => gate.id === 'enter-forest-cave');
+    assert.deepEqual(forest.destination, { scene: 'entities/countryside_forest.json', arrival: 'fromDesert' });
+    assert.deepEqual(controller.update(new Vector3(0, 0.62, forest.center.z + 2)), forest.destination);
 });
 test('the cave entrance floor preserves its source shape and is visible when walking out', () => {
     const original = readFileSync(new URL('../public/assets/FertileSoil/modular_desert/' +

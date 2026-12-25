@@ -11,9 +11,9 @@ class FakeAudio {
     emit(name) { this.listeners[name]?.(); }
 }
 
-function setup(storage = null) {
+function setup(storage = null, random = () => 0) {
     const sounds = [];
-    const audio = new GameAudio({ storage, createAudio: () => {
+    const audio = new GameAudio({ storage, random, createAudio: () => {
         const sound = new FakeAudio();
         sounds.push(sound);
         return sound;
@@ -21,6 +21,54 @@ function setup(storage = null) {
     return { audio, sounds };
 }
 
+test('loads can start anywhere in the playlist and continue in order from that track', () => {
+    for (const [random, index] of [[0, 0], [0.45, 4], [0.999, 9]]) {
+        const { audio } = setup(null, () => random);
+        assert.equal(audio.index, index);
+        accessSync(new URL('../public/' + audio.music.src, import.meta.url));
+        audio.start();
+        audio.music.emit('ended');
+        assert.equal(audio.index, (index + 1) % 10);
+        accessSync(new URL('../public/' + audio.music.src, import.meta.url));
+    }
+});
+
+test('reloads never repeat the previous starting track, even after playback or volume changes', () => {
+    const values = new Map();
+    const storage = { getItem: key => values.get(key), setItem: (key, value) => values.set(key, value) };
+    let previous;
+    for (const random of [0, 0, 0.45, 0.45, 0.999, 0.999, 0]) {
+        const { audio } = setup(storage, () => random);
+        assert.notEqual(audio.index, previous);
+        previous = audio.index;
+        audio.start();
+        audio.music.emit('ended');
+        audio.setVolume('music', 0.3);
+        assert.equal(audio.musicVolume, 0.3);
+    }
+});
+
+test('invalid or unavailable track storage still allows a random starting track', () => {
+    for (const value of ['invalid JSON', 'null', '"4"', '-1', '10', '1.5']) {
+        const storage = { getItem: () => value, setItem() {} };
+        assert.equal(setup(storage, () => 0.45).audio.index, 4);
+    }
+    const storage = { getItem() { throw Error('unavailable'); }, setItem() { throw Error('unavailable'); } };
+    assert.equal(setup(storage, () => 0.999).audio.index, 9);
+});
+
+test('forest ambience starts in the new default scene and stops when traveling to town', () => {
+    const { audio } = setup();
+    audio.setScene('entities/countryside_forest.json');
+    audio.start();
+    assert.equal(audio.ambience, true);
+    assert.equal(audio.day.paused, false);
+    assert.equal(audio.night.paused, false);
+    audio.setScene('entities/town.json');
+    assert.equal(audio.ambience, false);
+    assert.equal(audio.day.paused, true);
+    assert.equal(audio.night.paused, true);
+});
 test('preloads and starts music before gameplay without restarting it on play', async () => {
     const { audio } = setup();
     assert.equal(audio.music.preload, 'auto');
@@ -77,7 +125,7 @@ test('music mute persists independently of SFX and restores the previous volume'
     assert.equal(changes, 3);
 });
 
-test('music controls show the muted SVG indicator and restore the speaker waves', async () => {
+test('music controls switch between the music on and off icons', async () => {
     class Element {
         constructor(hidden = false) {
             this.attributes = new Map(hidden ? [['hidden', '']] : []);
@@ -108,21 +156,21 @@ test('music controls show the muted SVG indicator and restore the speaker waves'
     try {
         const { audio } = await import('../public/audio-bootstrap.js');
         const button = elements['music-toggle'];
-        const waves = elements['music-icon-on'];
-        const cross = elements['music-icon-muted'];
-        assert.equal(waves.hasAttribute('hidden'), false);
-        assert.equal(cross.hasAttribute('hidden'), true);
+        const onIcon = elements['music-icon-on'];
+        const offIcon = elements['music-icon-muted'];
+        assert.equal(onIcon.hasAttribute('hidden'), false);
+        assert.equal(offIcon.hasAttribute('hidden'), true);
         button.listeners.click();
         assert.equal(audio.isMusicMuted, true);
         assert.equal(button.attributes.get('aria-label'), 'Unmute music');
-        assert.equal(waves.hasAttribute('hidden'), true);
-        assert.equal(cross.hasAttribute('hidden'), false);
+        assert.equal(onIcon.hasAttribute('hidden'), true);
+        assert.equal(offIcon.hasAttribute('hidden'), false);
         button.listeners.click();
         assert.equal(audio.isMusicMuted, false);
-        assert.equal(waves.hasAttribute('hidden'), false);
-        assert.equal(cross.hasAttribute('hidden'), true);
+        assert.equal(onIcon.hasAttribute('hidden'), false);
+        assert.equal(offIcon.hasAttribute('hidden'), true);
         audio.setVolume('music', 0);
-        assert.equal(cross.hasAttribute('hidden'), false);
+        assert.equal(offIcon.hasAttribute('hidden'), false);
     } finally {
         globalThis.document = oldDocument;
         globalThis.Audio = oldAudio;
@@ -204,6 +252,70 @@ test('uses WAV sound effects when Ogg Vorbis is unavailable', () => {
     audio.effect('dirt', 'jump');
     assert.match(audio.day.src, /Forest%20Day\.wav$/);
     assert.match(audio.effects[0].src, /Dirt%20Jump\.wav$/);
+    audio.updateWaterAmbience(10, 0.1);
+    assert.match(audio.sea.src, /Sea\/Sea\.wav$/);
+    accessSync(new URL('../public/' + audio.sea.src, import.meta.url));
+});
+
+test('Sea ambience fades in near water, starts on a gesture, and obeys SFX rather than music volume', () => {
+    const { audio } = setup();
+    audio.setScene('entities/countryside_forest.json');
+    audio.updateWaterAmbience(200, 1);
+    assert.equal(audio.sea, null, 'do not allocate distant water playback');
+    audio.updateWaterAmbience(20, 1 / 60);
+    assert.ok(audio.sea.volume > 0 && audio.sea.volume < 0.05, 'smooth initial fade');
+    assert.equal(audio.sea.paused, true);
+    accessSync(new URL('../public/' + audio.sea.src, import.meta.url));
+    audio.start();
+    assert.equal(audio.sea.paused, false);
+    assert.equal(audio.sea.loop, true);
+    for (let i = 0; i < 30; i++) audio.updateWaterAmbience(20, 0.1);
+    assert.ok(audio.sea.volume > 0.49);
+    assert.equal(audio.sea.plays, 1, 'do not restart the loop every frame');
+    audio.toggleMusicMute();
+    assert.ok(audio.sea.volume > 0.49);
+    audio.setVolume('sfx', 0.2);
+    assert.ok(audio.sea.volume > 0.19 && audio.sea.volume <= 0.2);
+    audio.setVolume('sfx', 0);
+    assert.equal(audio.sea.volume, 0);
+});
+
+test('Sea ambience fades away, reuses its loop, and clears on countryside-to-countryside travel', () => {
+    const { audio } = setup();
+    audio.setScene('entities/countryside_forest.json');
+    audio.start();
+    audio.updateWaterAmbience(20, 1);
+    const sea = audio.sea, nearVolume = sea.volume;
+    audio.updateWaterAmbience(75, 1);
+    assert.ok(sea.volume > 0 && sea.volume < nearVolume);
+    audio.updateWaterAmbience(Infinity, 1);
+    assert.ok(sea.volume > 0 && sea.volume < 0.1, 'fade out rather than cutting off');
+    for (let i = 0; i < 40; i++) audio.updateWaterAmbience(Infinity, 0.1);
+    assert.equal(sea.volume, 0);
+    assert.equal(sea.paused, true);
+    audio.updateWaterAmbience(20, 1);
+    assert.equal(audio.sea, sea);
+    assert.equal(sea.paused, false);
+    audio.setScene('entities/countryside_desert.json');
+    assert.equal(sea.volume, 0);
+    assert.equal(sea.paused, true);
+    assert.equal(audio.waterFactor, 0);
+});
+
+test('water fades are frame-rate independent and blocked playback retries on the next gesture', async () => {
+    const a = setup().audio, b = setup().audio;
+    a.updateWaterAmbience(20, 1);
+    for (let i = 0; i < 10; i++) b.updateWaterAmbience(20, 0.1);
+    assert.ok(Math.abs(a.waterFactor - b.waterFactor) < 1e-12);
+    let attempts = 0;
+    a.sea.play = () => { attempts++; return Promise.reject(Error('blocked')); };
+    a.start();
+    await Promise.resolve();
+    for (let i = 0; i < 10; i++) a.updateWaterAmbience(20, 0.1);
+    assert.equal(attempts, 1, 'do not retry blocked playback every frame');
+    a.sea.play = FakeAudio.prototype.play;
+    a.start();
+    assert.equal(a.sea.paused, false);
 });
 
 test('spatial footsteps follow the listener, use SFX volume, and stop on scene unload', () => {
